@@ -2258,9 +2258,14 @@ function renderHomeIpoCards() {
   list.innerHTML = filtered.map(ipo => `
     <article class="home-ipo-card">
       <div class="home-ipo-main">
-        <div class="home-ipo-logo">
-          <span>${escapeHomeIpo(ipo.name.substring(0, 2))}</span>
-        </div>
+      <div class="home-ipo-logo">
+  <img
+    src="https://api.dharun.dev/v1/logos/${encodeURIComponent(ipo.symbol || ipo.name)}"
+    alt="${escapeHomeIpo(ipo.name)}"
+    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+  >
+  <span style="display:none;">${escapeHomeIpo(ipo.name.substring(0, 2))}</span>
+</div>
         <div class="home-ipo-title">
           <h3>${escapeHomeIpo(ipo.name)}</h3>
           <span>${escapeHomeIpo(ipo.type)}</span>
@@ -2342,6 +2347,7 @@ async function loadAutomaticIPOs() {
 
     const ipoList = result.data.map(ipo => ({
       name: ipo.company || ipo.symbol || "IPO",
+      symbol: ipo.symbol || "",
       status: ipo.status || "upcoming",
       type: ipo.segment || "Mainboard",
       price: ipo.priceBandLow != null
@@ -2419,9 +2425,14 @@ function renderAllIPOs() {
     return `
       <article class="home-ipo-card">
         <div class="home-ipo-main">
-          <div class="home-ipo-logo">
-            <span>${escapeHomeIpo((ipo.company || "IPO").substring(0, 2))}</span>
-          </div>
+        <div class="home-ipo-logo">
+  <img
+    src="https://api.dharun.dev/v1/logos/${encodeURIComponent(ipo.symbol || ipo.company || "IPO")}"
+    alt="${escapeHomeIpo(ipo.company || "IPO")}"
+    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+  >
+  <span style="display:none;">${escapeHomeIpo((ipo.company || "IPO").substring(0, 2))}</span>
+</div>
 
           <div class="home-ipo-title">
             <h3>${escapeHomeIpo(ipo.company || ipo.symbol)}</h3>
