@@ -2249,6 +2249,42 @@ function getIpoLogo(company, symbol) {
   return "https://api.dharun.dev/v1/logos/" +
     encodeURIComponent(symbol || company || "IPO");
 }
+
+  // AUTOMATIC COMPANY LOGO SEARCH
+async function findCompanyLogo(company) {
+  if (!company) return "";
+
+  try {
+    const response = await fetch(
+      "https://logoapi.sh/search?q=" +
+      encodeURIComponent(company)
+    );
+
+    if (!response.ok) return "";
+
+    const result = await response.json();
+    const matches = result.results || [];
+
+    const normalize = value =>
+      String(value || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+
+    const companyName = normalize(company);
+
+    const exactMatch = matches.find(item =>
+      normalize(item.name) === companyName
+    );
+
+    return exactMatch
+      ? (exactMatch.icon || exactMatch.logo || "")
+      : "";
+
+  } catch (error) {
+    console.error("Logo Search Error:", error);
+    return "";
+  }
+}
 let selectedHomeIpoStatus = "upcoming";
 
 function renderHomeIpoCards() {
@@ -2272,6 +2308,7 @@ function renderHomeIpoCards() {
   <img
     src="${getIpoLogo(ipo.name, ipo.symbol)}"
     alt="${escapeHomeIpo(ipo.name)}"
+    data-company="${escapeHomeIpo(ipo.name)}"
     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
   >
   <span style="display:none;">${escapeHomeIpo(ipo.name.substring(0, 2))}</span>
@@ -2298,7 +2335,20 @@ function renderHomeIpoCards() {
         GMP: ${escapeHomeIpo(ipo.gmp)}
       </div>
     </article>
-  `).join("");
+    `).join("");
+
+  // LOAD VERIFIED COMPANY LOGOS
+  list.querySelectorAll(".home-ipo-logo img").forEach(async img => {
+    const company = img.dataset.company;
+    const logo = await findCompanyLogo(company);
+
+    if (logo) {
+      img.onerror = null;
+      img.src = logo;
+      img.style.display = "block";
+      img.nextElementSibling.style.display = "none";
+    }
+  });
 }
 
 function escapeHomeIpo(value) {
@@ -2437,8 +2487,9 @@ function renderAllIPOs() {
         <div class="home-ipo-main">
         <div class="home-ipo-logo">
   <img
-    src="https://api.dharun.dev/v1/logos/${encodeURIComponent(ipo.symbol || ipo.company || "IPO")}"
+    src="${getIpoLogo(ipo.company, ipo.symbol)}"
     alt="${escapeHomeIpo(ipo.company || "IPO")}"
+    data-company="${escapeHomeIpo(ipo.company || "IPO")}"
     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
   >
   <span style="display:none;">${escapeHomeIpo((ipo.company || "IPO").substring(0, 2))}</span>
@@ -2464,7 +2515,20 @@ function renderAllIPOs() {
         </div>
       </article>
     `;
-  }).join("");
+    }).join("");
+
+  // LOAD VERIFIED COMPANY LOGOS
+  list.querySelectorAll(".home-ipo-logo img").forEach(async img => {
+    const company = img.dataset.company;
+    const logo = await findCompanyLogo(company);
+
+    if (logo) {
+      img.onerror = null;
+      img.src = logo;
+      img.style.display = "block";
+      img.nextElementSibling.style.display = "none";
+    }
+  });
 }
 
 document.querySelectorAll("[data-ipo-filter]").forEach(button => {
