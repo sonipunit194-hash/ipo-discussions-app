@@ -14,10 +14,15 @@ export default async function handler(req, res) {
     });
   }
 
-  // Cache: 5 minutes
+  // Cache: normal request = 5 minutes
+  // Manual refresh = no cache
+  const forceRefresh = req.query?.refresh === "1";
+
   res.setHeader(
     "Cache-Control",
-    "public, s-maxage=300, stale-while-revalidate=600"
+    forceRefresh
+      ? "no-store, no-cache, must-revalidate"
+      : "public, s-maxage=300, stale-while-revalidate=600"
   );
 
   const headers = {
