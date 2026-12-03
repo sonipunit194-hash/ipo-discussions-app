@@ -20,7 +20,7 @@
   --red:#ff3030;
 }
 body.light {
-  --bg:#f5f5f5;
+  --bg:#fbf7ed;
   --card:#fff;
   --card2:#eee;
   --text:#171717;
@@ -262,6 +262,37 @@ section {padding:13px 15px}
   text-align:center;padding:35px 15px;color:var(--muted);
   font-size:13px;line-height:1.7;
 }
+
+/* YOUTUBE: ALWAYS USE A CLEAN WHITE BACKGROUND IN BOTH APP THEMES */
+.youtube-page, #videoPage {
+  --bg:#ffffff;
+  --card:#ffffff;
+  --card2:#f5f5f5;
+  --text:#171717;
+  --muted:#666666;
+  --border:#e5e5e5;
+  background:#ffffff !important;
+  color:#171717 !important;
+}
+.youtube-page .yt-topbar,
+.youtube-page .yt-channel,
+.youtube-page .yt-tabs,
+.youtube-page .yt-content,
+#videoPage .video-watch-header,
+#videoPage .video-watch-content {
+  background:#ffffff;
+  color:#171717;
+}
+.youtube-page .yt-tab {color:#666666}
+.youtube-page .yt-tab.active {color:#bd8b19}
+.youtube-page .yt-video-text h3,
+.youtube-page .yt-heading,
+.youtube-page .yt-channel-info h2,
+#videoPage .player-title {color:#171717}
+.youtube-page .yt-video-text p,
+.youtube-page .yt-channel-info p,
+.youtube-page .yt-empty,
+#videoPage .video-watch-meta {color:#666666}
 
 /* PLAYER */
 .player-wrap {padding:15px}
@@ -893,87 +924,113 @@ section {padding:13px 15px}
 
 /* PHOTO-MATCH IPO CARD DESIGN - shared by Home and All IPOs */
 .ipo-premium-card{
-  width:100%;margin:0 0 18px;overflow:hidden;border-radius:24px;
+  width:100%;margin:0 0 10px;overflow:hidden;border-radius:18px;
   border:2px solid #d9a900;background:#fffaf0;color:#151515;
-  box-shadow:0 5px 16px rgba(0,0,0,.16)
+  box-shadow:0 4px 12px rgba(0,0,0,.13)
 }
 .ipo-premium-header{
-  min-height:66px;padding:12px 18px;display:flex;align-items:center;gap:13px;
+  min-height:49px;padding:7px 10px;display:flex;align-items:center;gap:8px;
   background:linear-gradient(110deg,#090909,#202020 70%,#080808);
-  color:#fff;border-bottom:4px solid #e9b91d
+  color:#fff;border-bottom:3px solid #e9b91d
 }
 .ipo-premium-header .ipo-head-icon{
-  width:48px;height:48px;flex:0 0 48px;color:#f5c51b;
+  width:31px;height:31px;flex:0 0 31px;color:#f5c51b;
   display:flex;align-items:center;justify-content:center
 }
-.ipo-premium-header .ipo-head-icon svg{width:43px;height:43px}
-.ipo-premium-header strong{font-size:clamp(18px,4.7vw,27px);font-weight:850;line-height:1.15;overflow-wrap:anywhere}
-.ipo-premium-header span{color:#f5c51b;font-size:clamp(13px,3.5vw,20px);font-weight:850;white-space:nowrap}
-.ipo-premium-body{padding:14px 13px 13px;background:#fffaf2}
+.ipo-premium-header .ipo-head-icon svg{width:29px;height:29px;fill:#f5c51b;stroke:#f5c51b;stroke-width:1.3}
+.ipo-premium-header strong{flex:1;min-width:0;font-size:clamp(13px,3.7vw,18px);font-weight:850;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ipo-premium-header span{flex:0 0 auto;color:#f5c51b;font-size:clamp(10px,2.8vw,14px);font-weight:850;white-space:nowrap}
+.ipo-premium-body{padding:9px 9px 8px;background:#fffaf2}
 .ipo-premium-top{
-  display:grid;grid-template-columns:minmax(112px,34%) minmax(0,1fr);
-  gap:13px;align-items:stretch;padding:0 2px 13px;border-bottom:2px solid #d9ad19
+  display:grid;grid-template-columns:minmax(88px,31%) minmax(0,1fr);
+  gap:9px;align-items:stretch;padding:0 1px 9px;border-bottom:1px solid #d9ad19
 }
 .ipo-premium-logo{
-  min-height:160px;align-self:center;width:100%;border:3px solid #e5b91c;border-radius:22px;
+  min-height:112px;align-self:center;width:100%;border:2px solid #e5b91c;border-radius:15px;
   background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;
-  color:#172e49;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.12);padding:7px
+  color:#172e49;font-weight:900;box-shadow:0 2px 5px rgba(0,0,0,.10);padding:5px
 }
-.ipo-premium-logo img{width:100%;height:100%;max-height:170px;object-fit:contain}
-.ipo-premium-logo span{font-size:24px}
+.ipo-premium-logo img{width:100%;height:100%;max-height:120px;object-fit:contain}
+.ipo-premium-logo span{font-size:20px}
 .ipo-premium-details{display:flex;flex-direction:column;justify-content:space-around;min-width:0}
 .ipo-premium-details>div{
-  display:grid;grid-template-columns:36px minmax(94px,auto) 12px minmax(0,1fr);
-  align-items:center;gap:6px;min-height:43px;padding:3px 0;border-bottom:1px solid #dedbd3
+  display:grid;grid-template-columns:27px minmax(65px,auto) 9px minmax(0,1fr);
+  align-items:center;gap:4px;min-height:29px;padding:2px 0;border-bottom:1px solid #dedbd3
 }
 .ipo-premium-details>div:last-child{border-bottom:0}
 .ipo-premium-details .ipo-row-icon,.ipo-premium-info .ipo-row-icon{
-  width:34px;height:34px;border-radius:10px;background:#ffcf28;color:#111;
+  width:26px;height:26px;border-radius:8px;background:#ffcf28;color:#111;
   display:flex;align-items:center;justify-content:center
 }
-.ipo-row-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ipo-row-icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .ipo-premium-details small,.ipo-premium-info small{
-  color:#161616;font-size:clamp(12px,3.4vw,17px);font-weight:750;line-height:1.2
+  color:#161616;font-size:clamp(10px,2.8vw,13px);font-weight:750;line-height:1.15
 }
-.ipo-premium-details .ipo-arrow{font-size:20px;font-weight:900;text-align:center}
+.ipo-premium-details .ipo-arrow{font-size:15px;font-weight:900;text-align:center}
 .ipo-premium-details strong,.ipo-premium-info strong{
-  display:block;color:#080808;font-size:clamp(13px,3.6vw,18px);font-weight:850;
-  line-height:1.2;text-align:right;overflow-wrap:anywhere
+  display:block;color:#080808;font-size:clamp(10px,2.8vw,14px);font-weight:850;
+  line-height:1.15;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 }
 .ipo-premium-gmp{
-  display:grid;grid-template-columns:45px minmax(65px,1fr)  minmax(130px,48%);
-  align-items:center;gap:9px;margin:13px 0 5px;padding:7px 9px;
-  border-radius:12px;background:linear-gradient(90deg,#e7f7c8,#d8f2a8 55%,#e9f7d2);
-  color:#111;font-size:clamp(16px,4.2vw,23px);font-weight:900
+  display:grid;grid-template-columns:34px minmax(50px,1fr) minmax(95px,48%);
+  align-items:center;gap:6px;margin:8px 0 3px;padding:5px 7px;
+  border-radius:10px;background:linear-gradient(90deg,#e7f7c8,#d8f2a8 55%,#e9f7d2);
+  color:#111;font-size:clamp(13px,3.5vw,18px);font-weight:900
 }
-.ipo-premium-gmp .ipo-row-icon{width:42px;height:42px;background:transparent;color:#102b12}
-.ipo-premium-gmp .ipo-row-icon svg{width:39px;height:39px;stroke-width:3}
-.ipo-premium-gmp .ipo-gmp-label{font-size:clamp(18px,4.8vw,26px)}
+.ipo-premium-gmp .ipo-row-icon{width:31px;height:31px;background:transparent;color:#102b12}
+.ipo-premium-gmp .ipo-row-icon svg{width:29px;height:29px;stroke-width:3}
+.ipo-premium-gmp .ipo-gmp-label{font-size:clamp(14px,3.8vw,19px)}
 .ipo-premium-gmp .ipo-gmp-value{
-  text-align:center;border:2px solid #80ad42;border-radius:18px;padding:4px 6px;
-  color:#123d14;font-size:clamp(18px,5vw,27px);font-weight:950;white-space:normal
+  text-align:center;border:1.5px solid #80ad42;border-radius:12px;padding:4px 5px;
+  color:#123d14;font-size:clamp(12px,3.4vw,18px);font-weight:950;white-space:nowrap
 }
-.ipo-premium-info{display:flex;flex-direction:column;padding:0 8px}
+.ipo-premium-info{display:flex;flex-direction:column;padding:0 4px}
 .ipo-premium-info>div{
-  display:grid;grid-template-columns:42px minmax(120px,1fr) minmax(90px,42%);
-  gap:9px;align-items:center;min-height:53px;border-bottom:1px solid #dedbd3
+  display:grid;grid-template-columns:30px minmax(105px,1fr) minmax(75px,42%);
+  gap:6px;align-items:center;min-height:36px;border-bottom:1px solid #dedbd3
 }
 .ipo-premium-info>div:last-child{border-bottom:0}
-.ipo-premium-info .ipo-row-icon{width:40px;height:40px;border-radius:11px}
-.ipo-premium-info small{font-size:clamp(15px,4vw,21px)}
-.ipo-premium-info strong{font-size:clamp(17px,4.5vw,24px)}
-.ipo-premium-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.ipo-premium-info .ipo-row-icon{width:28px;height:28px;border-radius:8px}
+.ipo-premium-info small{font-size:clamp(12px,3.2vw,16px)}
+.ipo-premium-info strong{font-size:clamp(13px,3.5vw,18px)}
+.ipo-premium-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
 .ipo-premium-actions button{
-  min-height:62px;border-radius:22px;border:2px solid #d9a900;
-  font-size:clamp(17px,4.7vw,24px);font-weight:900;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  box-shadow:0 3px 5px rgba(0,0,0,.14)
+  min-height:42px;border-radius:13px;border:1.5px solid #d9a900;
+  font-size:clamp(13px,3.5vw,17px);font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  box-shadow:0 2px 4px rgba(0,0,0,.12)
 }
-.ipo-premium-actions button svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.5}
+.ipo-premium-actions button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.5}
 .ipo-premium-details-btn{background:linear-gradient(#252525,#050505);color:#fff}
 .ipo-premium-details-btn svg{color:#ffd43b}
 .ipo-premium-discussion-btn{background:linear-gradient(#ffe987,#f6b900);color:#090909}
+body.light{--bg:#fbf7ed}
 body.light .ipo-premium-card,body:not(.light) .ipo-premium-card{background:#fffaf0}
+@media(max-width:390px){
+ .ipo-premium-card{border-radius:16px}
+ .ipo-premium-header{padding:6px 8px;gap:6px}
+ .ipo-premium-header .ipo-head-icon{width:27px;height:27px;flex-basis:27px}
+ .ipo-premium-header .ipo-head-icon svg{width:26px;height:26px}
+ .ipo-premium-body{padding:8px 7px 7px}
+ .ipo-premium-top{grid-template-columns:minmax(82px,30%) minmax(0,1fr);gap:7px}
+ .ipo-premium-logo{min-height:104px;border-radius:13px;padding:3px}
+ .ipo-premium-details>div{grid-template-columns:25px minmax(61px,auto) 8px minmax(0,1fr);gap:3px;min-height:27px}
+ .ipo-premium-details .ipo-row-icon{width:24px;height:24px;border-radius:7px}
+ .ipo-row-icon svg{width:17px;height:17px}
+ .ipo-premium-details small{font-size:10px}
+ .ipo-premium-details strong{font-size:10px}
+ .ipo-premium-gmp{grid-template-columns:29px minmax(46px,1fr) minmax(88px,48%);gap:4px;padding:5px}
+ .ipo-premium-gmp .ipo-row-icon{width:27px;height:27px}
+ .ipo-premium-gmp .ipo-row-icon svg{width:26px;height:26px}
+ .ipo-premium-info>div{grid-template-columns:27px minmax(95px,1fr) minmax(68px,42%);gap:5px;min-height:33px}
+ .ipo-premium-info .ipo-row-icon{width:25px;height:25px}
+ .ipo-premium-info small{font-size:12px}
+ .ipo-premium-info strong{font-size:13px}
+ .ipo-premium-actions{gap:6px}
+ .ipo-premium-actions button{min-height:39px;border-radius:12px;font-size:13px;gap:5px}
+ .ipo-premium-actions button svg{width:19px;height:19px}
+}
+
 .ipo-detail-modal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:18px}
 .ipo-detail-panel{width:100%;max-width:480px;max-height:85vh;overflow:auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:17px;padding:18px}
 .ipo-detail-panel h3{font-size:17px;margin-bottom:14px}
@@ -2408,6 +2465,19 @@ function ipoValue(value, fallback = "N/A") {
   return value === undefined || value === null || value === "" ? fallback : String(value);
 }
 
+function ipoShortDate(value) {
+  if (value === undefined || value === null || value === "") return "N/A";
+  const raw = String(value).trim();
+  const alreadyShort = raw.match(/^(\d{1,2})\s+([A-Za-z]{3,})/);
+  if (alreadyShort) return String(Number(alreadyShort[1])).padStart(2,"0") + " " + alreadyShort[2].slice(0,3);
+  const parsed = new Date(raw);
+  if (!Number.isNaN(parsed.getTime())) {
+    return parsed.toLocaleDateString("en-IN",{day:"2-digit",month:"short",timeZone:"UTC"});
+  }
+  const withoutYear = raw.replace(/,?\s+\d{4}\b/,"").trim();
+  return withoutYear || raw;
+}
+
 function ipoPrice(ipo) {
   if (ipo.price) return ipo.price;
   if (ipo.priceBandLow != null) return "₹" + ipo.priceBandLow + (ipo.priceBandHigh != null ? " - ₹" + ipo.priceBandHigh : "");
@@ -2422,11 +2492,15 @@ function ipoLotSize(ipo) {
 }
 
 function ipoGmpNumber(ipo) {
-  const raw = ipo.gmpValue ?? ipo.gmpAmount ?? ipo.gmp;
+  // Accept the common GMP field names returned by IPO data providers.
+  const raw = ipo.gmpValue ?? ipo.gmpAmount ?? ipo.currentGmp ?? ipo.latestGmp ??
+    ipo.gmp_price ?? ipo.gmpPrice ?? ipo.gmp ?? ipo.gmpData?.value ?? ipo.gmpData?.amount;
   if (typeof raw === "number" && Number.isFinite(raw)) return raw;
   if (typeof raw === "string") {
-    const match = raw.match(/-?\d+(?:\.\d+)?/);
-    if (match && !/not available|demo/i.test(raw)) return Number(match[0]);
+    const cleaned = raw.trim();
+    if (!cleaned || /not available|demo|n\/?a|pending/i.test(cleaned)) return null;
+    const match = cleaned.replace(/,/g, "").match(/-?\d+(?:\.\d+)?/);
+    if (match) return Number(match[0]);
   }
   return null;
 }
@@ -2453,9 +2527,9 @@ function buildPremiumIpoCard(ipo, source, index) {
   const segment = ipo.type || ipo.segment || "IPO";
   const openDate = ipo.open || ipo.openDate || ipo.openingDate;
   const closeDate = ipo.close || ipo.closeDate || ipo.closingDate;
-  const dateRange = openDate && closeDate ? ipoValue(openDate) + " – " + ipoValue(closeDate) : ipoValue(openDate || closeDate);
-  const allotment = ipo.allotment || ipo.allotmentDate;
-  const listing = ipo.listing || ipo.listingDate;
+  const dateRange = openDate && closeDate ? ipoShortDate(openDate) + " – " + ipoShortDate(closeDate) : ipoShortDate(openDate || closeDate);
+  const allotment = ipoShortDate(ipo.allotment || ipo.allotmentDate);
+  const listing = ipoShortDate(ipo.listing || ipo.listingDate);
   const price = ipoPrice(ipo);
   const priceNumber = Number(String(ipo.issuePrice ?? ipo.priceBandLow ?? "").replace(/[^0-9.]/g, ""));
   const lotRaw = ipo.lotSize ?? ipo.lot ?? null;
@@ -2528,7 +2602,9 @@ function bindPremiumCardActions(list) {
     });
   });
   list.querySelectorAll("[data-ipo-discussion]").forEach(button => {
-    button.addEventListener("click", () => showPage("discussionPage", "discussion"));
+    button.addEventListener("click", () => {
+      window.open("https://t.me/ipodiscussion001", "_blank", "noopener,noreferrer");
+    });
   });
 }
 
@@ -2617,7 +2693,7 @@ async function loadAutomaticIPOs() {
       return d.toLocaleDateString("en-IN", {
         day: "2-digit",
         month: "short",
-        year: "numeric"
+        timeZone: "UTC"
       });
     };
 
@@ -2634,7 +2710,9 @@ async function loadAutomaticIPOs() {
       issuePrice: ipo.issuePrice ?? null,
       priceBandLow: ipo.priceBandLow ?? null,
       priceBandHigh: ipo.priceBandHigh ?? null,
-      gmpValue: ipo.gmpValue ?? ipo.gmpAmount ?? (typeof ipo.gmp === "number" ? ipo.gmp : null),
+      // Keep string and numeric GMP values; ipoGmpNumber() normalizes both.
+      gmpValue: ipo.gmpValue ?? ipo.gmpAmount ?? ipo.currentGmp ?? ipo.latestGmp ??
+        ipo.gmp_price ?? ipo.gmpPrice ?? ipo.gmp ?? ipo.gmpData?.value ?? ipo.gmpData?.amount ?? null,
       issue: ipo.issueSizeCr != null
         ? "₹" + ipo.issueSizeCr + " Cr"
         : "N/A",
@@ -2653,6 +2731,12 @@ async function loadAutomaticIPOs() {
 }
 
 loadAutomaticIPOs();
+ // Refresh IPO/GMP fields from the configured backend so every card recalculates when the API data changes.
+ // The /api/ipo endpoint must return a current GMP value (gmpValue, gmpAmount, or numeric gmp) per IPO.
+ window.setInterval(() => {
+   loadAutomaticIPOs();
+   loadAllIPOs();
+ }, 5 * 60 * 1000);
  // ALL IPO PAGE - AUTOMATIC API
 let allIpoData = [];
 let selectedAllIpoFilter = "all";
