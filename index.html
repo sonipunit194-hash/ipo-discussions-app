@@ -512,6 +512,25 @@ section {padding:13px 15px}
 }
 
 
+/* IPO DATA REFRESH CONTROLS */
+.ipo-refresh-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:0 0 12px;min-width:0
+}
+.ipo-refresh-row h3{font-size:16px;font-weight:800;min-width:0}
+.ipo-refresh-controls{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:100px}
+.ipo-refresh-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:36px;padding:0 12px;border:1px solid var(--gold);
+  border-radius:20px;background:var(--gold);color:#111;
+  font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer
+}
+.ipo-refresh-btn:disabled{opacity:.65;cursor:wait}
+.ipo-refresh-btn .refresh-symbol{font-size:16px;line-height:1}
+.ipo-refresh-btn.is-loading .refresh-symbol{animation:ipoRefreshSpin .8s linear infinite}
+.ipo-refresh-status{font-size:10px;color:var(--muted);text-align:right;white-space:nowrap}
+@keyframes ipoRefreshSpin{to{transform:rotate(360deg)}}
+
 /* HOME IPO SECTION */
 .home-ipo-section {
   margin: 14px 0;
@@ -1106,6 +1125,16 @@ body.light .ipo-premium-card,body:not(.light) .ipo-premium-card{background:#fffa
 <!-- HOME IPO SECTION -->
 <section class="home-ipo-section" id="homeIpoSection">
 
+  <div class="ipo-refresh-row">
+    <h3>IPO Updates</h3>
+    <div class="ipo-refresh-controls">
+      <button type="button" class="ipo-refresh-btn" data-ipo-refresh>
+        <span class="refresh-symbol" aria-hidden="true">↻</span> Refresh
+      </button>
+      <span class="ipo-refresh-status" id="homeIpoRefreshStatus">Latest available data</span>
+    </div>
+  </div>
+
   <div class="home-ipo-tabs">
     <button class="home-ipo-tab" data-status="open">OPEN</button>
     <button class="home-ipo-tab active" data-status="upcoming">UPCOMING</button>
@@ -1134,6 +1163,16 @@ body.light .ipo-premium-card,body:not(.light) .ipo-premium-card{background:#fffa
     <h2>All IPOs</h2>
   </div>
   <section class="all-ipo-section">
+
+  <div class="ipo-refresh-row" style="margin-top:12px">
+    <h3>Latest IPO Data</h3>
+    <div class="ipo-refresh-controls">
+      <button type="button" class="ipo-refresh-btn" data-ipo-refresh>
+        <span class="refresh-symbol" aria-hidden="true">↻</span> Refresh
+      </button>
+      <span class="ipo-refresh-status" id="allIpoRefreshStatus">Latest available data</span>
+    </div>
+  </div>
 
   <div class="filters" style="margin-top:15px">
     <button class="filter-btn active" data-ipo-filter="all">All</button>
@@ -2674,22 +2713,52 @@ window.setHomeIPOData = function(data) {
 
 renderHomeIpoCards();
 
-// AUTOMATIC IPO API SYSTEM
-async function loadAutomaticIPOs() {
+// AUTOMATIC IPO API + MANUAL REFRESH SYSTEM
+let allIpoData = [];
+let selectedAllIpoFilter = "all";
+let ipoRefreshInProgress = false;
+
+function updateIpoRefreshUI(isLoading, message) {
+  document.querySelectorAll("[data-ipo-refresh]").forEach(button => {
+    button.disabled = isLoading;
+    button.classList.toggle("is-loading", isLoading);
+    button.innerHTML = isLoading
+      ? '<span class="refresh-symbol" aria-hidden="true">↻</span> Updating...'
+      : '<span class="refresh-symbol" aria-hidden="true">↻</span> Refresh';
+  });
+
+  if (message) {
+    const homeStatus = document.getElementById("homeIpoRefreshStatus");
+    const allStatus = document.getElementById("allIpoRefreshStatus");
+    if (homeStatus) homeStatus.textContent = message;
+    if (allStatus) allStatus.textContent = message;
+  }
+}
+
+async function refreshIpoData(manual = false) {
+  if (ipoRefreshInProgress) return;
+  ipoRefreshInProgress = true;
+
+  if (manual) updateIpoRefreshUI(true, "Fetching latest IPO and GMP...");
+
   try {
-    const response = await fetch("/api/ipo");
+    // Manual refresh bypasses cache; normal background loads use the 5-minute server cache.
+    const requestUrl = manual ? "/api/ipo?refresh=" + Date.now() : "/api/ipo";
+    const response = await fetch(requestUrl, {
+      method: "GET",
+      cache: manual ? "no-store" : "default",
+      headers: manual ? { "Cache-Control": "no-cache" } : {}
+    });
     const result = await response.json();
 
     if (!response.ok || !Array.isArray(result.data)) {
-      throw new Error("IPO data load failed");
+      throw new Error(result.error || "IPO data load failed");
     }
 
-    const formatDate = (date) => {
+    const formatDate = date => {
       if (!date) return "N/A";
-
       const d = new Date(date);
       if (isNaN(d.getTime())) return date;
-
       return d.toLocaleDateString("en-IN", {
         day: "2-digit",
         month: "short",
@@ -2697,73 +2766,69 @@ async function loadAutomaticIPOs() {
       });
     };
 
+    // Update Home IPO cards from the latest API response.
     const ipoList = result.data.map(ipo => ({
-      name: ipo.company || ipo.symbol || "IPO",
+      ...ipo,
+      name: ipo.company || ipo.name || ipo.symbol || "IPO",
       symbol: ipo.symbol || "",
       status: ipo.status || "upcoming",
-      type: ipo.segment || "Mainboard",
+      type: ipo.segment || ipo.type || "Mainboard",
       price: ipo.priceBandLow != null
-        ? "₹" + ipo.priceBandLow + " - ₹" + ipo.priceBandHigh
+        ? "₹" + ipo.priceBandLow + (ipo.priceBandHigh != null ? " - ₹" + ipo.priceBandHigh : "")
         : ipo.issuePrice != null ? "₹" + ipo.issuePrice : "N/A",
       lot: ipo.lotSize ? ipo.lotSize + " Shares" : "N/A",
       lotSize: ipo.lotSize ?? null,
       issuePrice: ipo.issuePrice ?? null,
       priceBandLow: ipo.priceBandLow ?? null,
       priceBandHigh: ipo.priceBandHigh ?? null,
-      // Keep string and numeric GMP values; ipoGmpNumber() normalizes both.
       gmpValue: ipo.gmpValue ?? ipo.gmpAmount ?? ipo.currentGmp ?? ipo.latestGmp ??
         ipo.gmp_price ?? ipo.gmpPrice ?? ipo.gmp ?? ipo.gmpData?.value ?? ipo.gmpData?.amount ?? null,
-      issue: ipo.issueSizeCr != null
-        ? "₹" + ipo.issueSizeCr + " Cr"
-        : "N/A",
-      open: formatDate(ipo.openDate),
-      close: formatDate(ipo.closeDate),
-      allotment: formatDate(ipo.allotmentDate),
-      listing: formatDate(ipo.listingDate),
-      gmp: "Not Available"
+      issue: ipo.issueSizeCr != null ? "₹" + ipo.issueSizeCr + " Cr" : "N/A",
+      open: formatDate(ipo.openDate || ipo.open),
+      close: formatDate(ipo.closeDate || ipo.close),
+      allotment: formatDate(ipo.allotmentDate || ipo.allotment),
+      listing: formatDate(ipo.listingDate || ipo.listing)
     }));
 
-    window.setHomeIPOData(ipoList);
+    homeIpoDemoData.splice(0, homeIpoDemoData.length, ...ipoList);
+    renderHomeIpoCards();
 
-  } catch (error) {
-    console.error("Automatic IPO Error:", error);
-  }
-}
-
-loadAutomaticIPOs();
- // Refresh IPO/GMP fields from the configured backend so every card recalculates when the API data changes.
- // The /api/ipo endpoint must return a current GMP value (gmpValue, gmpAmount, or numeric gmp) per IPO.
- window.setInterval(() => {
-   loadAutomaticIPOs();
-   loadAllIPOs();
- }, 5 * 60 * 1000);
- // ALL IPO PAGE - AUTOMATIC API
-let allIpoData = [];
-let selectedAllIpoFilter = "all";
-
-async function loadAllIPOs() {
-  const list = document.getElementById("allIpoList");
-
-  try {
-    const response = await fetch("/api/ipo");
-    const result = await response.json();
-
-    if (!response.ok || !Array.isArray(result.data)) {
-      throw new Error("IPO data not available");
-    }
-
+    // Update All IPO page from the same response (one API request per refresh).
     allIpoData = result.data;
     renderAllIPOs();
 
+    const updatedAt = new Date().toLocaleTimeString("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+    updateIpoRefreshUI(false, "Updated " + updatedAt);
+
   } catch (error) {
-    list.innerHTML = `
-      <p style="text-align:center;color:var(--muted)">
-        IPO data load nahi ho paya. Please try again.
-      </p>
-    `;
-    console.error("All IPO Error:", error);
+    console.error("IPO/GMP refresh error:", error);
+    updateIpoRefreshUI(false, manual ? "Update failed — tap to retry" : "Could not update data");
+  } finally {
+    ipoRefreshInProgress = false;
+    document.querySelectorAll("[data-ipo-refresh]").forEach(button => {
+      button.disabled = false;
+    });
   }
 }
+
+// Both Refresh buttons use the same shared data request.
+document.querySelectorAll("[data-ipo-refresh]").forEach(button => {
+  button.addEventListener("click", () => refreshIpoData(true));
+});
+
+// All IPO page filters.
+document.querySelectorAll("[data-ipo-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    selectedAllIpoFilter = button.dataset.ipoFilter;
+    document.querySelectorAll("[data-ipo-filter]").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+    renderAllIPOs();
+  });
+});
 
 function renderAllIPOs() {
   const list = document.getElementById("allIpoList");
@@ -2771,11 +2836,11 @@ function renderAllIPOs() {
 
   const filtered = allIpoData.filter(ipo => {
     if (selectedAllIpoFilter === "all") return true;
-    return String(ipo.segment || "").toLowerCase() === selectedAllIpoFilter;
+    return String(ipo.segment || ipo.type || "").toLowerCase() === selectedAllIpoFilter;
   });
 
   if (filtered.length === 0) {
-    list.innerHTML = `<p style="text-align:center;color:var(--muted);padding:20px">No IPOs available.</p>`;
+    list.innerHTML = '<p style="text-align:center;color:var(--muted);padding:20px">No IPOs available.</p>';
     return;
   }
 
@@ -2784,19 +2849,9 @@ function renderAllIPOs() {
   bindPremiumCardActions(list);
 }
 
-document.querySelectorAll("[data-ipo-filter]").forEach(button => {
-  button.addEventListener("click", () => {
-    selectedAllIpoFilter = button.dataset.ipoFilter;
-
-    document.querySelectorAll("[data-ipo-filter]").forEach(item => {
-      item.classList.toggle("active", item === button);
-    });
-
-    renderAllIPOs();
-  });
-});
-
-loadAllIPOs(); 
+// Initial load and periodic background refresh every five minutes.
+refreshIpoData(false);
+window.setInterval(() => refreshIpoData(false), 5 * 60 * 1000); 
   
 </script>
 </body>
