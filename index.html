@@ -889,6 +889,122 @@ section {padding:13px 15px}
   }
 }
 
+
+
+/* PHOTO-MATCH IPO CARD DESIGN - shared by Home and All IPOs */
+.ipo-premium-card{
+  width:100%;margin:0 0 18px;overflow:hidden;border-radius:24px;
+  border:2px solid #d9a900;background:#fffaf0;color:#151515;
+  box-shadow:0 5px 16px rgba(0,0,0,.16)
+}
+.ipo-premium-header{
+  min-height:66px;padding:12px 18px;display:flex;align-items:center;gap:13px;
+  background:linear-gradient(110deg,#090909,#202020 70%,#080808);
+  color:#fff;border-bottom:4px solid #e9b91d
+}
+.ipo-premium-header .ipo-head-icon{
+  width:48px;height:48px;flex:0 0 48px;color:#f5c51b;
+  display:flex;align-items:center;justify-content:center
+}
+.ipo-premium-header .ipo-head-icon svg{width:43px;height:43px}
+.ipo-premium-header strong{font-size:clamp(18px,4.7vw,27px);font-weight:850;line-height:1.15;overflow-wrap:anywhere}
+.ipo-premium-header span{color:#f5c51b;font-size:clamp(13px,3.5vw,20px);font-weight:850;white-space:nowrap}
+.ipo-premium-body{padding:14px 13px 13px;background:#fffaf2}
+.ipo-premium-top{
+  display:grid;grid-template-columns:minmax(112px,34%) minmax(0,1fr);
+  gap:13px;align-items:stretch;padding:0 2px 13px;border-bottom:2px solid #d9ad19
+}
+.ipo-premium-logo{
+  min-height:160px;align-self:center;width:100%;border:3px solid #e5b91c;border-radius:22px;
+  background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  color:#172e49;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.12);padding:7px
+}
+.ipo-premium-logo img{width:100%;height:100%;max-height:170px;object-fit:contain}
+.ipo-premium-logo span{font-size:24px}
+.ipo-premium-details{display:flex;flex-direction:column;justify-content:space-around;min-width:0}
+.ipo-premium-details>div{
+  display:grid;grid-template-columns:36px minmax(94px,auto) 12px minmax(0,1fr);
+  align-items:center;gap:6px;min-height:43px;padding:3px 0;border-bottom:1px solid #dedbd3
+}
+.ipo-premium-details>div:last-child{border-bottom:0}
+.ipo-premium-details .ipo-row-icon,.ipo-premium-info .ipo-row-icon{
+  width:34px;height:34px;border-radius:10px;background:#ffcf28;color:#111;
+  display:flex;align-items:center;justify-content:center
+}
+.ipo-row-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ipo-premium-details small,.ipo-premium-info small{
+  color:#161616;font-size:clamp(12px,3.4vw,17px);font-weight:750;line-height:1.2
+}
+.ipo-premium-details .ipo-arrow{font-size:20px;font-weight:900;text-align:center}
+.ipo-premium-details strong,.ipo-premium-info strong{
+  display:block;color:#080808;font-size:clamp(13px,3.6vw,18px);font-weight:850;
+  line-height:1.2;text-align:right;overflow-wrap:anywhere
+}
+.ipo-premium-gmp{
+  display:grid;grid-template-columns:45px minmax(65px,1fr)  minmax(130px,48%);
+  align-items:center;gap:9px;margin:13px 0 5px;padding:7px 9px;
+  border-radius:12px;background:linear-gradient(90deg,#e7f7c8,#d8f2a8 55%,#e9f7d2);
+  color:#111;font-size:clamp(16px,4.2vw,23px);font-weight:900
+}
+.ipo-premium-gmp .ipo-row-icon{width:42px;height:42px;background:transparent;color:#102b12}
+.ipo-premium-gmp .ipo-row-icon svg{width:39px;height:39px;stroke-width:3}
+.ipo-premium-gmp .ipo-gmp-label{font-size:clamp(18px,4.8vw,26px)}
+.ipo-premium-gmp .ipo-gmp-value{
+  text-align:center;border:2px solid #80ad42;border-radius:18px;padding:4px 6px;
+  color:#123d14;font-size:clamp(18px,5vw,27px);font-weight:950;white-space:normal
+}
+.ipo-premium-info{display:flex;flex-direction:column;padding:0 8px}
+.ipo-premium-info>div{
+  display:grid;grid-template-columns:42px minmax(120px,1fr) minmax(90px,42%);
+  gap:9px;align-items:center;min-height:53px;border-bottom:1px solid #dedbd3
+}
+.ipo-premium-info>div:last-child{border-bottom:0}
+.ipo-premium-info .ipo-row-icon{width:40px;height:40px;border-radius:11px}
+.ipo-premium-info small{font-size:clamp(15px,4vw,21px)}
+.ipo-premium-info strong{font-size:clamp(17px,4.5vw,24px)}
+.ipo-premium-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.ipo-premium-actions button{
+  min-height:62px;border-radius:22px;border:2px solid #d9a900;
+  font-size:clamp(17px,4.7vw,24px);font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 3px 5px rgba(0,0,0,.14)
+}
+.ipo-premium-actions button svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.5}
+.ipo-premium-details-btn{background:linear-gradient(#252525,#050505);color:#fff}
+.ipo-premium-details-btn svg{color:#ffd43b}
+.ipo-premium-discussion-btn{background:linear-gradient(#ffe987,#f6b900);color:#090909}
+body.light .ipo-premium-card,body:not(.light) .ipo-premium-card{background:#fffaf0}
+.ipo-detail-modal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:18px}
+.ipo-detail-panel{width:100%;max-width:480px;max-height:85vh;overflow:auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:17px;padding:18px}
+.ipo-detail-panel h3{font-size:17px;margin-bottom:14px}
+.ipo-detail-panel p{font-size:13px;line-height:1.6;margin:8px 0;color:var(--text)}
+.ipo-detail-close{margin-top:14px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--gold);color:#111;font-weight:800}
+@media(max-width:390px){
+ .ipo-premium-card{border-radius:19px}
+ .ipo-premium-header{padding:10px 11px;gap:8px}
+ .ipo-premium-header .ipo-head-icon{width:38px;height:38px;flex-basis:38px}
+ .ipo-premium-header .ipo-head-icon svg{width:35px;height:35px}
+ .ipo-premium-body{padding:10px 8px 9px}
+ .ipo-premium-top{grid-template-columns:minmax(96px,33%) minmax(0,1fr);gap:8px}
+ .ipo-premium-logo{min-height:135px;border-radius:16px;padding:4px}
+ .ipo-premium-details>div{grid-template-columns:29px minmax(75px,auto) 9px minmax(0,1fr);gap:4px;min-height:38px}
+ .ipo-premium-details .ipo-row-icon{width:28px;height:28px;border-radius:8px}
+ .ipo-row-icon svg{width:19px;height:19px}
+ .ipo-premium-details small{font-size:11px}
+ .ipo-premium-details strong{font-size:11px}
+ .ipo-premium-gmp{grid-template-columns:34px minmax(54px,1fr) minmax(110px,48%);gap:5px;padding:6px}
+ .ipo-premium-gmp .ipo-row-icon{width:32px;height:32px}
+ .ipo-premium-gmp .ipo-row-icon svg{width:31px;height:31px}
+ .ipo-premium-info{padding:0 3px}
+ .ipo-premium-info>div{grid-template-columns:34px minmax(105px,1fr) minmax(85px,42%);gap:6px;min-height:47px}
+ .ipo-premium-info .ipo-row-icon{width:32px;height:32px}
+ .ipo-premium-info small{font-size:14px}
+ .ipo-premium-info strong{font-size:16px}
+ .ipo-premium-actions{gap:8px}
+ .ipo-premium-actions button{min-height:53px;border-radius:17px;font-size:16px;gap:6px}
+ .ipo-premium-actions button svg{width:22px;height:22px}
+}
+
 </style>
   
 <!-- VERCEL ANALYTICS -->
@@ -2287,68 +2403,168 @@ async function findCompanyLogo(company) {
 }
 let selectedHomeIpoStatus = "upcoming";
 
-function renderHomeIpoCards() {
-  const list = document.getElementById("homeIpoList");
-  const empty = document.getElementById("homeIpoEmpty");
+// Shared card helpers for Home and All IPOs
+function ipoValue(value, fallback = "N/A") {
+  return value === undefined || value === null || value === "" ? fallback : String(value);
+}
 
-  if (!list || !empty) return;
+function ipoPrice(ipo) {
+  if (ipo.price) return ipo.price;
+  if (ipo.priceBandLow != null) return "₹" + ipo.priceBandLow + (ipo.priceBandHigh != null ? " - ₹" + ipo.priceBandHigh : "");
+  if (ipo.issuePrice != null) return "₹" + ipo.issuePrice;
+  return "N/A";
+}
 
-  const filtered = homeIpoDemoData.filter(
-    ipo => ipo.status === selectedHomeIpoStatus
-  );
+function ipoLotSize(ipo) {
+  const lot = ipo.lot ?? ipo.lotSize;
+  if (lot === undefined || lot === null || lot === "") return "N/A";
+  return typeof lot === "number" || /^\d+$/.test(String(lot)) ? lot + " Shares" : String(lot);
+}
 
-  list.innerHTML = "";
+function ipoGmpNumber(ipo) {
+  const raw = ipo.gmpValue ?? ipo.gmpAmount ?? ipo.gmp;
+  if (typeof raw === "number" && Number.isFinite(raw)) return raw;
+  if (typeof raw === "string") {
+    const match = raw.match(/-?\d+(?:\.\d+)?/);
+    if (match && !/not available|demo/i.test(raw)) return Number(match[0]);
+  }
+  return null;
+}
 
-  empty.hidden = filtered.length > 0;
 
-  list.innerHTML = filtered.map(ipo => `
-    <article class="home-ipo-card">
-      <div class="home-ipo-main">
-      <div class="home-ipo-logo">
-  <img
-    src="${getIpoLogo(ipo.name, ipo.symbol)}"
-    alt="${escapeHomeIpo(ipo.name)}"
-    data-company="${escapeHomeIpo(ipo.name)}"
-    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-  >
-  <span style="display:none;">${escapeHomeIpo(ipo.name.substring(0, 2))}</span>
-</div>
-        <div class="home-ipo-title">
-          <h3>${escapeHomeIpo(ipo.name)}</h3>
-          <span>${escapeHomeIpo(ipo.type)}</span>
+function ipoCardIcon(name) {
+  const paths = {
+    megaphone:'<path d="m3 11 18-5v12L3 13z"/><path d="M6 14l2 7h4l-2-7"/><path d="M21 9l2-2M21 15l2 2"/>',
+    calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h2"/>',
+    layers:'<path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+    listing:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    ticket:'<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z"/><path d="M12 4v2M12 10v2M12 16v2"/>',
+    trend:'<path d="m3 17 6-6 4 3 8-9"/><path d="M15 5h6v6"/>',
+    money:'<path d="M12 2 5 5v5c0 5 3 9 7 12 4-3 7-7 7-12V5z"/><path d="M14.5 8.5c-.5-1-4-1.2-4.5.5-.6 2 4.5 1.4 4.5 3.5s-4 2.5-5 .5M12 7v9"/>',
+    chart:'<path d="M4 20V12M10 20V8M16 20V4M22 20H2"/><path d="m3 10 6-4 5 1 7-5"/>',
+    details:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    chat:'<path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.5-4A8 8 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>'
+  };
+  return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(paths[name]||paths.listing)+'</svg>';
+}
+
+function buildPremiumIpoCard(ipo, source, index) {
+  const company = ipo.name || ipo.company || ipo.symbol || "IPO";
+  const segment = ipo.type || ipo.segment || "IPO";
+  const openDate = ipo.open || ipo.openDate || ipo.openingDate;
+  const closeDate = ipo.close || ipo.closeDate || ipo.closingDate;
+  const dateRange = openDate && closeDate ? ipoValue(openDate) + " – " + ipoValue(closeDate) : ipoValue(openDate || closeDate);
+  const allotment = ipo.allotment || ipo.allotmentDate;
+  const listing = ipo.listing || ipo.listingDate;
+  const price = ipoPrice(ipo);
+  const priceNumber = Number(String(ipo.issuePrice ?? ipo.priceBandLow ?? "").replace(/[^0-9.]/g, ""));
+  const lotRaw = ipo.lotSize ?? ipo.lot ?? null;
+  const lotMatch = String(lotRaw ?? "").match(/\d+/);
+  const lotNumber = lotMatch ? Number(lotMatch[0]) : NaN;
+  const gmp = ipoGmpNumber(ipo);
+  const gmpPercent = gmp !== null && priceNumber > 0 ? (gmp / priceNumber * 100).toFixed(0) + "%" : "N/A";
+  const expectedProfit = gmp !== null && lotNumber > 0 ? "₹ " + (gmp * lotNumber).toLocaleString("en-IN", {maximumFractionDigits:0}) : "N/A";
+  const gmpLabel = gmp === null ? "Not Available" : "₹ " + gmp.toLocaleString("en-IN");
+  const logoSource = getIpoLogo(company, ipo.symbol);
+  const issuePrice = price === "N/A" ? "Not Available" : price;
+
+  return `
+    <article class="ipo-premium-card">
+      <div class="ipo-premium-header">
+        <div class="ipo-head-icon">${ipoCardIcon("megaphone")}</div>
+        <strong>${escapeHomeIpo(company)}</strong>
+        <span>(${escapeHomeIpo(segment)})</span>
+      </div>
+      <div class="ipo-premium-body">
+        <div class="ipo-premium-top">
+          <div class="ipo-premium-logo">
+            <img src="${escapeHomeIpo(logoSource)}" alt="${escapeHomeIpo(company)} logo" data-company="${escapeHomeIpo(company)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <span style="display:none">${escapeHomeIpo(company.substring(0,2).toUpperCase())}</span>
+          </div>
+          <div class="ipo-premium-details">
+            <div><span class="ipo-row-icon">${ipoCardIcon("calendar")}</span><small>Date</small><span class="ipo-arrow">→</span><strong>${escapeHomeIpo(dateRange)}</strong></div>
+            <div><span class="ipo-row-icon">${ipoCardIcon("layers")}</span><small>Allotment Date</small><span class="ipo-arrow">→</span><strong>${escapeHomeIpo(ipoValue(allotment))}</strong></div>
+            <div><span class="ipo-row-icon">${ipoCardIcon("listing")}</span><small>Listing Date</small><span class="ipo-arrow">→</span><strong>${escapeHomeIpo(ipoValue(listing))}</strong></div>
+            <div><span class="ipo-row-icon">${ipoCardIcon("ticket")}</span><small>Lot Size</small><span class="ipo-arrow">→</span><strong>${escapeHomeIpo(ipoLotSize(ipo).replace(/ Shares?$/i,""))}</strong></div>
+          </div>
         </div>
-        <span class="home-ipo-status ${ipo.status}">
-          ${ipo.status.toUpperCase()}
-        </span>
+        <div class="ipo-premium-gmp">
+          <span class="ipo-row-icon">${ipoCardIcon("trend")}</span>
+          <span class="ipo-gmp-label">GMP →</span>
+          <strong class="ipo-gmp-value">${escapeHomeIpo(gmpLabel)} (${escapeHomeIpo(gmpPercent)})</strong>
+        </div>
+        <div class="ipo-premium-info">
+          <div><span class="ipo-row-icon">${ipoCardIcon("money")}</span><small>Issue Price →</small><strong>${escapeHomeIpo(issuePrice)}</strong></div>
+          <div><span class="ipo-row-icon">${ipoCardIcon("chart")}</span><small>Expected Profit →</small><strong>${escapeHomeIpo(expectedProfit)}</strong></div>
+        </div>
+        <div class="ipo-premium-actions">
+          <button type="button" class="ipo-premium-details-btn" data-ipo-details="${source}" data-ipo-index="${index}">${ipoCardIcon("details")} Details</button>
+          <button type="button" class="ipo-premium-discussion-btn" data-ipo-discussion="1">${ipoCardIcon("chat")} Discussion</button>
+        </div>
       </div>
+    </article>`;
+}
 
-      <div class="home-ipo-info">
-        <div><small>Price Band</small><strong>${escapeHomeIpo(ipo.price)}</strong></div>
-        <div><small>Lot Size</small><strong>${escapeHomeIpo(ipo.lot)}</strong></div>
-        <div><small>Issue Size</small><strong>${escapeHomeIpo(ipo.issue)}</strong></div>
-        <div><small>Open / Close</small><strong>${escapeHomeIpo(ipo.open)} / ${escapeHomeIpo(ipo.close)}</strong></div>
-        <div><small>Allotment Date</small><strong>${escapeHomeIpo(ipo.allotment)}</strong></div>
-        <div><small>Listing Date</small><strong>${escapeHomeIpo(ipo.listing)}</strong></div>
-      </div>
-
-      <div class="home-ipo-gmp">
-        GMP: ${escapeHomeIpo(ipo.gmp)}
-      </div>
-    </article>
-    `).join("");
-
-  // LOAD VERIFIED COMPANY LOGOS
-  list.querySelectorAll(".home-ipo-logo img").forEach(async img => {
+function loadPremiumCardLogos(list) {
+  list.querySelectorAll(".ipo-premium-logo img").forEach(async img => {
     const company = img.dataset.company;
     const logo = await findCompanyLogo(company);
-
-    if (logo) {
+    if (logo && img.isConnected) {
       img.onerror = null;
       img.src = logo;
       img.style.display = "block";
-      img.nextElementSibling.style.display = "none";
+      if (img.nextElementSibling) img.nextElementSibling.style.display = "none";
     }
   });
+}
+
+function bindPremiumCardActions(list) {
+  list.querySelectorAll("[data-ipo-details]").forEach(button => {
+    button.addEventListener("click", () => {
+      const source = button.dataset.ipoDetails;
+      const index = Number(button.dataset.ipoIndex);
+      const ipo = source === "home" ? homeIpoDemoData[index] : allIpoData[index];
+      if (ipo) showIpoDetails(ipo);
+    });
+  });
+  list.querySelectorAll("[data-ipo-discussion]").forEach(button => {
+    button.addEventListener("click", () => showPage("discussionPage", "discussion"));
+  });
+}
+
+function showIpoDetails(ipo) {
+  const old = document.getElementById("ipoDetailModal");
+  if (old) old.remove();
+  const rows = [
+    ["Company", ipo.name || ipo.company || ipo.symbol],
+    ["IPO Type", ipo.type || ipo.segment],
+    ["Price Band", ipoPrice(ipo)],
+    ["Lot Size", ipoLotSize(ipo)],
+    ["Issue Size", ipo.issue || (ipo.issueSizeCr != null ? "₹" + ipo.issueSizeCr + " Cr" : "N/A")],
+    ["Open Date", ipo.open || ipo.openDate],
+    ["Close Date", ipo.close || ipo.closeDate],
+    ["Allotment Date", ipo.allotment || ipo.allotmentDate],
+    ["Listing Date", ipo.listing || ipo.listingDate],
+    ["GMP", ipoGmpNumber(ipo) === null ? "Not Available" : "₹" + ipoGmpNumber(ipo)]
+  ];
+  const modal = document.createElement("div");
+  modal.id = "ipoDetailModal";
+  modal.className = "ipo-detail-modal";
+  modal.innerHTML = `<div class="ipo-detail-panel" role="dialog" aria-modal="true"><h3>${escapeHomeIpo(ipo.name || ipo.company || "IPO Details")}</h3>${rows.map(row => `<p><strong>${escapeHomeIpo(ipoValue(row[0]))}:</strong> ${escapeHomeIpo(ipoValue(row[1]))}</p>`).join("")}<button class="ipo-detail-close" type="button">Close</button></div>`;
+  modal.addEventListener("click", event => { if (event.target === modal || event.target.closest(".ipo-detail-close")) modal.remove(); });
+  document.body.appendChild(modal);
+}
+
+function renderHomeIpoCards() {
+  const list = document.getElementById("homeIpoList");
+  const empty = document.getElementById("homeIpoEmpty");
+  if (!list || !empty) return;
+
+  const filtered = homeIpoDemoData.filter(ipo => String(ipo.status || "").toLowerCase() === selectedHomeIpoStatus);
+  empty.hidden = filtered.length > 0;
+  list.innerHTML = filtered.map((ipo, index) => buildPremiumIpoCard(ipo, "home", homeIpoDemoData.indexOf(ipo))).join("");
+  loadPremiumCardLogos(list);
+  bindPremiumCardActions(list);
 }
 
 function escapeHomeIpo(value) {
@@ -2414,6 +2630,11 @@ async function loadAutomaticIPOs() {
         ? "₹" + ipo.priceBandLow + " - ₹" + ipo.priceBandHigh
         : ipo.issuePrice != null ? "₹" + ipo.issuePrice : "N/A",
       lot: ipo.lotSize ? ipo.lotSize + " Shares" : "N/A",
+      lotSize: ipo.lotSize ?? null,
+      issuePrice: ipo.issuePrice ?? null,
+      priceBandLow: ipo.priceBandLow ?? null,
+      priceBandHigh: ipo.priceBandHigh ?? null,
+      gmpValue: ipo.gmpValue ?? ipo.gmpAmount ?? (typeof ipo.gmp === "number" ? ipo.gmp : null),
       issue: ipo.issueSizeCr != null
         ? "₹" + ipo.issueSizeCr + " Cr"
         : "N/A",
@@ -2462,73 +2683,21 @@ async function loadAllIPOs() {
 
 function renderAllIPOs() {
   const list = document.getElementById("allIpoList");
+  if (!list) return;
 
   const filtered = allIpoData.filter(ipo => {
     if (selectedAllIpoFilter === "all") return true;
-    return (ipo.segment || "").toLowerCase() === selectedAllIpoFilter;
+    return String(ipo.segment || "").toLowerCase() === selectedAllIpoFilter;
   });
 
   if (filtered.length === 0) {
-    list.innerHTML = `
-      <p style="text-align:center;color:var(--muted)">
-        No IPOs available.
-      </p>
-    `;
+    list.innerHTML = `<p style="text-align:center;color:var(--muted);padding:20px">No IPOs available.</p>`;
     return;
   }
 
-  list.innerHTML = filtered.map(ipo => {
-    const price = ipo.priceBandLow != null
-      ? "₹" + ipo.priceBandLow + " - ₹" + ipo.priceBandHigh
-      : ipo.issuePrice != null ? "₹" + ipo.issuePrice : "N/A";
-
-    return `
-      <article class="home-ipo-card">
-        <div class="home-ipo-main">
-        <div class="home-ipo-logo">
-  <img
-    src="${getIpoLogo(ipo.company, ipo.symbol)}"
-    alt="${escapeHomeIpo(ipo.company || "IPO")}"
-    data-company="${escapeHomeIpo(ipo.company || "IPO")}"
-    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-  >
-  <span style="display:none;">${escapeHomeIpo((ipo.company || "IPO").substring(0, 2))}</span>
-</div>
-
-          <div class="home-ipo-title">
-            <h3>${escapeHomeIpo(ipo.company || ipo.symbol)}</h3>
-            <span>${escapeHomeIpo(ipo.segment || "IPO")}</span>
-          </div>
-
-          <span class="home-ipo-status ${escapeHomeIpo(ipo.status || "")}">
-            ${escapeHomeIpo((ipo.status || "N/A").toUpperCase())}
-          </span>
-        </div>
-
-        <div class="home-ipo-info">
-          <div><small>Price Band</small><strong>${escapeHomeIpo(price)}</strong></div>
-          <div><small>Lot Size</small><strong>${escapeHomeIpo(ipo.lotSize ?? "N/A")}</strong></div>
-          <div><small>Issue Size</small><strong>${escapeHomeIpo(ipo.issueSizeCr != null ? "₹" + ipo.issueSizeCr + " Cr" : "N/A")}</strong></div>
-          <div><small>Open Date</small><strong>${escapeHomeIpo(ipo.openDate || "N/A")}</strong></div>
-          <div><small>Close Date</small><strong>${escapeHomeIpo(ipo.closeDate || "N/A")}</strong></div>
-          <div><small>Listing Date</small><strong>${escapeHomeIpo(ipo.listingDate || "N/A")}</strong></div>
-        </div>
-      </article>
-    `;
-    }).join("");
-
-  // LOAD VERIFIED COMPANY LOGOS
-  list.querySelectorAll(".home-ipo-logo img").forEach(async img => {
-    const company = img.dataset.company;
-    const logo = await findCompanyLogo(company);
-
-    if (logo) {
-      img.onerror = null;
-      img.src = logo;
-      img.style.display = "block";
-      img.nextElementSibling.style.display = "none";
-    }
-  });
+  list.innerHTML = filtered.map(ipo => buildPremiumIpoCard(ipo, "all", allIpoData.indexOf(ipo))).join("");
+  loadPremiumCardLogos(list);
+  bindPremiumCardActions(list);
 }
 
 document.querySelectorAll("[data-ipo-filter]").forEach(button => {
