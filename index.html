@@ -2743,7 +2743,7 @@ async function refreshIpoData(manual = false) {
 
   try {
     // Manual refresh bypasses cache; normal background loads use the 5-minute server cache.
-    const requestUrl = manual ? "/api/ipo?refresh=" + Date.now() : "/api/ipo";
+    const requestUrl = manual ? "/api/ipo?refresh=1" : "/api/ipo";
     const response = await fetch(requestUrl, {
       method: "GET",
       cache: manual ? "no-store" : "default",
