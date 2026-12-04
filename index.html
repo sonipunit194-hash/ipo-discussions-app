@@ -2563,6 +2563,8 @@ function ipoCardIcon(name) {
 
 function buildPremiumIpoCard(ipo, source, index) {
   const company = ipo.name || ipo.company || ipo.symbol || "IPO";
+  const isDrhpFiled = String(ipo.kind || ipo.filingKind || "").toLowerCase() === "drhp" ||
+    ipo.drhpFiled === true || ipo.drhp === true;
   const segment = ipo.type || ipo.segment || "IPO";
   const openDate = ipo.open || ipo.openDate || ipo.openingDate;
   const closeDate = ipo.close || ipo.closeDate || ipo.closingDate;
@@ -2586,7 +2588,7 @@ function buildPremiumIpoCard(ipo, source, index) {
       <div class="ipo-premium-header">
         <div class="ipo-head-icon">${ipoCardIcon("megaphone")}</div>
         <strong>${escapeHomeIpo(company)}</strong>
-        <span>(${escapeHomeIpo(segment)})</span>
+        <span>(${escapeHomeIpo(isDrhpFiled ? "DRHP Filed" : segment)})</span>
       </div>
       <div class="ipo-premium-body">
         <div class="ipo-premium-top">
@@ -2794,7 +2796,9 @@ async function refreshIpoData(manual = false) {
     renderHomeIpoCards();
 
     // Update All IPO page from the same response (one API request per refresh).
-    allIpoData = result.data;
+    // Use the same normalized records on the All IPO page so DRHP entries
+    // retain their N/A type and appear in the All filter without false Mainboard labels.
+    allIpoData = ipoList;
     renderAllIPOs();
 
     const updatedAt = new Date().toLocaleTimeString("en-IN", {
