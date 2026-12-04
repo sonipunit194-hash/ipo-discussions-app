@@ -1,3 +1,4 @@
+
 export default async function handler(req, res) {
   if (req.method !== "GET") {
     return res.status(405).json({
@@ -5,7 +6,6 @@ export default async function handler(req, res) {
     });
   }
 
-  // API key Vercel Environment Variables se aayegi
   const apiKey = process.env.EJI_API_KEY;
 
   if (!apiKey) {
@@ -14,8 +14,6 @@ export default async function handler(req, res) {
     });
   }
 
-  // Cache: normal request = 5 minutes
-  // Manual refresh = no cache
   const forceRefresh = req.query?.refresh === "1";
 
   res.setHeader(
@@ -30,18 +28,31 @@ export default async function handler(req, res) {
     "Accept": "application/json"
   };
 
+  function normalizeName(value) {
+    return String(value || "")
+      .toLowerCase()
+      .replace(/\b(limited|ltd|pvt|private|public)\b/g, "")
+      .replace(/[^a-z0-9]/g, "");
+  }
+
   try {
-    // IPO details aur recent GMP ek saath fetch
-    const [ipoResponse, gmpResponse] = await Promise.all([
-      fetch(
-        "https://fin.ejiapi.com/api/ipo?limit=500",
-        { method: "GET", headers }
-      ),
-      fetch(
-        "https://fin.ejiapi.com/api/ipo/gmp?days=90",
-        { method: "GET", headers }
-      )
-    ]);
+    const [ipoResponse, gmpResponse, filingResponse] =
+      await Promise.all([
+        fetch("https://fin.ejiapi.com/api/ipo?limit=500", {
+          method: "GET",
+          headers
+        }),
+
+        fetch("https://fin.ejiapi.com/api/ipo/gmp?days=90", {
+          method: "GET",
+          headers
+        }),
+
+        fetch("https://fin.ejiapi.com/api/ipo/filings?kind=drhp&limit=200", {
+          method: "GET",
+          headers
+        })
+      ]);
 
     const ipoData = await ipoResponse.json();
 
@@ -58,7 +69,7 @@ export default async function handler(req, res) {
       });
     }
 
-    // GMP response ko safely read karo
+    // GMP data
     let gmpList = [];
     let gmpError = null;
 
@@ -74,15 +85,71 @@ export default async function handler(req, res) {
       gmpError = "GMP API request failed";
     }
 
-    // Company names ko matching ke liye normalize karo
-    function normalizeName(value) {
-      return String(value || "")
-        .toLowerCase()
-        .replace(/\b(limited|ltd|pvt|private|public)\b/g, "")
-        .replace(/[^a-z0-9]/g, "");
+    // DRHP filings
+    let filingList = [];
+    let filingError = null;
+
+    if (filingResponse.ok) {
+      const filingData = await filingResponse.json();
+
+      if (Array.isArray(filingData.data)) {
+        filingList = filingData.data;
+      } else {
+        filingError = "DRHP data format is invalid";
+      }
+    } else {
+      filingError = "DRHP filings API request failed";
     }
 
-    // Har IPO ka matching GMP record dhoondo
+    // Existing IPO records mein DRHP information merge karo
+    const combinedIPOs = [...ipoData.data];
+
+    filingList.forEach(filing => {
+      const filingName = normalizeName(filing.company);
+
+      if (!filingName) return;
+
+      const existingIndex = combinedIPOs.findIndex(ipo =>
+        normalizeName(ipo.company || ipo.name) === filingName
+      );
+
+      const filingInfo = {
+        drhpFiled: true,
+        filingStatus: "DRHP Filed",
+        filingKind: filing.kind || "drhp",
+        filingDate: filing.filedOn || null,
+        filingUrl: filing.url || null,
+        filingSource: filing.source || "SEBI"
+      };
+
+      if (existingIndex !== -1) {
+        combinedIPOs[existingIndex] = {
+          ...combinedIPOs[existingIndex],
+          ...filingInfo
+        };
+      } else {
+        combinedIPOs.push({
+          company: filing.company,
+          name: filing.company,
+          symbol: "",
+          status: "upcoming",
+          segment: "",
+          type: "",
+          ...filingInfo,
+          priceBandLow: null,
+          priceBandHigh: null,
+          issuePrice: null,
+          lotSize: null,
+          issueSizeCr: null,
+          openDate: null,
+          closeDate: null,
+          allotmentDate: null,
+          listingDate: null
+        });
+      }
+    });
+
+    // GMP matching
     function findGmp(ipo) {
       const symbol = String(ipo.symbol || "").toUpperCase();
 
@@ -94,26 +161,29 @@ export default async function handler(req, res) {
         if (symbolMatch) return symbolMatch;
       }
 
-      const companyName = normalizeName(ipo.company);
+      const companyName = normalizeName(ipo.company || ipo.name);
 
       if (!companyName) return null;
 
-      return gmpList.find(item => {
-        const gmpName = normalizeName(item.name);
-        return gmpName && gmpName === companyName;
-      }) || null;
+      return gmpList.find(item =>
+        normalizeName(item.name) === companyName
+      ) || null;
     }
 
-    // IPO details ke saath GMP merge karo
-    const updatedIPOs = ipoData.data.map(ipo => {
+    // IPO aur GMP merge
+    const updatedIPOs = combinedIPOs.map(ipo => {
       const record = findGmp(ipo);
 
       const gmpValue =
-        record && Number.isFinite(Number(record.gmp))
+        record &&
+        record.gmp != null &&
+        record.gmp !== "" &&
+        Number.isFinite(Number(record.gmp))
           ? Number(record.gmp)
           : null;
 
       const lotSize =
+        ipo.lotSize != null &&
         Number.isFinite(Number(ipo.lotSize))
           ? Number(ipo.lotSize)
           : null;
@@ -165,7 +235,17 @@ export default async function handler(req, res) {
 
       data: updatedIPOs,
 
-      gmpStatus: gmpError ? "unavailable" : "success",
+      filings: filingList,
+
+      filingsStatus: filingError
+        ? "unavailable"
+        : "success",
+
+      filingsError: filingError,
+
+      gmpStatus: gmpError
+        ? "unavailable"
+        : "success",
 
       gmpError: gmpError,
 
