@@ -2772,7 +2772,7 @@ async function refreshIpoData(manual = false) {
       name: ipo.company || ipo.name || ipo.symbol || "IPO",
       symbol: ipo.symbol || "",
       status: ipo.status || "upcoming",
-      type: ipo.segment || ipo.type || "Mainboard",
+      type: ipo.segment || ipo.type || (ipo.kind === "drhp" ? "N/A" : "Mainboard"),
       price: ipo.priceBandLow != null
         ? "₹" + ipo.priceBandLow + (ipo.priceBandHigh != null ? " - ₹" + ipo.priceBandHigh : "")
         : ipo.issuePrice != null ? "₹" + ipo.issuePrice : "N/A",
