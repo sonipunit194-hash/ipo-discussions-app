@@ -529,9 +529,9 @@ section {padding:13px 15px}
 
 
 /* HOME PULL-TO-REFRESH INDICATOR — overlays the page; does not shift content */
-.home-pull-indicator{position:fixed;top:76px;left:50%;z-index:50;display:flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid var(--border);border-radius:24px;background:var(--card);color:var(--text);font-size:11px;font-weight:700;box-shadow:0 5px 18px rgba(0,0,0,.22);opacity:0;visibility:hidden;transform:translate(-50%,-12px);transition:opacity .18s ease,transform .18s ease,visibility .18s;pointer-events:none;white-space:nowrap}
-.home-pull-indicator.visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.home-pull-spinner{width:17px;height:17px;border:2px solid var(--border);border-top-color:var(--gold);border-radius:50%;display:block;flex:0 0 17px}
+.home-pull-indicator{position:fixed;top:76px;left:50%;z-index:50;display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:1px solid var(--border);border-radius:50%;background:var(--card);box-shadow:0 5px 18px rgba(0,0,0,.22);opacity:0;visibility:hidden;transform:translateX(-50%);transition:opacity .15s ease,visibility .15s;pointer-events:none}
+.home-pull-indicator.visible{opacity:1;visibility:visible}
+.home-pull-spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--gold);border-radius:50%;display:block;flex:0 0 20px}
 .home-pull-indicator.loading .home-pull-spinner{animation:ipoRefreshSpin .7s linear infinite}
 
 /* IPO DATA REFRESH CONTROLS */
@@ -542,15 +542,16 @@ section {padding:13px 15px}
 .ipo-refresh-row h3{font-size:16px;font-weight:800;min-width:0}
 .ipo-refresh-controls{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:100px}
 .ipo-refresh-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  min-height:36px;padding:0 12px;border:1px solid var(--gold);
-  border-radius:20px;background:var(--gold);color:#111;
-  font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer
+  display:inline-flex;align-items:center;justify-content:center;gap:0;
+  width:38px;height:36px;min-height:36px;padding:0;border:1px solid var(--gold);
+  border-radius:50%;background:var(--gold);color:#111;
+  font-size:0;font-weight:800;white-space:nowrap;cursor:pointer;flex:0 0 38px
 }
 .ipo-refresh-btn:disabled{opacity:.65;cursor:wait}
-.ipo-refresh-btn .refresh-symbol{font-size:16px;line-height:1}
+.ipo-refresh-btn .refresh-symbol{font-size:21px;line-height:1}
 .ipo-refresh-btn.is-loading .refresh-symbol{animation:ipoRefreshSpin .8s linear infinite}
-.ipo-refresh-status{font-size:10px;color:var(--muted);text-align:right;white-space:nowrap}
+.ipo-refresh-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ipo-refresh-status{display:none}
 @keyframes ipoRefreshSpin{to{transform:rotate(360deg)}}
 
 /* HOME IPO SECTION */
@@ -1107,6 +1108,65 @@ body.light .ipo-premium-card,body:not(.light) .ipo-premium-card{background:#fffa
  .ipo-premium-actions button svg{width:22px;height:22px}
 }
 
+
+/* HOME HEADER TOOLS, COMPACT SEARCH, NOTIFICATIONS AND SLIDING THEME */
+.header-tools{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.header-icon-btn{position:relative;width:34px;height:38px;border:1px solid var(--border);border-radius:11px;background:var(--card2);color:var(--gold);font-size:23px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.notification-btn{font-size:20px}
+.notification-btn i{position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:#ed3434;border:1px solid var(--card)}
+.theme-switch{position:relative;width:55px;height:30px;flex:0 0 55px;border:1px solid #c99b2d;border-radius:20px;background:#242424;color:#ffd15a;display:flex;align-items:center;justify-content:space-between;padding:0 6px;cursor:pointer;overflow:hidden}
+.theme-switch-sun,.theme-switch-moon{font-size:12px;line-height:1;z-index:1}
+.theme-switch-knob{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:linear-gradient(145deg,#ffe58b,#d8a52b);box-shadow:0 1px 4px #0006;transition:transform .22s ease}
+body.light .theme-switch{background:#f4e5bd}
+body.light .theme-switch-knob{transform:translateX(25px);background:linear-gradient(145deg,#fff,#e4c16a)}
+.home-search-panel{padding:8px 12px 2px;background:var(--bg)}
+.home-search-panel .search-box{min-height:43px}
+.home-search-panel .search-box input{padding:10px 8px}
+.home-search-panel #homeSearchClose{border:0;background:transparent;color:var(--muted);font-size:23px;padding:0 3px}
+.notification-panel{position:absolute;right:12px;top:72px;width:min(330px,calc(100vw - 24px));z-index:80;padding:14px;border:1px solid var(--border);border-radius:15px;background:var(--card);color:var(--text);box-shadow:0 12px 35px #0005}
+.notification-panel[hidden],.home-search-panel[hidden]{display:none!important}
+.notification-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.notification-panel-head strong{font-size:15px}
+.notification-panel-head button{border:0;background:transparent;color:var(--text);font-size:23px}
+.notification-panel p{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0}
+.notification-allow-btn{border:0;border-radius:20px;padding:9px 13px;background:var(--gold);color:#111;font-weight:800;font-size:12px}
+.notification-items{margin-top:10px;max-height:220px;overflow:auto}
+.notification-empty{text-align:center;padding:12px 4px}
+.notification-item{padding:10px;border:1px solid var(--border);border-radius:10px;margin-top:8px;font-size:12px;line-height:1.45}
+/* Banner cards stay separated while preserving swipe/autoplay */
+.channel-banner{width:100%;padding:12px 7px;overflow:hidden}
+.channel-banner-track{display:flex;width:100%;transition:transform .48s cubic-bezier(.22,.7,.2,1);touch-action:pan-y;will-change:transform}
+.channel-banner-slide{flex:0 0 100%;width:100%;padding:0 7px;min-width:0}
+.channel-banner-slide img{width:100%;height:auto;display:block;border-radius:13px;user-select:none;-webkit-user-drag:none}
+/* Refresh only animates its circular icon; it never moves page content */
+.ipo-refresh-btn.is-loading .refresh-symbol{display:inline-block;animation:ipoRefreshSpin .8s linear infinite}
+.ipo-refresh-btn.is-loading{font-size:0;min-width:38px;width:38px;padding:0}
+.ipo-refresh-btn.is-loading .refresh-symbol{font-size:20px}
+/* Full-screen, phone-friendly IPO details and data sub-pages */
+.ipo-detail-modal{padding:0;align-items:stretch;justify-content:center}
+.ipo-detail-panel{width:100%;max-width:600px;height:100%;max-height:100dvh;border:0;border-radius:0;padding:0;overflow:auto;background:var(--bg)}
+.ipo-detail-topbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:13px 15px;background:var(--card);border-bottom:1px solid var(--border)}
+.ipo-detail-topbar h3{flex:1;min-width:0;margin:0;font-size:16px;overflow-wrap:anywhere}
+.ipo-detail-topbar button{width:34px;height:34px;border:1px solid var(--border);border-radius:50%;background:var(--card2);color:var(--text);font-size:21px}
+.ipo-detail-content{padding:14px 13px 28px}
+.ipo-detail-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.ipo-detail-tab{min-width:0;padding:10px 3px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:11px;font-weight:800}
+.ipo-detail-tab.active{background:var(--gold);color:#111;border-color:var(--gold)}
+.ipo-detail-card{padding:13px;margin:10px 0;border:1px solid var(--border);border-radius:13px;background:var(--card);min-width:0}
+.ipo-detail-card h4{font-size:14px;margin-bottom:10px;color:var(--gold)}
+.ipo-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ipo-detail-cell{padding:10px;border-radius:9px;background:var(--card2);min-width:0}
+.ipo-detail-cell small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.ipo-detail-cell strong{display:block;font-size:12px;overflow-wrap:anywhere}
+.ipo-detail-note{font-size:11px;line-height:1.55;color:var(--muted);margin:10px 0}
+.ipo-calculator{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ipo-calculator label{font-size:11px;color:var(--muted)}
+.ipo-calculator input{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font-size:14px}
+.ipo-calc-result{grid-column:1/-1;padding:12px;border-radius:10px;background:#e8f4d5;color:#17230f;font-size:13px;font-weight:800;line-height:1.6}
+.ipo-detail-loading{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+.ipo-doc-link{display:block;color:var(--gold);font-size:12px;margin:8px 0;overflow-wrap:anywhere}
+@media(max-width:380px){header{padding:10px 9px}.brand{gap:7px}.brand img{width:36px;height:36px}.brand h1{font-size:15px}.brand p{font-size:9px}.header-tools{gap:5px}.header-icon-btn{width:31px;height:35px}.theme-switch{width:49px;flex-basis:49px}.theme-switch-knob{width:20px;height:20px}.theme-switch-sun,.theme-switch-moon{font-size:10px}body.light .theme-switch-knob{transform:translateX(21px)}.ipo-detail-grid{gap:6px}.ipo-detail-cell{padding:8px}}
+
 </style>
   
 <!-- VERCEL ANALYTICS -->
@@ -1192,7 +1252,7 @@ body.light .ipo-premium-card,body:not(.light) .ipo-premium-card{background:#fffa
 
 <!-- HOME PAGE -->
 <div class="page active" id="homePage">
-  <div class="home-pull-indicator" id="homePullIndicator" aria-hidden="true"><span class="home-pull-spinner"></span><span id="homePullLabel">Release to refresh IPO &amp; GMP</span></div>
+  <div class="home-pull-indicator" id="homePullIndicator" aria-hidden="true"><span class="home-pull-spinner"></span></div>
   <header>
     <div class="brand">
       <img src="/file_00000000386881fa9a7f793087377043.png" alt="IPO Discussions Logo">
@@ -1201,8 +1261,26 @@ body.light .ipo-premium-card,body:not(.light) .ipo-premium-card{background:#fffa
         <p>Your IPO. Your Decisions.</p>
       </div>
     </div>
-    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Change theme" title="Switch theme">☀</button>
+    <div class="header-tools">
+      <button class="header-icon-btn" id="homeSearchToggle" type="button" aria-label="Search IPO" title="Search IPO">⌕</button>
+      <button class="header-icon-btn notification-btn" id="notificationBell" type="button" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><i id="notificationDot" hidden></i></button>
+      <button class="theme-switch" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Change theme" title="Switch theme"><span class="theme-switch-sun">☀</span><span class="theme-switch-knob"></span><span class="theme-switch-moon">☾</span></button>
+    </div>
   </header>
+
+  <div class="home-search-panel" id="homeSearchPanel" hidden>
+    <div class="search-box">
+      <span aria-hidden="true">⌕</span>
+      <input id="homeIpoSearchInput" type="search" placeholder="Search Mainboard IPO..." autocomplete="off" aria-label="Search Mainboard IPO">
+      <button type="button" id="homeSearchClose" aria-label="Close search">×</button>
+    </div>
+  </div>
+  <section class="notification-panel" id="notificationPanel" hidden aria-label="Notifications">
+    <div class="notification-panel-head"><strong>Notifications</strong><button type="button" id="notificationClose" aria-label="Close notifications">×</button></div>
+    <p id="notificationPermissionText">Allow notifications to receive important IPO updates.</p>
+    <button type="button" id="enableNotificationsBtn" class="notification-allow-btn">Enable Notifications</button>
+    <div id="notificationItems" class="notification-items"><p class="notification-empty">No new updates yet.</p></div>
+  </section>
 
   <div class="channel-banner" id="homeBannerSlider" aria-label="IPO Discussions banners">
     <div class="channel-banner-track" id="homeBannerTrack">
@@ -1602,15 +1680,11 @@ const CHANNEL_URL = "https://www.youtube.com/@ipodiscussions";
 function toggleTheme() {
   document.body.classList.toggle("light");
   const light = document.body.classList.contains("light");
-  document.getElementById("themeBtn").textContent = light ? "☾" : "☀";
-  localStorage.setItem("ipoTheme",light ? "light" : "dark");
+  localStorage.setItem("ipoTheme", light ? "light" : "dark");
 }
 
 const savedTheme = localStorage.getItem("ipoTheme");
-if(savedTheme === "light") {
-  document.body.classList.add("light");
-  document.getElementById("themeBtn").textContent = "☾";
-}
+if (savedTheme === "light") document.body.classList.add("light");
 
 function showPage(pageId,navName) {
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
@@ -1638,20 +1712,12 @@ function filterIPO(type,button) {
   updateEmptyMessage();
 }
 
-const searchInput = document.getElementById("searchInput");
-if (searchInput) {
-  searchInput.addEventListener("input",function() {
-    const query = this.value.toLowerCase().trim();
-    document.querySelectorAll(".ipo-card").forEach(card => {
-      card.style.display = card.textContent.toLowerCase().includes(query) ? "block" : "none";
-    });
-    updateEmptyMessage();
-  });
-}
 
 function updateEmptyMessage() {
+  const empty = document.getElementById("emptyMessage");
+  if (!empty) return;
   const visible = [...document.querySelectorAll(".ipo-card")].some(card => card.style.display !== "none");
-  document.getElementById("emptyMessage").style.display = visible ? "none" : "block";
+  empty.style.display = visible ? "none" : "block";
 }
 
 function switchYTTab(tab,button) {
@@ -2756,17 +2822,27 @@ function isMainboardIpo(ipo) {
 }
 
 function ipoStatusValue(ipo) {
-  const raw = String(firstIpoValue(ipo, ["status", "ipoStatus", "issueStatus"]) || "").toLowerCase();
-  if (raw.includes("list")) return "listed";
-  if (raw.includes("open") || raw.includes("live")) return "open";
-  if (raw.includes("upcoming") || raw.includes("draft") || raw.includes("filed") || raw.includes("pending")) return "upcoming";
-  const close = firstIpoValue(ipo, ["closeDate", "close", "closingDate"]);
-  const listing = firstIpoValue(ipo, ["listingDate", "listing", "listing_date"]);
-  const now = new Date();
-  const parsedListing = listing ? new Date(listing) : null;
-  const parsedClose = close ? new Date(close) : null;
-  if (parsedListing && !Number.isNaN(parsedListing.getTime()) && parsedListing <= now) return "listed";
-  if (parsedClose && !Number.isNaN(parsedClose.getTime()) && parsedClose >= now) return "open";
+  const raw = String(firstIpoValue(ipo, ["status", "ipoStatus", "issueStatus"]) || "").toLowerCase().trim();
+  if (/listed|listing/.test(raw)) return "listed";
+  if (/closed|complete|completed|expired/.test(raw)) return "listed"; // Home LISTED tab also includes closed issues, as requested.
+  if (/open|active|live|ongoing/.test(raw)) return "open";
+  if (/upcoming|forthcoming|draft|filed|pending/.test(raw)) return "upcoming";
+
+  const parseDay = value => {
+    if (!value) return null;
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return null;
+    d.setHours(0,0,0,0);
+    return d;
+  };
+  const today = new Date(); today.setHours(0,0,0,0);
+  const open = parseDay(firstIpoValue(ipo, ["openDate", "open", "openingDate"]));
+  const close = parseDay(firstIpoValue(ipo, ["closeDate", "close", "closingDate"]));
+  const listing = parseDay(firstIpoValue(ipo, ["listingDate", "listing", "listing_date"]));
+  if (listing && listing <= today) return "listed";
+  if (open && open > today) return "upcoming";
+  if (open && close && open <= today && close >= today) return "open";
+  if (close && close < today) return "listed";
   return "upcoming";
 }
 
@@ -2938,27 +3014,84 @@ function bindPremiumCardActions(list) {
   });
 }
 
-function showIpoDetails(ipo) {
+async function showIpoDetails(ipo) {
   const old = document.getElementById("ipoDetailModal");
   if (old) old.remove();
-  const rows = [
-    ["Company", ipo.name || ipo.company || ipo.symbol],
-    ["IPO Type", ipo.type || ipo.segment],
-    ["Price Band", ipoPrice(ipo)],
-    ["Lot Size", ipoLotSize(ipo)],
-    ["Issue Size", ipoIssueSize(ipo)],
-    ["Open Date", ipo.open || ipo.openDate],
-    ["Close Date", ipo.close || ipo.closeDate],
-    ["Allotment Date", ipo.allotment || ipo.allotmentDate],
-    ["Listing Date", firstIpoValue(ipo, ["listing", "listingDate", "listing_date"]) || "Not announced"],
-    ["GMP", ipoGmpNumber(ipo) === null ? "Not Available" : "₹" + ipoGmpNumber(ipo)]
-  ];
+  const symbol = String(ipo.symbol || "").trim();
+  const company = ipo.name || ipo.company || "IPO Details";
   const modal = document.createElement("div");
   modal.id = "ipoDetailModal";
   modal.className = "ipo-detail-modal";
-  modal.innerHTML = `<div class="ipo-detail-panel" role="dialog" aria-modal="true"><h3>${escapeHomeIpo(ipo.name || ipo.company || "IPO Details")}</h3>${rows.map(row => `<p><strong>${escapeHomeIpo(ipoValue(row[0]))}:</strong> ${escapeHomeIpo(ipoValue(row[1]))}</p>`).join("")}<button class="ipo-detail-close" type="button">Close</button></div>`;
-  modal.addEventListener("click", event => { if (event.target === modal || event.target.closest(".ipo-detail-close")) modal.remove(); });
+  modal.innerHTML = `<div class="ipo-detail-panel" role="dialog" aria-modal="true" aria-label="${escapeHomeIpo(company)} details">
+    <div class="ipo-detail-topbar"><button type="button" class="ipo-detail-back" aria-label="Close">‹</button><h3>${escapeHomeIpo(company)}</h3><span class="ipo-status">${escapeHomeIpo(ipoStatusValue(ipo).toUpperCase())}</span></div>
+    <div class="ipo-detail-content"><div class="ipo-detail-tabs">
+      <button class="ipo-detail-tab active" data-detail-tab="overview">Overview</button><button class="ipo-detail-tab" data-detail-tab="financials">Financials</button><button class="ipo-detail-tab" data-detail-tab="subscription">Subscription</button><button class="ipo-detail-tab" data-detail-tab="gmp">GMP</button>
+    </div><div id="ipoDetailTabContent"></div></div></div>`;
   document.body.appendChild(modal);
+  const close = () => modal.remove();
+  modal.querySelector(".ipo-detail-back").addEventListener("click", close);
+  modal.addEventListener("click", e => { if (e.target === modal) close(); });
+  const content = modal.querySelector("#ipoDetailTabContent");
+  const fmt = v => ipoValue(v, "Not Available");
+  const price = ipoPrice(ipo);
+  const openDate = ipo.openDate || ipo.open;
+  const closeDate = ipo.closeDate || ipo.close;
+  const overview = () => {
+    const low = Number(ipo.priceBandLow ?? ipo.issuePrice ?? 0);
+    const lot = Number(String(ipo.lotSize ?? ipo.lot ?? "").match(/\d+/)?.[0] || 0);
+    content.innerHTML = `<div class="ipo-detail-card"><h4>IPO Overview</h4><div class="ipo-detail-grid">
+      ${[["Company",company],["Symbol",ipo.symbol],["Segment",ipo.segment || ipo.type],["Status",ipo.status],["Price Band",price],["Issue Size",ipoIssueSize(ipo)],["Lot Size",ipoLotSize(ipo)],["Face Value",ipo.faceValue],["Open Date",openDate],["Close Date",closeDate],["Allotment Date",ipo.allotmentDate || ipo.allotment],["Listing Date",ipo.listingDate || ipo.listing],["Exchange",ipo.exchange],["Registrar",ipo.registrar]].map(([k,v])=>`<div class="ipo-detail-cell"><small>${escapeHomeIpo(k)}</small><strong>${escapeHomeIpo(fmt(v))}</strong></div>`).join("")}
+    </div></div>
+    <div class="ipo-detail-card"><h4>IPO Listing Calculator</h4><div class="ipo-calculator">
+      <label>Investment Amount (₹)<input id="ipoCalcInvestment" type="number" min="0" step="1" value="${lot && low ? Math.round(lot*low) : ""}" placeholder="e.g. 15000"></label>
+      <label>Listing Gain / Loss (%)<input id="ipoCalcPercent" type="number" step="0.01" value="15" placeholder="e.g. 15"></label>
+      <div class="ipo-calc-result" id="ipoCalcResult">Enter investment and listing percentage to calculate.</div>
+    </div><p class="ipo-detail-note">This is a mathematical estimate only. Actual listing price and returns can differ; charges and taxes are not included.</p></div>
+    <div class="ipo-detail-card"><h4>Company Information</h4><p class="ipo-detail-note">${escapeHomeIpo(fmt(ipo.about || ipo.description || ipo.businessDescription))}</p></div>`;
+    const calc = () => {
+      const amount = Number(document.getElementById("ipoCalcInvestment")?.value || 0);
+      const pct = Number(document.getElementById("ipoCalcPercent")?.value || 0);
+      const result = document.getElementById("ipoCalcResult");
+      if (!result) return;
+      if (!(amount > 0) || !Number.isFinite(pct)) { result.textContent = "Enter a valid investment amount and percentage."; return; }
+      const profit = amount * pct / 100;
+      result.innerHTML = `Estimated ${profit >= 0 ? "Profit" : "Loss"}: ₹${Math.abs(profit).toLocaleString("en-IN",{maximumFractionDigits:2})}<br>Estimated Value: ₹${(amount+profit).toLocaleString("en-IN",{maximumFractionDigits:2})}`;
+    };
+    document.getElementById("ipoCalcInvestment")?.addEventListener("input",calc);
+    document.getElementById("ipoCalcPercent")?.addEventListener("input",calc);
+    calc();
+  };
+  const loadSection = async section => {
+    modal.querySelectorAll("[data-detail-tab]").forEach(btn=>btn.classList.toggle("active",btn.dataset.detailTab===section));
+    if (section === "overview") { overview(); return; }
+    if (section === "financials") {
+      content.innerHTML = `<div class="ipo-detail-card"><h4>Financials</h4><p class="ipo-detail-note">EJI IPO API currently provides issue details and links to official offer documents; it does not document a standalone financial-statements endpoint. We will not display invented Revenue, Profit or EPS values.</p><div id="ipoFinancialDocs" class="ipo-detail-loading">Loading official document links…</div></div>`;
+      try {
+        if (!symbol) throw new Error("This issue has no NSE symbol for document lookup.");
+        const r=await fetch(`/api/ipo?symbol=${encodeURIComponent(symbol)}&section=financials`); const j=await r.json();
+        const docs=Array.isArray(j.data)?j.data:[];
+        document.getElementById("ipoFinancialDocs").innerHTML=docs.length?docs.map(d=>`<a class="ipo-doc-link" href="${escapeHomeIpo(d.url || d.link || "#")}" target="_blank" rel="noopener noreferrer">${escapeHomeIpo(d.title || d.type || "Official IPO document")} ↗</a>`).join(""):'<p class="ipo-detail-note">Official financial document links are not available from the API for this IPO.</p>';
+      } catch(e) { const box=document.getElementById("ipoFinancialDocs"); if(box) box.textContent=e.message; }
+      return;
+    }
+    if (!symbol) { content.innerHTML='<div class="ipo-detail-card"><p class="ipo-detail-note">This IPO has no NSE symbol. Live data is not available for this record.</p></div>'; return; }
+    content.innerHTML='<div class="ipo-detail-loading">Loading latest data…</div>';
+    try {
+      const r=await fetch(`/api/ipo?symbol=${encodeURIComponent(symbol)}&section=${encodeURIComponent(section)}`); const j=await r.json();
+      if(!r.ok) throw new Error(j.error || "Data not available");
+      const rows=Array.isArray(j.data)?j.data:(j.data && typeof j.data==="object"?[j.data]:[]);
+      if(section==="subscription") {
+        const d=rows[0]||{};
+        const fields=[["Total Subscription",d.totalTimes],["QIB",d.qibTimes ?? d.qib],["NII",d.niiTimes ?? d.nii],["Retail",d.retailTimes ?? d.retail],["Employee",d.employeeTimes],["Shareholder",d.shareholderTimes],["Updated",d.asOf]];
+        content.innerHTML=`<div class="ipo-detail-card"><h4>Subscription Status</h4><div class="ipo-detail-grid">${fields.map(([k,v])=>`<div class="ipo-detail-cell"><small>${escapeHomeIpo(k)}</small><strong>${escapeHomeIpo(fmt(v))}</strong></div>`).join("")}</div><p class="ipo-detail-note">Subscription figures are reported by the data provider and may update during bidding.</p></div>${rows.length>1?`<div class="ipo-detail-card"><h4>Subscription History</h4>${rows.map(d=>`<p class="ipo-detail-note">${escapeHomeIpo(fmt(d.asOf))} · Total ${escapeHomeIpo(fmt(d.totalTimes))}x · QIB ${escapeHomeIpo(fmt(d.qibTimes))}x · NII ${escapeHomeIpo(fmt(d.niiTimes))}x · Retail ${escapeHomeIpo(fmt(d.retailTimes))}x</p>`).join("")}</div>`:""}`;
+      } else {
+        const d=rows[0]||{};
+        content.innerHTML=`<div class="ipo-detail-card"><h4>Grey Market Premium (Unofficial)</h4><div class="ipo-detail-grid">${[["GMP",d.gmp],["GMP %",d.gmpPct],["Implied Price",d.impliedPrice],["As Of",d.asOf],["Source",d.source]].map(([k,v])=>`<div class="ipo-detail-cell"><small>${escapeHomeIpo(k)}</small><strong>${escapeHomeIpo(fmt(v))}</strong></div>`).join("")}</div><p class="ipo-detail-note">GMP is unofficial grey-market information. It is not a guaranteed listing price, forecast or investment advice.</p></div>${rows.length>1?`<div class="ipo-detail-card"><h4>GMP History</h4>${rows.map(d=>`<p class="ipo-detail-note">${escapeHomeIpo(fmt(d.asOf || d.date))} · GMP ${escapeHomeIpo(fmt(d.gmp))}</p>`).join("")}</div>`:""}`;
+      }
+    } catch(e) { content.innerHTML=`<div class="ipo-detail-card"><p class="ipo-detail-note">${escapeHomeIpo(e.message)}</p></div>`; }
+  };
+  modal.querySelectorAll("[data-detail-tab]").forEach(btn=>btn.addEventListener("click",()=>loadSection(btn.dataset.detailTab)));
+  overview();
 }
 
 function renderHomeIpoCards() {
@@ -2966,12 +3099,19 @@ function renderHomeIpoCards() {
   const empty = document.getElementById("homeIpoEmpty");
   if (!list || !empty) return;
 
-  const filtered = homeIpoDemoData.filter(ipo =>
-    isMainboardIpo(ipo) && ipoStatusValue(ipo) === selectedHomeIpoStatus
-  );
-  empty.textContent = homeIpoDemoData.length
-    ? "इस Category में अभी कोई Mainboard IPO उपलब्ध नहीं है।"
-    : "IPO डेटा लोड हो रहा है या अभी उपलब्ध नहीं है। Refresh करके दोबारा कोशिश करें।";
+  const query = String(document.getElementById("homeIpoSearchInput")?.value || "").trim().toLowerCase();
+  let filtered = homeIpoDemoData.filter(ipo => isMainboardIpo(ipo) && (query || ipoStatusValue(ipo) === selectedHomeIpoStatus));
+  if (query) {
+    filtered = filtered.filter(ipo => [ipo.name, ipo.company, ipo.symbol, ipo.companyName].filter(Boolean).join(" ").toLowerCase().includes(query));
+    filtered.sort((a,b) => {
+      const aName = String(a.name || a.company || "").toLowerCase();
+      const bName = String(b.name || b.company || "").toLowerCase();
+      const aRank = aName === query ? 0 : aName.startsWith(query) ? 1 : 2;
+      const bRank = bName === query ? 0 : bName.startsWith(query) ? 1 : 2;
+      return aRank - bRank;
+    });
+  }
+  empty.textContent = query ? "इस नाम से कोई Mainboard IPO नहीं मिला।" : (homeIpoDemoData.length ? "इस Category में अभी कोई Mainboard IPO उपलब्ध नहीं है।" : "IPO डेटा लोड हो रहा है या अभी उपलब्ध नहीं है। Refresh करके दोबारा कोशिश करें।");
   empty.hidden = filtered.length > 0;
   list.innerHTML = filtered.map(ipo => buildPremiumIpoCard(ipo, "home", homeIpoDemoData.indexOf(ipo))).join("");
   loadPremiumCardLogos(list);
@@ -3018,17 +3158,12 @@ function updateIpoRefreshUI(isLoading, message) {
   document.querySelectorAll("[data-ipo-refresh]").forEach(button => {
     button.disabled = isLoading;
     button.classList.toggle("is-loading", isLoading);
-    button.innerHTML = isLoading
-      ? '<span class="refresh-symbol" aria-hidden="true">↻</span> Updating...'
-      : '<span class="refresh-symbol" aria-hidden="true">↻</span> Refresh';
+    button.innerHTML = '<span class="refresh-symbol" aria-hidden="true">↻</span>';
+    button.setAttribute("aria-label", isLoading ? "Refreshing IPO data" : "Refresh IPO data");
+    button.title = isLoading ? "Refreshing IPO data" : "Refresh IPO data";
   });
 
-  if (message) {
-    const homeStatus = document.getElementById("homeIpoRefreshStatus");
-    const allStatus = document.getElementById("allIpoRefreshStatus");
-    if (homeStatus) homeStatus.textContent = message;
-    if (allStatus) allStatus.textContent = message;
-  }
+  // Do not change surrounding labels or dimensions while refreshing; only the icon spins.
 }
 
 async function refreshIpoData(manual = false) {
@@ -3074,6 +3209,7 @@ async function refreshIpoData(manual = false) {
         ...ipo,
         name: ipo.company || ipo.name || ipo.symbol || "IPO",
         symbol: ipo.symbol || "",
+        providerStatus: ipo.status || ipo.ipoStatus || ipo.issueStatus || "",
         status: ipoStatusValue(ipo),
         type: firstIpoValue(ipo, ["segment", "type", "board", "marketSegment", "ipoType", "category"]) || "",
         price: ipo.priceBandLow != null
@@ -3161,7 +3297,6 @@ function renderAllIPOs() {
 (function enableHomePullToRefresh() {
   const home = document.getElementById("homePage");
   const indicator = document.getElementById("homePullIndicator");
-  const label = document.getElementById("homePullLabel");
   if (!home || !indicator) return;
   let startY = 0;
   let pullDistance = 0;
@@ -3172,11 +3307,9 @@ function renderAllIPOs() {
   function showIndicator(loading, message) {
     indicator.classList.add("visible");
     indicator.classList.toggle("loading", !!loading);
-    if (label && message) label.textContent = message;
   }
   function hideIndicator() {
     indicator.classList.remove("visible", "loading");
-    if (label) label.textContent = "Release to refresh IPO & GMP";
   }
 
   home.addEventListener("touchstart", event => {
@@ -3235,7 +3368,7 @@ function renderAllIPOs() {
   let touchStartX = 0;
   function goTo(index, restart = true) {
     active = (index + 4) % 4;
-    track.style.transform = "translateX(-" + (active * 25) + "%)";
+    track.style.transform = "translateX(-" + (active * 100) + "%)";
     dots.forEach((dot, i) => dot.classList.toggle("active", i === active));
     if (restart) startTimer();
   }
@@ -3255,6 +3388,26 @@ function renderAllIPOs() {
   slider.addEventListener("mouseenter", () => { if (timer) clearInterval(timer); });
   slider.addEventListener("mouseleave", startTimer);
   startTimer();
+})();
+
+// Home header search opens directly below the app header and searches Mainboard cards only.
+(function initHomeHeaderTools(){
+  const toggle=document.getElementById("homeSearchToggle"), panel=document.getElementById("homeSearchPanel"), input=document.getElementById("homeIpoSearchInput"), close=document.getElementById("homeSearchClose");
+  toggle?.addEventListener("click",()=>{panel.hidden=!panel.hidden;if(!panel.hidden) input?.focus();else if(input){input.value="";renderHomeIpoCards();}});
+  close?.addEventListener("click",()=>{panel.hidden=true;if(input){input.value="";renderHomeIpoCards();}});
+  input?.addEventListener("input",renderHomeIpoCards);
+  const bell=document.getElementById("notificationBell"), box=document.getElementById("notificationPanel"), closeBell=document.getElementById("notificationClose"), allow=document.getElementById("enableNotificationsBtn"), permText=document.getElementById("notificationPermissionText");
+  bell?.addEventListener("click",()=>{box.hidden=!box.hidden;});
+  closeBell?.addEventListener("click",()=>box.hidden=true);
+  allow?.addEventListener("click",async()=>{
+    if(!('Notification' in window)){permText.textContent="This browser does not support web notifications.";return;}
+    try{const permission=await Notification.requestPermission();permText.textContent=permission==="granted"?"Notifications enabled on this device.":permission==="denied"?"Notifications are blocked in browser settings.":"Notification permission was not granted.";if(permission==="granted")new Notification("IPO Discussions",{body:"Notifications are allowed on this device. Server push updates still need a push service connection."});}
+    catch(e){permText.textContent="Could not request notification permission.";}
+  });
+  if ("Notification" in window && Notification.permission === "default" && !localStorage.getItem("ipoNotificationPromptSeen")) {
+    box.hidden = false;
+    localStorage.setItem("ipoNotificationPromptSeen", "1");
+  }
 })();
 
 // Initial load and periodic background refresh every five minutes.
