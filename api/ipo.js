@@ -1,9 +1,7 @@
 
 export default async function handler(req, res) {
   if (req.method !== "GET") {
-    return res.status(405).json({
-      error: "Method not allowed"
-    });
+    return res.status(405).json({ error: "Method not allowed" });
   }
 
   const apiKey = process.env.EJI_API_KEY;
@@ -25,7 +23,7 @@ export default async function handler(req, res) {
 
   const headers = {
     "x-api-key": apiKey,
-    "Accept": "application/json"
+    Accept: "application/json"
   };
 
   function normalizeName(value) {
@@ -46,68 +44,195 @@ export default async function handler(req, res) {
       || "IPO Filing Found";
   }
 
-  async function readFilingKind(kind) {
+  async function readJson(url) {
+    const response = await fetch(url, {
+      method: "GET",
+      headers
+    });
+
+    let payload = {};
+
     try {
-      const response = await fetch(
-        `https://fin.ejiapi.com/api/ipo/filings?kind=${encodeURIComponent(kind)}&limit=200`,
-        { method: "GET", headers }
+      payload = await response.json();
+    } catch {
+      payload = {};
+    }
+
+    if (!response.ok) {
+      const error = new Error(
+        payload?.detail ||
+        payload?.title ||
+        `EJI API request failed (HTTP ${response.status})`
       );
 
-      if (!response.ok) {
-        return {
-          kind,
-          data: [],
-          error: `${kind.toUpperCase()} filings API request failed (HTTP ${response.status})`
-        };
+      error.status = response.status;
+      throw error;
+    }
+
+    return payload;
+  }
+
+  // =====================================
+  // INDIVIDUAL IPO DETAILS API
+  // =====================================
+
+  const symbol = String(req.query?.symbol || "").trim();
+  const section = String(
+    req.query?.section || "overview"
+  ).trim().toLowerCase();
+
+  if (symbol) {
+
+    if (!/^[A-Za-z0-9._-]{1,40}$/.test(symbol)) {
+      return res.status(400).json({
+        error: "Invalid IPO symbol"
+      });
+    }
+
+    const encodedSymbol = encodeURIComponent(symbol);
+
+    let endpoint;
+
+    if (section === "subscription") {
+      endpoint =
+        `/api/ipo/${encodedSymbol}/subscription?history=true`;
+    }
+
+    else if (section === "gmp") {
+      endpoint =
+        `/api/ipo/${encodedSymbol}/gmp`;
+    }
+
+    else if (section === "financials") {
+      endpoint =
+        `/api/ipo/${encodedSymbol}/documents`;
+    }
+
+    else if (section === "overview") {
+      endpoint =
+        `/api/ipo/${encodedSymbol}`;
+    }
+
+    else {
+      return res.status(400).json({
+        error: "Unsupported IPO detail section"
+      });
+    }
+
+    try {
+
+      const result = await readJson(
+        `https://fin.ejiapi.com${endpoint}`
+      );
+
+      const data = result.data;
+
+      if (section === "financials") {
+
+        const documents = Array.isArray(data)
+          ? data
+          : Array.isArray(data?.documents)
+          ? data.documents
+          : Array.isArray(data?.data)
+          ? data.data
+          : [];
+
+        return res.status(200).json({
+          ...result,
+          data: documents,
+          financialStatementsAvailable: false,
+          note:
+            "EJI provides official offer-document links; financial statement values must be read from the linked RHP or reports."
+        });
       }
 
-      const result = await response.json();
+      return res.status(200).json(result);
 
-      if (!Array.isArray(result.data)) {
-        return {
-          kind,
-          data: [],
-          error: `${kind.toUpperCase()} filings data format is invalid`
-        };
-      }
+    } catch (error) {
+
+      return res.status(
+        error.status === 401
+          ? 502
+          : (error.status || 502)
+      ).json({
+        error: `Unable to load IPO ${section} data`,
+        details: error.message
+      });
+    }
+  }
+
+  // =====================================
+  // IPO FILING DATA
+  // =====================================
+
+  async function readFilingKind(kind) {
+
+    try {
+
+      const result = await readJson(
+        `https://fin.ejiapi.com/api/ipo/filings?kind=${encodeURIComponent(kind)}&limit=200`
+      );
 
       return {
         kind,
-        data: result.data,
+        data: Array.isArray(result.data)
+          ? result.data
+          : [],
         error: null
       };
 
     } catch (error) {
+
       return {
         kind,
         data: [],
-        error: `${kind.toUpperCase()} filings request failed: ${error.message}`
+        error:
+          `${kind.toUpperCase()} filings request failed: ${error.message}`
       };
     }
   }
 
+  // =====================================
+  // MAIN IPO DATA
+  // =====================================
+
   try {
+
     const [
       ipoResponse,
       gmpResponse,
       ...filingResults
     ] = await Promise.all([
-      fetch("https://fin.ejiapi.com/api/ipo?limit=500", {
-        method: "GET",
-        headers
-      }),
 
-      fetch("https://fin.ejiapi.com/api/ipo/gmp?days=90", {
-        method: "GET",
-        headers
-      }),
+      fetch(
+        "https://fin.ejiapi.com/api/ipo?limit=500",
+        {
+          method: "GET",
+          headers
+        }
+      ),
+
+      fetch(
+        "https://fin.ejiapi.com/api/ipo/gmp?days=90",
+        {
+          method: "GET",
+          headers
+        }
+      ),
 
       readFilingKind("drhp"),
       readFilingKind("udrhp"),
       readFilingKind("rhp")
+
     ]);
 
-    const ipoData = await ipoResponse.json();
+    let ipoData = {};
+
+    try {
+      ipoData = await ipoResponse.json();
+    } catch {
+      ipoData = {};
+    }
 
     if (!ipoResponse.ok) {
       return res.status(502).json({
@@ -122,11 +247,15 @@ export default async function handler(req, res) {
       });
     }
 
+    // =====================================
     // GMP DATA
+    // =====================================
+
     let gmpList = [];
     let gmpError = null;
 
     if (gmpResponse.ok) {
+
       const gmpData = await gmpResponse.json();
 
       if (Array.isArray(gmpData.data)) {
@@ -134,11 +263,18 @@ export default async function handler(req, res) {
       } else {
         gmpError = "GMP data format is invalid";
       }
+
     } else {
-      gmpError = `GMP API request failed (HTTP ${gmpResponse.status})`;
+
+      gmpError =
+        `GMP API request failed (HTTP ${gmpResponse.status})`;
+
     }
 
-    // DRHP + UDRHP + RHP FILINGS
+    // =====================================
+    // FILING DATA MERGE
+    // =====================================
+
     const filingErrors = filingResults
       .filter(result => result.error)
       .map(result => result.error);
@@ -147,12 +283,14 @@ export default async function handler(req, res) {
       result => result.data
     );
 
-    // EXISTING IPO RECORDS
     const combinedIPOs = [...ipoData.data];
 
     filingList.forEach(filing => {
+
       const companyName =
-        filing.company || filing.name || "";
+        filing.company ||
+        filing.name ||
+        "";
 
       const filingName = normalizeName(companyName);
 
@@ -162,50 +300,55 @@ export default async function handler(req, res) {
         filing.kind || ""
       ).toLowerCase();
 
-      const existingIndex = combinedIPOs.findIndex(ipo => {
-        const existingName = normalizeName(
-          ipo.company || ipo.name
-        );
+      const existingIndex = combinedIPOs.findIndex(
+        ipo => {
+          const existingName = normalizeName(
+            ipo.company || ipo.name
+          );
 
-        return existingName &&
-          existingName === filingName;
-      });
-
-      const filingDate =
-        filing.filedOn || filing.date || null;
+          return existingName &&
+            existingName === filingName;
+        }
+      );
 
       const filingInfo = {
         filingKind: kind,
         filingStatus: filingKindLabel(kind),
-        filingDate,
+        filingDate:
+          filing.filedOn ||
+          filing.date ||
+          null,
         filingUrl: filing.url || null,
         filingSource: filing.source || "SEBI",
         drhpFiled: kind === "drhp"
       };
 
       if (existingIndex !== -1) {
+
         const current = combinedIPOs[existingIndex];
 
         combinedIPOs[existingIndex] = {
           ...current,
           ...filingInfo,
-
           drhpFiled: Boolean(
             current.drhpFiled || kind === "drhp"
-          ),
-
-          status: current.status || "upcoming"
+          )
         };
 
       } else {
+
+        // Filing alone does not confirm an IPO opening date.
+
         combinedIPOs.push({
+
           company: companyName,
           name: companyName,
           symbol: "",
           kind,
           status: "upcoming",
-          segment: "N/A",
-          type: "N/A",
+          segment: "unknown",
+          type: "unknown",
+
           ...filingInfo,
 
           priceBandLow: null,
@@ -213,28 +356,36 @@ export default async function handler(req, res) {
           issuePrice: null,
           lotSize: null,
           issueSizeCr: null,
+
           openDate: null,
           closeDate: null,
           allotmentDate: null,
           listingDate: null
+
         });
       }
     });
 
-    // GMP MATCHING
+    // =====================================
+    // MATCH GMP WITH IPO
+    // =====================================
+
     function findGmp(ipo) {
-      const symbol = String(
+
+      const symbolValue = String(
         ipo.symbol || ""
       ).toUpperCase().trim();
 
-      if (symbol) {
-        const symbolMatch = gmpList.find(item =>
-          String(item.symbol || "")
-            .toUpperCase()
-            .trim() === symbol
+      if (symbolValue) {
+
+        const match = gmpList.find(
+          item =>
+            String(item.symbol || "")
+              .toUpperCase()
+              .trim() === symbolValue
         );
 
-        if (symbolMatch) return symbolMatch;
+        if (match) return match;
       }
 
       const companyName = normalizeName(
@@ -243,66 +394,49 @@ export default async function handler(req, res) {
 
       if (!companyName) return null;
 
-      return gmpList.find(item =>
-        normalizeName(item.name || item.company)
-          === companyName
+      return gmpList.find(
+        item =>
+          normalizeName(item.name || item.company) ===
+          companyName
       ) || null;
     }
 
-    // MERGE IPO AND GMP DATA
+    // =====================================
+    // FINAL IPO RESPONSE
+    // =====================================
+
     const updatedIPOs = combinedIPOs.map(ipo => {
+
       const record = findGmp(ipo);
 
-      const gmpValue =
-        record &&
-        record.gmp != null &&
-        record.gmp !== "" &&
-        Number.isFinite(Number(record.gmp))
-          ? Number(record.gmp)
+      const numeric = value =>
+        value != null &&
+        value !== "" &&
+        Number.isFinite(Number(value))
+          ? Number(value)
           : null;
 
-      const lotSize =
-        ipo.lotSize != null &&
-        Number.isFinite(Number(ipo.lotSize))
-          ? Number(ipo.lotSize)
-          : null;
+      const gmpValue = numeric(record?.gmp);
+      const lotSize = numeric(ipo.lotSize);
 
       return {
+
         ...ipo,
 
         gmp: gmpValue,
+        gmpPct: numeric(record?.gmpPct),
+        gmpLow: numeric(record?.gmpLow),
+        gmpHigh: numeric(record?.gmpHigh),
 
-        gmpPct:
-          record && record.gmpPct != null &&
-          Number.isFinite(Number(record.gmpPct))
-            ? Number(record.gmpPct)
-            : null,
+        impliedPrice: numeric(
+          record?.impliedPrice
+        ),
 
-        gmpLow:
-          record && record.gmpLow != null &&
-          Number.isFinite(Number(record.gmpLow))
-            ? Number(record.gmpLow)
-            : null,
+        gmpAsOf: record?.asOf || null,
 
-        gmpHigh:
-          record && record.gmpHigh != null &&
-          Number.isFinite(Number(record.gmpHigh))
-            ? Number(record.gmpHigh)
-            : null,
-
-        impliedPrice:
-          record && record.impliedPrice != null &&
-          Number.isFinite(Number(record.impliedPrice))
-            ? Number(record.impliedPrice)
-            : null,
-
-        gmpAsOf: record
-          ? record.asOf || null
-          : null,
-
-        gmpSource: record
-          ? record.source || "EJI"
-          : null,
+        gmpSource:
+          record?.source ||
+          (record ? "EJI" : null),
 
         estimatedRetailProfit:
           gmpValue !== null && lotSize !== null
@@ -310,10 +444,12 @@ export default async function handler(req, res) {
             : null,
 
         gmpAvailable: gmpValue !== null
+
       };
     });
 
     return res.status(200).json({
+
       ...ipoData,
 
       data: updatedIPOs,
@@ -324,8 +460,8 @@ export default async function handler(req, res) {
         filingErrors.length === 0
           ? "success"
           : filingList.length > 0
-            ? "partial"
-            : "unavailable",
+          ? "partial"
+          : "unavailable",
 
       filingsError:
         filingErrors.length
@@ -338,9 +474,10 @@ export default async function handler(req, res) {
         "rhp"
       ],
 
-      gmpStatus: gmpError
-        ? "unavailable"
-        : "success",
+      gmpStatus:
+        gmpError
+          ? "unavailable"
+          : "success",
 
       gmpError,
 
@@ -348,12 +485,18 @@ export default async function handler(req, res) {
         "GMP is unofficial grey-market information. It is not a guaranteed listing price or investment advice.",
 
       gmpProvider: "EJI API"
+
     });
 
   } catch (error) {
+
     return res.status(500).json({
+
       error: "IPO API server error",
+
       details: error.message
+
     });
+
   }
 }
