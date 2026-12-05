@@ -1117,6 +1117,74 @@ body.light .ipo-premium-card,body:not(.light) .ipo-premium-card{background:#fffa
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 
+
+<style>
+#buybackPage{padding-bottom:18px}
+#buybackPage .buyback-page-header{display:flex;align-items:center;gap:10px}
+#buybackPage .buyback-page-header h2{font-size:20px;flex:1;min-width:0}
+.buyback-refresh{border:0;border-radius:24px;background:var(--gold);color:#111;font-weight:800;padding:10px 14px;font-size:13px;white-space:nowrap}
+.buyback-refresh:disabled{opacity:.65}
+.buyback-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:12px 15px 4px}
+.buyback-tab{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:12px;min-height:43px;font-weight:800;font-size:12px}
+.buyback-tab.active{background:var(--gold);border-color:var(--gold);color:#111}
+.buyback-updated{padding:7px 16px 10px;color:var(--muted);font-size:10px;text-align:right}
+.buyback-list{padding:0 14px;display:grid;gap:14px}
+.buyback-card{overflow:hidden;border:2px solid var(--gold);border-radius:20px;background:var(--card);box-shadow:0 4px 13px rgba(0,0,0,.10);min-width:0}
+.buyback-card-head{background:#111;color:#fff;display:flex;align-items:center;gap:9px;padding:11px 12px;min-height:58px}
+.buyback-megaphone{color:#ffd32a;font-size:24px;flex:0 0 auto}
+.buyback-company-name{font-size:15px;font-weight:800;line-height:1.25;min-width:0;flex:1;overflow-wrap:anywhere}
+.buyback-type-pill{background:#ffd21f;color:#111;border-radius:20px;padding:7px 9px;font-size:10px;font-weight:900;max-width:43%;text-align:center;line-height:1.2}
+.buyback-card-main{display:grid;grid-template-columns:minmax(96px,31%) minmax(0,1fr);gap:10px;padding:12px 10px 8px;align-items:stretch}
+.buyback-logo-box{border:2px solid var(--gold);border-radius:15px;background:#fff;min-height:132px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+.buyback-logo-box img{display:block;width:100%;height:100px;max-height:115px;object-fit:contain}
+.buyback-logo-fallback{color:#1b65b9;font-weight:900;font-size:23px;text-align:center;overflow-wrap:anywhere}
+.buyback-facts{min-width:0;display:grid;align-content:start}
+.buyback-fact{display:grid;grid-template-columns:31px minmax(0,1fr) auto;align-items:center;gap:7px;min-height:39px;padding:4px 0;border-bottom:1px solid var(--border)}
+.buyback-fact:last-child{border-bottom:0}
+.buyback-fact-icon{width:29px;height:29px;border-radius:9px;background:#ffd21f;color:#171717;display:grid;place-items:center;font-size:16px;font-weight:900}
+.buyback-fact-label{font-size:11px;color:var(--text);line-height:1.25;min-width:0}
+.buyback-fact-value{font-size:12px;font-weight:800;text-align:right;line-height:1.25;overflow-wrap:anywhere;max-width:112px}
+.buyback-premium{margin:4px 10px 8px;border:2px solid #b7d98d;background:#e7f7c9;color:#111;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;font-weight:900}
+.buyback-premium-label{font-size:16px}
+.buyback-premium-value{font-size:22px;color:#267a2d;white-space:nowrap}
+.buyback-bottom-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;padding:2px 10px 10px}
+.buyback-bottom-fact{display:flex;align-items:center;gap:6px;min-width:0;font-size:10px;line-height:1.25}
+.buyback-bottom-fact strong{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:auto}
+.buyback-bottom-icon{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:50%;background:#ffd21f;color:#111;font-weight:900;font-size:14px}
+.buyback-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 10px 11px}
+.buyback-action{min-height:44px;border:2px solid var(--gold);border-radius:13px;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:7px}
+.buyback-action.details{background:#111;color:#fff}
+.buyback-action.discuss{background:#ffd21f;color:#111}
+.buyback-empty{background:var(--card);border:1px dashed var(--border);border-radius:14px;padding:25px 16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+.buyback-disclaimer{padding:13px 18px 8px;color:var(--muted);font-size:10px;line-height:1.5;text-align:center}
+.more-item{cursor:pointer}
+.more-item-icon{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#f00;color:#fff;font-size:15px;font-weight:900;flex:0 0 26px}
+.more-item-arrow{margin-left:auto;color:var(--muted);font-size:23px}
+.buyback-modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center}
+.buyback-modal.open{display:flex}
+.buyback-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+.buyback-modal-card{position:relative;width:min(100%,600px);max-height:84dvh;overflow:auto;background:var(--bg);color:var(--text);border-radius:20px 20px 0 0;padding:17px 16px 24px;border:1px solid var(--border);box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.buyback-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.buyback-modal-head h3{font-size:18px}
+.buyback-modal-head button{border:0;background:var(--card2);color:var(--text);width:34px;height:34px;border-radius:50%;font-size:24px}
+.buyback-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.buyback-detail{padding:11px;border-radius:10px;background:var(--card);border:1px solid var(--border);min-width:0}
+.buyback-detail small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.buyback-detail strong{font-size:13px;overflow-wrap:anywhere}
+.buyback-source-link{display:inline-block;margin-top:14px;color:var(--gold);font-size:12px;font-weight:800;text-decoration:none}
+@media(max-width:380px){
+ .buyback-list{padding:0 10px;gap:11px}
+ .buyback-card-main{grid-template-columns:minmax(86px,29%) minmax(0,1fr);gap:8px;padding:10px 8px 7px}
+ .buyback-logo-box{min-height:119px;padding:5px}.buyback-logo-box img{height:90px}
+ .buyback-fact{grid-template-columns:26px minmax(0,1fr) auto;gap:5px;min-height:36px}
+ .buyback-fact-icon{width:25px;height:25px;font-size:14px}
+ .buyback-fact-label{font-size:10px}.buyback-fact-value{font-size:11px;max-width:92px}
+ .buyback-premium{padding:8px 10px}.buyback-premium-label{font-size:14px}.buyback-premium-value{font-size:20px}
+ .buyback-bottom-fact{font-size:9px;gap:4px}.buyback-bottom-fact strong{font-size:10px}
+ .buyback-action{font-size:12px;min-height:42px}
+}
+</style>
+
 </head>
 
 <body>
@@ -1372,7 +1440,7 @@ body.light .ipo-premium-card,body:not(.light) .ipo-premium-card{background:#fffa
 <div class="page" id="videoPage">
 
   <div class="video-watch-header">
-    <button class="back-btn" onclick="showPage('youtubePage','youtube')">‹</button>
+    <button class="back-btn" onclick="showPage('youtubePage','more')">‹</button>
     <div class="video-watch-brand">
       <span class="video-watch-logo">▶</span>
       <strong>YouTube</strong>
@@ -1464,6 +1532,31 @@ body.light .ipo-premium-card,body:not(.light) .ipo-premium-card{background:#fffa
 <!-- END PROFESSIONAL VIDEO PLAYER PAGE -->
 
 
+
+<!-- BUYBACK PAGE -->
+<div class="page" id="buybackPage">
+  <div class="page-header buyback-page-header">
+    <button class="back-btn" onclick="showPage('homePage','home')">‹</button>
+    <h2>Buyback Updates</h2>
+    <button class="buyback-refresh" id="buybackRefreshBtn" onclick="loadBuybacks(true)" aria-label="Refresh buyback updates">↻ <span>Refresh</span></button>
+  </div>
+  <div class="buyback-tabs" role="tablist" aria-label="Buyback status">
+    <button class="buyback-tab active" data-buyback-status="open" onclick="setBuybackStatus('open',this)">OPEN</button>
+    <button class="buyback-tab" data-buyback-status="upcoming" onclick="setBuybackStatus('upcoming',this)">UPCOMING</button>
+    <button class="buyback-tab" data-buyback-status="closed" onclick="setBuybackStatus('closed',this)">CLOSED</button>
+  </div>
+  <div class="buyback-updated" id="buybackUpdated">Checking latest exchange disclosures…</div>
+  <div id="buybackList" class="buyback-list" aria-live="polite"><div class="buyback-empty">Loading buyback updates…</div></div>
+  <p class="buyback-disclaimer">Latest available closing price may be delayed (not a live quote). Some offer fields may show Not disclosed when the public feed does not provide them. Verify the official offer document before acting.</p>
+</div>
+<div class="buyback-modal" id="buybackModal" aria-hidden="true">
+  <div class="buyback-modal-backdrop" onclick="closeBuybackDetails()"></div>
+  <section class="buyback-modal-card" role="dialog" aria-modal="true" aria-labelledby="buybackModalTitle">
+    <div class="buyback-modal-head"><h3 id="buybackModalTitle">Buyback Details</h3><button onclick="closeBuybackDetails()" aria-label="Close details">×</button></div>
+    <div id="buybackModalBody"></div>
+  </section>
+</div>
+
 <!-- MORE PAGE -->
 <div class="page" id="morePage">
   <div class="page-header">
@@ -1471,6 +1564,7 @@ body.light .ipo-premium-card,body:not(.light) .ipo-premium-card{background:#fffa
     <h2>More</h2>
   </div>
   <div class="more-list">
+    <div class="more-item" onclick="showPage('youtubePage','more')"><span class="more-item-icon more-youtube-icon">▶</span><span>YouTube</span><span class="more-item-arrow">›</span></div>
     <div class="more-item" onclick="showToast('IPO Calendar')">📅 <span>IPO Calendar</span></div>
     <div class="more-item" onclick="showToast('Settings coming soon')">⚙️ <span>Settings</span></div>
     <div class="more-item" onclick="showToast('About IPO Discussions')">ⓘ <span>About IPO Discussions</span></div>
@@ -1480,24 +1574,19 @@ body.light .ipo-premium-card,body:not(.light) .ipo-premium-card{background:#fffa
 <!-- BOTTOM NAV -->
 <nav class="bottom-nav">
   <a class="nav-item active" href="#" onclick="showPage('homePage','home');return false;">
-    <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>
-    <span>Home</span>
+    <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span>
   </a>
   <a class="nav-item" href="#" onclick="showPage('iposPage','ipos');return false;">
-    <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M8 16v-4M13 16V7M18 16V3"/></svg>
-    <span>IPOs</span>
+    <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M8 16v-4M13 16V7M18 16V3"/></svg><span>IPOs</span>
+  </a>
+  <a class="nav-item" href="#" onclick="showPage('buybackPage','buyback');return false;">
+    <svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5c0-1.7-2.2-3-5-3s-5 1.3-5 3 2.2 3 5 3 5 1.3 5 3-2.2 3-5 3-5-1.3-5-3"/><circle cx="12" cy="12" r="10"/></svg><span>Buyback</span>
   </a>
   <a class="nav-item" href="#" onclick="showPage('discussionPage','discussion');return false;">
-    <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.4A8 8 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z"/><path d="M8 11h8M8 15h5"/></svg>
-    <span>IPO Discussion</span>
-  </a>
-  <a class="nav-item" href="#" onclick="showPage('youtubePage','youtube');return false;">
-    <svg class="yt-icon" viewBox="0 0 24 24"><path d="M22 8a3 3 0 0 0-2-2c-1.8-.5-8-.5-8-.5s-6.2 0-8 .5a3 3 0 0 0-2 2 25 25 0 0 0-.5 4 25 25 0 0 0 .5 4 3 3 0 0 0 2 2c1.8.5 8 .5 8 .5s6.2 0 8-.5a3 3 0 0 0 2-2 25 25 0 0 0 .5-4 25 25 0 0 0-.5-4Z"/><path d="m10 9 5 3-5 3z"/></svg>
-    <span>YouTube</span>
+    <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.4A8 8 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z"/><path d="M8 11h8M8 15h5"/></svg><span>IPO Discussion</span>
   </a>
   <a class="nav-item" href="#" onclick="showPage('morePage','more');return false;">
-    <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
-    <span>More</span>
+    <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span>
   </a>
 </nav>
 
@@ -1529,7 +1618,7 @@ function showPage(pageId,navName) {
 
   document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
   const navItems = document.querySelectorAll(".nav-item");
-  const map = {home:0,ipos:1,discussion:2,youtube:3,more:4};
+  const map = {home:0,ipos:1,buyback:2,discussion:3,more:4,youtube:4};
   if(navName in map) navItems[map[navName]].classList.add("active");
 
   window.scrollTo(0,0);
@@ -1617,6 +1706,170 @@ if("serviceWorker" in navigator) {
       .catch(error => console.log("Service worker registration failed:",error));
   });
 }
+
+/* BUYBACK DATA + UI */
+let buybackRecords = [];
+let selectedBuybackStatus = "open";
+let buybackLoadBusy = false;
+const BUYBACK_EXCHANGE_URL = "https://www.nseindia.com/market-data/public-issues-tender";
+function buybackEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[ch]));
+}
+function buybackMoney(value) {
+  if (value === null || value === undefined || value === "") return "Not disclosed";
+  const n = Number(value);
+  return Number.isFinite(n) ? "₹ " + n.toLocaleString("en-IN",{maximumFractionDigits:2}) : String(value);
+}
+function buybackDate(value) {
+  if (!value) return "Not disclosed";
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return String(value);
+  return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});
+}
+function buybackStatus(item) {
+  const now = new Date();
+  const today = [now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
+  const open = item.openDate ? String(item.openDate).slice(0,10) : "";
+  const close = item.closeDate ? String(item.closeDate).slice(0,10) : "";
+  if (close && close < today) return "closed";
+  if (open && open > today) return "upcoming";
+  if (open && (!close || close >= today)) return "open";
+  return item.status || "upcoming";
+}
+function buybackCompanyInitials(name) {
+  return String(name || "BB").replace(/\b(limited|ltd|company|corporation)\b/ig,"").trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase() || "BB";
+}
+function setBuybackStatus(status, button) {
+  selectedBuybackStatus = status;
+  document.querySelectorAll(".buyback-tab").forEach(tab => tab.classList.toggle("active", tab === button));
+  renderBuybacks();
+}
+function buybackFact(icon,label,value) {
+  return `<div class="buyback-fact"><span class="buyback-fact-icon">${icon}</span><span class="buyback-fact-label">${label}</span><strong class="buyback-fact-value">${buybackEscape(value)}</strong></div>`;
+}
+function renderBuybacks() {
+  const list = document.getElementById("buybackList");
+  if (!list) return;
+  const items = buybackRecords.filter(item => buybackStatus(item) === selectedBuybackStatus);
+  if (!items.length) {
+    list.innerHTML = `<div class="buyback-empty">No ${selectedBuybackStatus} buybacks found in the latest available exchange feed.<br><small>Try Refresh or check the official exchange disclosures.</small></div>`;
+    return;
+  }
+  list.innerHTML = items.map((item,index) => {
+    const safeName = buybackEscape(item.company || item.symbol || "Company");
+    const logo = item.logoUrl ? `<img src="${buybackEscape(item.logoUrl)}" alt="${safeName} logo" loading="lazy" onerror="this.remove();this.parentElement.querySelector('.buyback-logo-fallback').hidden=false">` : "";
+    const initials = buybackEscape(buybackCompanyInitials(item.company || item.symbol));
+    const price = item.buybackPrice != null ? buybackMoney(item.buybackPrice) : "Not disclosed";
+    const recordDate = buybackDate(item.recordDate);
+    const issueSize = item.issueSize || "Not disclosed";
+    const type = item.buybackType || "Buyback";
+    const premium = item.premiumPct != null ? Number(item.premiumPct).toFixed(1) + "%" : "—";
+    const ratio = item.entitlementRatio || "Not disclosed";
+    const current = item.currentPrice != null ? buybackMoney(item.currentPrice) : "Not available";
+    return `<article class="buyback-card">
+      <div class="buyback-card-head"><span class="buyback-megaphone">📢</span><strong class="buyback-company-name">${safeName}</strong><span class="buyback-type-pill">${buybackEscape(type.toUpperCase())}</span></div>
+      <div class="buyback-card-main">
+        <div class="buyback-logo-box">${logo}<span class="buyback-logo-fallback" ${logo?'hidden':''}>${initials}</span></div>
+        <div class="buyback-facts">
+          ${buybackFact("▤","Buyback Price",price)}
+          ${buybackFact("▦","Record Date",recordDate)}
+          ${buybackFact("▣","Issue Size",issueSize)}
+          ${buybackFact("◆","Buyback Type",type)}
+        </div>
+      </div>
+      <div class="buyback-premium"><span class="buyback-premium-label">↗ &nbsp;Premium</span><strong class="buyback-premium-value">${buybackEscape(premium)}</strong></div>
+      <div class="buyback-bottom-facts">
+        <div class="buyback-bottom-fact"><span class="buyback-bottom-icon">♟</span><span>Entitlement Ratio</span><strong>${buybackEscape(ratio)}</strong></div>
+        <div class="buyback-bottom-fact"><span class="buyback-bottom-icon">₹</span><span>Current Price</span><strong>${buybackEscape(current)}</strong></div>
+      </div>
+      <div class="buyback-actions">
+        <button class="buyback-action details" onclick="openBuybackDetails(${index})">▤ &nbsp; Details</button>
+        <button class="buyback-action discuss" onclick="openBuybackDiscussion(${index})">◯ &nbsp; Discussion</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+async function enrichBuybackLogos(items) {
+  await Promise.all(items.map(async item => {
+    if (item.logoUrl || !(item.company || item.symbol)) return;
+    try {
+      const response = await fetch("https://logoapi.sh/search?q=" + encodeURIComponent(item.company || item.symbol));
+      if (!response.ok) return;
+      const result = await response.json();
+      const rows = Array.isArray(result.results) ? result.results : [];
+      const norm = value => String(value || "").toLowerCase().replace(/\b(limited|ltd|private|pvt|company|corporation|corp)\b/g,"").replace(/[^a-z0-9]/g,"");
+      const exact = rows.find(row => norm(row.name || row.title || row.company) === norm(item.company));
+      const candidate = exact && (exact.icon || exact.logo || exact.url || exact.image);
+      if (typeof candidate === "string" && /^https?:\/\//i.test(candidate)) item.logoUrl = candidate;
+    } catch(error) { console.warn("Buyback logo lookup failed", error); }
+  }));
+  renderBuybacks();
+}
+async function loadBuybacks(manual=false) {
+  if (buybackLoadBusy) return;
+  buybackLoadBusy = true;
+  const button = document.getElementById("buybackRefreshBtn");
+  const updated = document.getElementById("buybackUpdated");
+  if (button) { button.disabled = true; button.innerHTML = "↻ <span>Updating…</span>"; }
+  if (updated && manual) updated.textContent = "Fetching latest buyback disclosures…";
+  try {
+    const response = await fetch("/api/buyback" + (manual ? "?refresh=1" : ""), {
+      cache: manual ? "no-store" : "default",
+      headers: manual ? {"Cache-Control":"no-cache"} : {}
+    });
+    const result = await response.json();
+    if (!response.ok || !Array.isArray(result.data)) throw new Error(result.error || "Buyback feed unavailable");
+    buybackRecords = result.data;
+    await enrichBuybackLogos(buybackRecords);
+    renderBuybacks();
+    const stamp = result.updatedAt ? new Date(result.updatedAt) : new Date();
+    if (updated) updated.textContent = "Exchange data checked " + stamp.toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+  } catch(error) {
+    console.error("Buyback update failed:",error);
+    if (updated) updated.textContent = "Latest data could not be loaded. Please retry.";
+    if (!buybackRecords.length) {
+      const list = document.getElementById("buybackList");
+      if (list) list.innerHTML = `<div class="buyback-empty">Buyback data is temporarily unavailable.<br><small>${buybackEscape(error.message)}</small></div>`;
+    }
+  } finally {
+    buybackLoadBusy = false;
+    if (button) { button.disabled = false; button.innerHTML = "↻ <span>Refresh</span>"; }
+  }
+}
+function openBuybackDetails(index) {
+  const item = buybackRecords.filter(row => buybackStatus(row) === selectedBuybackStatus)[index];
+  if (!item) return;
+  const fields = [
+    ["Company",item.company || item.symbol],["Buyback Price",item.buybackPrice != null ? buybackMoney(item.buybackPrice) : "Not disclosed"],
+    ["Record Date",buybackDate(item.recordDate)],["Opening Date",buybackDate(item.openDate)],
+    ["Closing Date",buybackDate(item.closeDate)],["Issue Size",item.issueSize || "Not disclosed"],
+    ["Buyback Type",item.buybackType || "Not disclosed"],["Entitlement Ratio",item.entitlementRatio || "Not disclosed"],
+    ["Current Price",item.currentPrice != null ? buybackMoney(item.currentPrice) : "Not available"],
+    ["Premium",item.premiumPct != null ? Number(item.premiumPct).toFixed(2)+"%" : "Not available"],
+    ["Exchange",item.exchange || "NSE / BSE disclosure"],["Symbol",item.symbol || "Not disclosed"]
+  ];
+  document.getElementById("buybackModalTitle").textContent = (item.company || "Buyback") + " — Details";
+  document.getElementById("buybackModalBody").innerHTML =
+    `<div class="buyback-detail-grid">${fields.map(([k,v])=>`<div class="buyback-detail"><small>${buybackEscape(k)}</small><strong>${buybackEscape(v)}</strong></div>`).join("")}</div>
+    <a class="buyback-source-link" href="${BUYBACK_EXCHANGE_URL}" target="_blank" rel="noopener">View official NSE tender / buyback disclosures ↗</a>`;
+  const modal = document.getElementById("buybackModal");
+  modal.classList.add("open"); modal.setAttribute("aria-hidden","false");
+}
+function closeBuybackDetails() {
+  const modal = document.getElementById("buybackModal");
+  if (modal) { modal.classList.remove("open"); modal.setAttribute("aria-hidden","true"); }
+}
+function openBuybackDiscussion(index) {
+  const item = buybackRecords.filter(row => buybackStatus(row) === selectedBuybackStatus)[index];
+  if (!item) return;
+  showPage("discussionPage","discussion");
+  showToast("Community discussion: " + (item.company || item.symbol));
+}
+loadBuybacks(false);
+window.setInterval(() => {
+  if (document.visibilityState === "visible") loadBuybacks(false);
+}, 15 * 60 * 1000);
+
 </script>
   
 <!-- IPO DISCUSSION LIVE CHAT ADD-ON -->
