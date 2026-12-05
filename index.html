@@ -3124,6 +3124,7 @@ async function showIpoDetails(ipo) {
     const raw = String(firstIpoValue(ipo, ["applyUrl","applyLink","applicationUrl","brokerUrl","link"]) || "").trim();
     return /^https?:\/\//i.test(raw) ? raw : "";
   })();
+  const fmtIpoDetails = v => ipoValue(v, "Not Announced");
 
   const modal = document.createElement("div");
   modal.id = "ipoDetailModal";
@@ -3179,7 +3180,6 @@ async function showIpoDetails(ipo) {
 
   const content = modal.querySelector("#ipoDetailTabContent");
   const fmt = v => ipoValue(v, "N/A");
-  const fmtIpoDetails = v => ipoValue(v, "Not Announced");
   const card = (title, items, icon) => `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>${icon || "◆"}</span>${title}</h3><div class="ipo-detail-grid">${items.map(([k,v,ico])=>`<div class="ipo-detail-cell"><span class="ipo-cell-icon">${ico || "◆"}</span><small>${escapeHomeIpo(k)}</small><strong>${escapeHomeIpo(fmt(v))}</strong></div>`).join("")}</div></section>`;
   const setActiveTab = section => modal.querySelectorAll("[data-detail-tab]").forEach(btn => {
     const active = btn.dataset.detailTab === section;
