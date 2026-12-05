@@ -3146,7 +3146,7 @@ async function showIpoDetails(ipo) {
           <div class="ipo-profile-copy">
             <div class="ipo-profile-badges"><span>${board}</span><span class="ipo-profile-status status-${escapeHomeIpo(status)}">${escapeHomeIpo(status.toUpperCase())}</span></div>
             <h2>${escapeHomeIpo(company)}</h2>
-            <p>${escapeHomeIpo(fmtIpoDetails(firstIpoValue(ipo, ["about","description","businessDescription","tagline"]) || "IPO details and important information"))}</p>
+            <p>${escapeHomeIpo(ipoValue(firstIpoValue(ipo, ["about","description","businessDescription","tagline"]) || "IPO details and important information"))}</p>
             <small>${escapeHomeIpo(symbol || "Symbol not announced")}</small>
           </div>
         </div>
@@ -3278,33 +3278,52 @@ async function showIpoDetails(ipo) {
       const r = await fetch(`/api/ipo?symbol=${encodeURIComponent(symbol)}&section=${encodeURIComponent(section)}`);
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "Data not available");
-      const rows = Array.isArray(j.data) ? j.data : (j.data && typeof j.data === "object" ? [j.data] : []);
-      if (!rows.length) throw new Error("Data provider has not supplied this information yet.");
-      const d = rows[0] || {};
+      const payload = j.data;
+
       if (section === "subscription") {
+        // EJI returns one object for the latest snapshot, or an array when history=true.
+        const rows = Array.isArray(payload) ? payload : (payload && typeof payload === "object" ? [payload] : []);
+        if (!rows.length) throw new Error("Subscription data has not been supplied for this IPO yet.");
+        const latest = rows[rows.length - 1] || {};
+        const categories = Array.isArray(latest.categories) ? latest.categories : [];
+        const findCategory = pattern => categories.find(item => pattern.test(String(item.category || "")));
+        const retailItem = findCategory(/retail/i);
+        const niiItem = findCategory(/nii|non.?institutional/i);
+        const qibItem = findCategory(/qib|qualified institutional/i);
         const cats = [
-          ["Retail",d.retailTimes ?? d.retail],["NII",d.niiTimes ?? d.nii],["QIB",d.qibTimes ?? d.qib]
+          ["Retail", retailItem?.times],
+          ["NII", niiItem?.times],
+          ["QIB", qibItem?.times]
         ];
-        const total = d.totalTimes;
-        const pct = v => {
-          const n=Number(String(v ?? "").replace(/[x,%]/gi,"").trim());
-          return Number.isFinite(n) ? Math.max(0,Math.min(100,n/Math.max(1,Number(String(total ?? "").replace(/[x,%]/gi,"")))*100)) : 0;
+        const total = latest.totalTimes;
+        const asOf = latest.asOf;
+        const totalNumber = Number(total);
+        const pct = value => {
+          const n = Number(value);
+          return Number.isFinite(n) && Number.isFinite(totalNumber) && totalNumber > 0
+            ? Math.max(0, Math.min(100, n / totalNumber * 100)) : 0;
         };
-        content.innerHTML = `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>▥</span>Subscription Status</h3><div class="ipo-subscription-top"><div><small>Total Subscription</small><strong>${escapeHomeIpo(fmt(total))}${total !== undefined ? "x" : ""}</strong></div><div><small>Last Updated</small><strong>${escapeHomeIpo(fmt(d.asOf))}</strong></div></div>
-          <div class="ipo-subscription-categories">${cats.map(([name,val])=>`<div class="ipo-sub-row"><div><strong>${name}</strong><b>${escapeHomeIpo(fmt(val))}${val !== undefined ? "x" : ""}</b></div><div class="ipo-progress"><span style="width:${pct(val)}%"></span></div></div>`).join("")}</div>
-          <p class="ipo-detail-note">Category-wise subscription figures as provided by the data source. Values are not represented as live unless the provider updates them.</p></section>
-          ${rows.length>1 ? `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>◷</span>Subscription Trend</h3>${renderTrend(rows,"totalTimes","Subscription trend")}</section><section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>◷</span>Latest Updates</h3>${rows.slice().reverse().map(x=>`<p class="ipo-history-row"><strong>${escapeHomeIpo(fmt(x.asOf || x.date))}</strong><span>Total ${escapeHomeIpo(fmt(x.totalTimes))}x · Retail ${escapeHomeIpo(fmt(x.retailTimes ?? x.retail))}x · NII ${escapeHomeIpo(fmt(x.niiTimes ?? x.nii))}x · QIB ${escapeHomeIpo(fmt(x.qibTimes ?? x.qib))}x</span></p>`).join("")}</section>` : `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>◷</span>Latest Updates</h3><p class="ipo-detail-note">Only the latest available subscription snapshot was returned by the data provider.</p></section>`}
-          <p class="ipo-detail-disclaimer">Subscription data may change during the issue period. Verify the final figures with the exchange or registrar.</p>`;
+        const hasHistory = rows.length > 1;
+        content.innerHTML = `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>▥</span>Subscription Status</h3><div class="ipo-subscription-top"><div><small>Total Subscription</small><strong>${escapeHomeIpo(fmt(total))}${total != null ? "x" : ""}</strong></div><div><small>Last Updated</small><strong>${escapeHomeIpo(fmt(asOf))}</strong></div></div>
+          <div class="ipo-subscription-categories">${cats.map(([name,val])=>`<div class="ipo-sub-row"><div><strong>${name}</strong><b>${escapeHomeIpo(fmt(val))}${val != null ? "x" : ""}</b></div><div class="ipo-progress"><span style="width:${pct(val)}%"></span></div></div>`).join("")}</div>
+          <p class="ipo-detail-note">Category-wise figures are supplied by NSE through EJI. A category may show N/A when its offered quantity or subscription multiple is unavailable, including some SME issues.</p></section>
+          ${hasHistory ? `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>◷</span>Subscription Trend</h3>${renderTrend(rows,"totalTimes","Subscription trend")}</section><section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>◷</span>Latest Updates</h3>${rows.slice().reverse().map(x=>{const c=Array.isArray(x.categories)?x.categories:[];const find=p=>c.find(y=>p.test(String(y.category||"")))?.times;return `<p class="ipo-history-row"><strong>${escapeHomeIpo(fmt(x.asOf))}</strong><span>Total ${escapeHomeIpo(fmt(x.totalTimes))}x · Retail ${escapeHomeIpo(fmt(find(/retail/i)))}x · NII ${escapeHomeIpo(fmt(find(/nii|non.?institutional/i)))}x · QIB ${escapeHomeIpo(fmt(find(/qib|qualified institutional/i)))}x</span></p>`;}).join("")}</section>` : `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>◷</span>Latest Updates</h3><p class="ipo-detail-note">Only one subscription snapshot is currently available from the data provider.</p></section>`}
+          <p class="ipo-detail-disclaimer">Subscription data is sourced from exchange bid updates and may be delayed. Check the exchange for the latest official figures.</p>`;
       } else {
+        // EJI GMP response: data.latest is the current snapshot and data.history is the timeline.
+        const latest = payload && typeof payload === "object" ? (payload.latest || null) : null;
+        const history = payload && Array.isArray(payload.history) ? payload.history : [];
+        const d = latest || history[history.length - 1] || {};
+        if (!latest && !history.length) throw new Error("GMP data is not available for this IPO yet.");
+        const rows = history.length ? history : [d];
         const priceBandHigh = Number(ipo.priceBandHigh ?? ipo.issuePrice ?? 0);
-        const implied = d.impliedPrice;
         const gmpValue = d.gmp;
         const gmpPct = d.gmpPct;
-        const periodRows = rows;
-        content.innerHTML = `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>↗</span>Grey Market Premium</h3><div class="ipo-gmp-highlight"><small>Current GMP</small><strong>${escapeHomeIpo(fmt(gmpValue))}</strong><span>${escapeHomeIpo(fmt(gmpPct))}</span></div><div class="ipo-detail-grid">${[["Expected / Implied Listing Price",implied,"₹"],["Issue Price",priceBandHigh || price,"₹"],["Last Updated",d.asOf,"◷"],["Source",d.source,"⌁"]].map(([k,v,ic])=>`<div class="ipo-detail-cell"><span class="ipo-cell-icon">${ic}</span><small>${escapeHomeIpo(k)}</small><strong>${escapeHomeIpo(fmt(v))}</strong></div>`).join("")}</div></section>
-          <section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>⌁</span>GMP Trend</h3><div class="ipo-gmp-periods"><button class="active" data-gmp-period="1D">1D</button><button data-gmp-period="3D">3D</button><button data-gmp-period="1W">1W</button><button data-gmp-period="1M">1M</button></div>${renderTrend(periodRows,"gmp","GMP trend")}<p class="ipo-detail-note">Period selectors are visual controls; the available history returned by the data provider is shown below.</p></section>
-          ${rows.length>1 ? `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>▤</span>Historical GMP</h3><div class="ipo-history-table"><div class="ipo-history-head"><span>Date</span><span>GMP</span><span>Premium</span><span>Expected Price</span></div>${rows.slice().reverse().map(x=>`<div class="ipo-history-row ipo-history-grid"><span>${escapeHomeIpo(fmt(x.asOf || x.date))}</span><span>${escapeHomeIpo(fmt(x.gmp))}</span><span>${escapeHomeIpo(fmt(x.gmpPct))}</span><span>${escapeHomeIpo(fmt(x.impliedPrice))}</span></div>`).join("")}</div></section>` : `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>▤</span>Historical GMP</h3><p class="ipo-detail-note">Historical data is not available yet.</p></section>`}
-          <section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>ⓘ</span>Key Insights</h3><p class="ipo-detail-note">GMP is an unofficial grey-market indicator. It is not exchange data and does not guarantee the listing price or returns.</p></section>
+        const implied = d.impliedPrice;
+        content.innerHTML = `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>↗</span>Grey Market Premium</h3><div class="ipo-gmp-highlight"><small>Current GMP</small><strong>${escapeHomeIpo(fmt(gmpValue))}</strong><span>${gmpPct == null ? "N/A" : escapeHomeIpo(gmpPct + "%")}</span></div><div class="ipo-detail-grid">${[["Expected / Implied Listing Price",implied,"₹"],["Issue Price",priceBandHigh || price,"₹"],["Last Updated",d.asOf,"◷"],["Source",d.source || j.source,"⌁"]].map(([k,v,ic])=>`<div class="ipo-detail-cell"><span class="ipo-cell-icon">${ic}</span><small>${escapeHomeIpo(k)}</small><strong>${escapeHomeIpo(fmt(v))}</strong></div>`).join("")}</div></section>
+          <section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>⌁</span>GMP Trend</h3><div class="ipo-gmp-periods"><button class="active" data-gmp-period="1D">1D</button><button data-gmp-period="3D">3D</button><button data-gmp-period="1W">1W</button><button data-gmp-period="1M">1M</button></div>${renderTrend(rows,"gmp","GMP trend")}<p class="ipo-detail-note">The graph uses the complete history returned by the provider. Period buttons are currently display selectors and do not request separate historical ranges.</p></section>
+          ${rows.length>1 ? `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>▤</span>Historical GMP</h3><div class="ipo-history-table"><div class="ipo-history-head"><span>Date</span><span>GMP</span><span>Premium</span><span>Expected Price</span></div>${rows.slice().reverse().map(x=>`<div class="ipo-history-row ipo-history-grid"><span>${escapeHomeIpo(fmt(x.asOf))}</span><span>${escapeHomeIpo(fmt(x.gmp))}</span><span>${x.gmpPct == null ? "N/A" : escapeHomeIpo(x.gmpPct + "%")}</span><span>${escapeHomeIpo(fmt(x.impliedPrice))}</span></div>`).join("")}</div></section>` : `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>▤</span>Historical GMP</h3><p class="ipo-detail-note">Only one GMP update is currently available from the provider.</p></section>`}
+          <section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>ⓘ</span>Key Insights</h3><p class="ipo-detail-note">GMP is an unofficial grey-market indicator collected from an off-exchange source. It is not an exchange price, forecast or guarantee of listing returns.</p></section>
           <p class="ipo-detail-disclaimer">GMP is unofficial and speculative. Do not make an investment decision based only on GMP.</p>`;
         content.querySelectorAll("[data-gmp-period]").forEach(btn=>btn.addEventListener("click",()=> {
           content.querySelectorAll("[data-gmp-period]").forEach(b=>b.classList.toggle("active",b===btn));
