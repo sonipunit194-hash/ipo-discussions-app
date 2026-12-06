@@ -1143,12 +1143,13 @@ body.light .theme-switch-knob{transform:translateX(25px);background:linear-gradi
 /* DETAILS VIEW — isolated from all existing app screens */
 #ipoDetailView{position:fixed;inset:0;z-index:1000;display:none;overflow-y:auto;background:#fff9eb;color:#151515;padding-bottom:18px;font-family:Arial,sans-serif}
 #ipoDetailView.open{display:block}
-#ipoDetailView .id-header{height:94px;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#fffdf7;border-bottom:1px solid #e4c65f;position:sticky;top:0;z-index:3}
-#ipoDetailView .id-back,#ipoDetailView .id-share{border:0;background:transparent;color:#171717;width:42px;height:44px;display:grid;place-items:center;font-size:30px;cursor:pointer}
-#ipoDetailView .id-brand{display:flex;align-items:center;gap:10px;min-width:0}
-#ipoDetailView .id-brand img{width:68px;height:68px;object-fit:contain;border-radius:50%}
-#ipoDetailView .id-brand strong{display:block;color:#bd8c17;font-size:21px;line-height:1.1;white-space:nowrap}
-#ipoDetailView .id-brand small{display:block;color:#555;font-size:13px;margin-top:5px}
+#ipoDetailView .id-header{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 15px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:3}
+#ipoDetailView .id-back,#ipoDetailView .id-camera{border:0;background:transparent;color:var(--text);width:30px;height:34px;flex:0 0 30px;display:grid;place-items:center;padding:0;cursor:pointer}
+#ipoDetailView .id-back svg,#ipoDetailView .id-camera svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ipoDetailView .id-brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+#ipoDetailView .id-brand img{width:43px;height:43px;flex:0 0 43px;object-fit:contain;border-radius:10px}
+#ipoDetailView .id-brand strong{display:block;color:var(--gold);font-size:18px;line-height:1.1;white-space:nowrap;font-weight:800}
+#ipoDetailView .id-brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
 #ipoDetailView .id-content{padding:10px 16px 18px;max-width:720px;margin:auto}
 #ipoDetailView .id-profile{display:grid;grid-template-columns: minmax(112px,29%) 1fr auto;gap:12px;align-items:center;padding:12px;border:2px solid #e0c45c;border-radius:19px;background:linear-gradient(110deg,#fffef9,#fff4d2);box-shadow:0 2px 5px #8a6c2020;margin-bottom:16px}
 #ipoDetailView .id-company-logo{width:100%;aspect-ratio:1/1;border:2px solid #e8e1cf;border-radius:15px;background:#fff;display:grid;place-items:center;overflow:hidden}
@@ -1219,7 +1220,7 @@ body.light .theme-switch-knob{transform:translateX(25px);background:linear-gradi
 #ipoDetailView .id-info{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800}
 body:not(.light) #ipoDetailView{background:#0d0d0d;color:#f7f0df}
 body:not(.light) #ipoDetailView .id-header{background:#171717;border-color:#7f641d}
-body:not(.light) #ipoDetailView .id-back,body:not(.light) #ipoDetailView .id-share{color:#f3c84d}
+body:not(.light) #ipoDetailView .id-back,body:not(.light) #ipoDetailView .id-camera{color:#f3c84d}
 body:not(.light) #ipoDetailView .id-brand small{color:#c6c0b4}
 body:not(.light) #ipoDetailView .id-profile,body:not(.light) #ipoDetailView .id-card{background:#191919;color:#f8f2e4}
 body:not(.light) #ipoDetailView .id-profile-main h2,body:not(.light) #ipoDetailView .id-profile-main .id-legal,body:not(.light) #ipoDetailView .id-tagline,body:not(.light) #ipoDetailView .id-description,body:not(.light) #ipoDetailView .id-key-row,body:not(.light) #ipoDetailView .id-key-row strong,body:not(.light) #ipoDetailView .id-fin-item,body:not(.light) #ipoDetailView .id-date-row,body:not(.light) #ipoDetailView .id-calculator{color:#f8f2e4}
@@ -1232,6 +1233,101 @@ body:not(.light) #ipoDetailView .id-date-row{color:#f8f2e4}
 body:not(.light) #ipoDetailView .id-disclaimer{background:#3a3017;color:#fff3c7;border-color:#8c7029}
 @media(max-width:390px){#ipoDetailView .id-content{padding-left:10px;padding-right:10px}#ipoDetailView .id-profile{grid-template-columns:100px minmax(0,1fr) 92px;gap:8px;padding:9px}#ipoDetailView .id-status{min-width:92px}#ipoDetailView .id-status strong{font-size:16px}#ipoDetailView .id-apply{font-size:11px}#ipoDetailView .id-overview-body{grid-template-columns:1fr 112px;padding:12px}#ipoDetailView .id-bottom-grid{gap:8px}#ipoDetailView .id-calc-row{grid-template-columns:minmax(0,1fr) 72px}#ipoDetailView .id-key-row{grid-template-columns:28px minmax(0,1fr) auto;gap:4px}#ipoDetailView .id-icon{width:27px;height:27px}#ipoDetailView .id-icon svg{width:20px;height:20px}}
 @media(max-width:340px){#ipoDetailView .id-profile{grid-template-columns:86px minmax(0,1fr)}#ipoDetailView .id-status{grid-column:2;justify-self:start;display:flex;align-items:center}#ipoDetailView .id-status strong{padding:5px 8px}#ipoDetailView .id-apply{width:auto;border-top:0;border-left:1px solid #c7df92;padding:7px}#ipoDetailView .id-tabs{gap:4px}#ipoDetailView .id-tab{gap:3px;font-size:10px}#ipoDetailView .id-tab svg{width:18px;height:18px;flex-basis:18px}}
+
+
+
+/* MOBILE COMPACT FIT — Details page only */
+@media (max-width: 600px) {
+  #ipoDetailView .id-header{min-height:62px;padding:8px 10px;gap:7px}
+  #ipoDetailView .id-back,#ipoDetailView .id-camera{width:28px;height:32px;flex-basis:28px}
+  #ipoDetailView .id-back svg,#ipoDetailView .id-camera svg{width:23px;height:23px}
+  #ipoDetailView .id-brand{gap:8px}
+  #ipoDetailView .id-brand img{width:43px;height:43px;flex-basis:43px}
+  #ipoDetailView .id-brand strong{font-size:16px;line-height:1.05}
+  #ipoDetailView .id-brand small{font-size:9px;margin-top:3px}
+  #ipoDetailView .id-content{padding:5px 8px 7px}
+  #ipoDetailView .id-profile{grid-template-columns:78px minmax(0,1fr) 76px;gap:6px;padding:6px;border-radius:12px;margin-bottom:7px}
+  #ipoDetailView .id-company-logo{width:78px;height:78px;border-radius:10px}
+  #ipoDetailView .id-company-logo span{font-size:21px}
+  #ipoDetailView .id-profile-main h2{font-size:15px;line-height:1.02;margin:0 0 3px}
+  #ipoDetailView .id-profile-main .id-legal{font-size:9px;line-height:1.05;margin:0 0 4px}
+  #ipoDetailView .id-board{font-size:9px;padding:3px 7px;border-radius:10px}
+  #ipoDetailView .id-tagline{font-size:9px;line-height:1.05;margin-top:4px}
+  #ipoDetailView .id-status{min-width:0;border-radius:9px}
+  #ipoDetailView .id-status strong{font-size:13px;padding:6px 2px 4px}
+  #ipoDetailView .id-apply{font-size:9px;padding:5px 1px}
+  #ipoDetailView .id-tabs{gap:4px;margin-bottom:7px}
+  #ipoDetailView .id-tab{min-height:38px;border-radius:10px;font-size:10px;gap:3px;padding:3px 1px}
+  #ipoDetailView .id-tab svg{width:17px;height:17px;flex-basis:17px}
+  #ipoDetailView .id-card{border-width:1.5px;border-radius:12px;margin-bottom:7px}
+  #ipoDetailView .id-card-head{height:28px;padding:0 9px;gap:7px;font-size:13px}
+  #ipoDetailView .id-card-head svg{width:19px;height:19px;flex-basis:19px}
+  #ipoDetailView .id-overview-body{grid-template-columns:minmax(0,1fr) 88px;gap:7px;padding:6px 8px;min-height:48px}
+  #ipoDetailView .id-description{font-size:10px;line-height:1.2}
+  #ipoDetailView .id-company-brand{min-height:42px;padding-left:6px}
+  #ipoDetailView .id-company-brand img{max-height:26px}
+  #ipoDetailView .id-company-brand strong{font-size:14px}
+  #ipoDetailView .id-company-brand small{font-size:8px}
+  #ipoDetailView .id-key-grid{padding:4px 6px 5px}
+  #ipoDetailView .id-key-col{padding-right:5px}
+  #ipoDetailView .id-key-col+.id-key-col{padding-left:6px}
+  #ipoDetailView .id-key-row{grid-template-columns:21px minmax(0,1fr) auto;gap:3px;min-height:25px;font-size:9px}
+  #ipoDetailView .id-key-row strong{font-size:9px}
+  #ipoDetailView .id-icon{width:19px;height:19px;border-radius:6px}
+  #ipoDetailView .id-icon svg{width:14px;height:14px}
+  #ipoDetailView .id-fin-grid{padding:5px 3px 6px}
+  #ipoDetailView .id-fin-item{padding:0 2px}
+  #ipoDetailView .id-fin-icon{height:20px}
+  #ipoDetailView .id-fin-icon svg{width:19px;height:19px}
+  #ipoDetailView .id-fin-item b{font-size:9px;margin:2px 0}
+  #ipoDetailView .id-fin-item strong{font-size:9px}
+  #ipoDetailView .id-sub-wrap{padding:5px 7px 6px}
+  #ipoDetailView .id-sub-top{grid-template-columns:1fr 78px;gap:6px;margin-bottom:4px}
+  #ipoDetailView .id-progress{height:10px}
+  #ipoDetailView .id-total{padding:1px 3px;border-radius:8px}
+  #ipoDetailView .id-total strong{font-size:15px}
+  #ipoDetailView .id-total small{font-size:8px}
+  #ipoDetailView .id-sub-cats{padding-top:3px;font-size:10px}
+  #ipoDetailView .id-sub-cats b{font-size:10px;margin-top:2px}
+  #ipoDetailView .id-bottom-grid{gap:6px}
+  #ipoDetailView .id-bottom-grid .id-card-head{height:28px;font-size:10px;padding:0 5px;gap:4px}
+  #ipoDetailView .id-bottom-grid .id-card-head svg{width:17px;height:17px;flex-basis:17px}
+  #ipoDetailView .id-dates{padding:4px 6px 5px}
+  #ipoDetailView .id-date-row{grid-template-columns:minmax(0,1fr) 5px auto;gap:2px;padding:3px 0;font-size:9px}
+  #ipoDetailView .id-date-row strong{font-size:9px}
+  #ipoDetailView .id-calculator{padding:4px 5px 5px}
+  #ipoDetailView .id-calc-row{grid-template-columns:minmax(0,1fr) 48px;gap:3px;margin-bottom:3px;font-size:8px}
+  #ipoDetailView .id-calc-row input{height:21px;padding:2px 4px;font-size:9px;border-radius:5px}
+  #ipoDetailView .id-percent{grid-template-columns:1fr 18px;gap:2px}
+  #ipoDetailView .id-percent span{font-size:9px}
+  #ipoDetailView .id-calc-btn{font-size:10px;padding:4px 3px;margin:1px 0 3px;border-radius:7px}
+  #ipoDetailView .id-profit{font-size:9px}
+  #ipoDetailView .id-disclaimer{gap:6px;margin-top:6px;padding:5px 7px;border-width:1px;border-radius:9px;font-size:8px;line-height:1.2}
+  #ipoDetailView .id-info{width:23px;height:23px;flex-basis:23px;font-size:15px}
+  /* Fluid mobile sizing: keep every Overview box inside the phone width. */
+  #ipoDetailView .id-content{width:100%;max-width:100%;box-sizing:border-box;padding-left:8px;padding-right:8px}
+  #ipoDetailView .id-profile{grid-template-columns:clamp(62px,19vw,78px) minmax(0,1fr) clamp(66px,19vw,76px);gap:6px;padding:7px;box-sizing:border-box}
+  #ipoDetailView .id-company-logo{width:100%;height:auto;aspect-ratio:1/1}
+  #ipoDetailView .id-profile-main{min-width:0}
+  #ipoDetailView .id-profile-main h2{font-size:clamp(12px,3.7vw,15px);overflow-wrap:anywhere}
+  #ipoDetailView .id-profile-main .id-legal{font-size:clamp(8px,2.4vw,10px);overflow-wrap:anywhere}
+  #ipoDetailView .id-tagline{font-size:clamp(8px,2.4vw,9px);overflow-wrap:anywhere}
+  #ipoDetailView .id-status{width:100%;min-width:0}
+  #ipoDetailView .id-tabs{grid-template-columns:repeat(4,minmax(0,1fr));width:100%;box-sizing:border-box}
+  #ipoDetailView .id-tab{min-width:0;white-space:nowrap}
+  #ipoDetailView .id-card{width:100%;box-sizing:border-box}
+  #ipoDetailView .id-overview-body{grid-template-columns:minmax(0,1fr) clamp(68px,23vw,88px);box-sizing:border-box}
+  #ipoDetailView .id-key-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #ipoDetailView .id-key-row{grid-template-columns:20px minmax(0,1fr) auto;min-width:0}
+  #ipoDetailView .id-key-row span:nth-child(2){overflow-wrap:anywhere}
+  #ipoDetailView .id-key-row strong{min-width:0;overflow-wrap:anywhere}
+  #ipoDetailView .id-fin-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #ipoDetailView .id-bottom-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;gap:6px}
+  #ipoDetailView .id-bottom-grid .id-card{min-width:0}
+  #ipoDetailView .id-date-row{grid-template-columns:minmax(0,1fr) 5px auto;min-width:0}
+  #ipoDetailView .id-date-row strong{white-space:normal;text-align:right;overflow-wrap:anywhere}
+  #ipoDetailView .id-calc-row{grid-template-columns:minmax(0,1fr) clamp(42px,14vw,52px)}
+}
 
 </style>
   
@@ -1722,7 +1818,7 @@ body:not(.light) #ipoDetailView .id-disclaimer{background:#3a3017;color:#fff3c7;
   <div class="id-header">
     <button class="id-back" id="ipoDetailBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
     <div class="id-brand"><img src="/file_00000000386881fa9a7f793087377043.png" alt="IPO Discussions"><div><strong>IPO DISCUSSIONS</strong><small>Your IPO. Your Decisions.</small></div></div>
-    <button class="id-share" id="ipoDetailShare" type="button" aria-label="Share"><svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg></button>
+    <button class="id-camera" id="ipoDetailCamera" type="button" aria-label="Capture Overview screenshot" title="Capture Overview"><svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg></button>
   </div>
   <div class="id-content" id="ipoDetailCapture">
     <section class="id-profile">
@@ -1797,6 +1893,7 @@ body:not(.light) #ipoDetailView .id-disclaimer{background:#3a3017;color:#fff3c7;
 <div class="toast" id="toast"></div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 /* CHANNEL DETAILS
    Channel link and real video IDs will be connected after you share
@@ -3238,7 +3335,35 @@ function openIpoDetails(ipo) {
 }
 function closeIpoDetails(){const view=document.getElementById("ipoDetailView");view.classList.remove("open");view.setAttribute("aria-hidden","true");document.body.style.overflow="";}
 document.getElementById("ipoDetailBack")?.addEventListener("click",closeIpoDetails);
-document.getElementById("ipoDetailShare")?.addEventListener("click",async()=>{const title=document.getElementById("idIpoName")?.textContent||"IPO";if(navigator.share){try{await navigator.share({title:title+" IPO Details",text:"IPO details on IPO Discussions"});}catch(e){}}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).catch(()=>{});}});
+document.getElementById("ipoDetailCamera")?.addEventListener("click",async()=>{
+  const target=document.getElementById("ipoDetailCapture");
+  const button=document.getElementById("ipoDetailCamera");
+  if(!target) return;
+  if(typeof window.html2canvas!=="function"){
+    showToast("Screenshot tool could not load. Please try again.");
+    return;
+  }
+  button.disabled=true;
+  try{
+    const canvas=await window.html2canvas(target,{
+      scale:Math.min(2,window.devicePixelRatio||2),
+      useCORS:true,
+      backgroundColor:getComputedStyle(document.getElementById("ipoDetailView")).backgroundColor,
+      logging:false,
+      windowWidth:document.documentElement.clientWidth
+    });
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+    if(!blob) throw new Error("Image creation failed");
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;
+    link.download=(document.getElementById("idIpoName")?.textContent||"IPO").replace(/[^a-z0-9_-]+/gi,"-")+"-Overview.png";
+    document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    showToast("Overview screenshot captured.");
+  }catch(error){console.error("Overview screenshot failed:",error);showToast("Could not capture Overview screenshot.");}
+  finally{button.disabled=false;}
+});
 document.querySelectorAll("#ipoDetailView [data-id-tab]").forEach(tab=>tab.addEventListener("click",()=>{
   document.querySelectorAll("#ipoDetailView [data-id-tab]").forEach(item=>item.classList.toggle("active",item===tab));
   const target={overview:"idCompanyOverview",financial:"idFinancialHighlights",subscription:"idSubscriptionStatus",gmp:"idSubscriptionStatus"}[tab.dataset.idTab];
