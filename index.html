@@ -73,13 +73,8 @@ body.light .theme-btn{
   width:100%;padding:13px 10px;border:none;outline:none;
   background:transparent;color:var(--text);font-size:14px;
 }
- .channel-banner {width:100%;padding:12px 15px;overflow:hidden}
-.channel-banner-track {display:flex;width:400%;transition:transform .48s cubic-bezier(.22,.7,.2,1);touch-action:pan-y;will-change:transform}
-.channel-banner-slide {width:25%;flex:0 0 25%;}
-.channel-banner-slide img {width:100%;height:auto;display:block;border-radius:13px;user-select:none;-webkit-user-drag:none}
-.channel-banner-dots {display:flex;justify-content:center;align-items:center;gap:7px;padding-top:9px}
-.channel-banner-dot {width:7px;height:7px;padding:0;border:0;border-radius:50%;background:var(--muted);opacity:.45;cursor:pointer;transition:all .2s}
-.channel-banner-dot.active {width:19px;border-radius:8px;background:var(--gold);opacity:1}
+.channel-banner {width:100%;padding:12px 15px;overflow:hidden}
+.channel-banner img {width:100%;height:auto;display:block;border-radius:13px}
 section {padding:13px 15px}
 .section-heading {
   display:flex;justify-content:space-between;
@@ -528,12 +523,6 @@ section {padding:13px 15px}
 }
 
 
-/* HOME PULL-TO-REFRESH INDICATOR — overlays the page; does not shift content */
-.home-pull-indicator{position:fixed;top:76px;left:50%;z-index:50;display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:1px solid var(--border);border-radius:50%;background:var(--card);box-shadow:0 5px 18px rgba(0,0,0,.22);opacity:0;visibility:hidden;transform:translateX(-50%);transition:opacity .15s ease,visibility .15s;pointer-events:none}
-.home-pull-indicator.visible{opacity:1;visibility:visible}
-.home-pull-spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--gold);border-radius:50%;display:block;flex:0 0 20px}
-.home-pull-indicator.loading .home-pull-spinner{animation:ipoRefreshSpin .7s linear infinite}
-
 /* IPO DATA REFRESH CONTROLS */
 .ipo-refresh-row{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -542,16 +531,15 @@ section {padding:13px 15px}
 .ipo-refresh-row h3{font-size:16px;font-weight:800;min-width:0}
 .ipo-refresh-controls{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:100px}
 .ipo-refresh-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:0;
-  width:38px;height:36px;min-height:36px;padding:0;border:1px solid var(--gold);
-  border-radius:50%;background:var(--gold);color:#111;
-  font-size:0;font-weight:800;white-space:nowrap;cursor:pointer;flex:0 0 38px
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:36px;padding:0 12px;border:1px solid var(--gold);
+  border-radius:20px;background:var(--gold);color:#111;
+  font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer
 }
 .ipo-refresh-btn:disabled{opacity:.65;cursor:wait}
-.ipo-refresh-btn .refresh-symbol{font-size:21px;line-height:1}
+.ipo-refresh-btn .refresh-symbol{font-size:16px;line-height:1}
 .ipo-refresh-btn.is-loading .refresh-symbol{animation:ipoRefreshSpin .8s linear infinite}
-.ipo-refresh-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.ipo-refresh-status{display:none}
+.ipo-refresh-status{font-size:10px;color:var(--muted);text-align:right;white-space:nowrap}
 @keyframes ipoRefreshSpin{to{transform:rotate(360deg)}}
 
 /* HOME IPO SECTION */
@@ -1108,66 +1096,6 @@ body.light .ipo-premium-card,body:not(.light) .ipo-premium-card{background:#fffa
  .ipo-premium-actions button svg{width:22px;height:22px}
 }
 
-
-/* HOME HEADER TOOLS, COMPACT SEARCH, NOTIFICATIONS AND SLIDING THEME */
-.header-tools{display:flex;align-items:center;gap:7px;flex:0 0 auto}
-.header-icon-btn{position:relative;width:34px;height:38px;border:1px solid var(--border);border-radius:11px;background:var(--card2);color:var(--gold);font-size:23px;line-height:1;display:grid;place-items:center;cursor:pointer}
-.notification-btn{font-size:20px}
-.notification-btn i{position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:#ed3434;border:1px solid var(--card)}
-.theme-switch{position:relative;width:55px;height:30px;flex:0 0 55px;border:1px solid #c99b2d;border-radius:20px;background:#242424;color:#ffd15a;display:flex;align-items:center;justify-content:space-between;padding:0 6px;cursor:pointer;overflow:hidden}
-.theme-switch-sun,.theme-switch-moon{font-size:12px;line-height:1;z-index:1}
-.theme-switch-knob{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:linear-gradient(145deg,#ffe58b,#d8a52b);box-shadow:0 1px 4px #0006;transition:transform .22s ease}
-body.light .theme-switch{background:#f4e5bd}
-body.light .theme-switch-knob{transform:translateX(25px);background:linear-gradient(145deg,#fff,#e4c16a)}
-.home-search-panel{padding:8px 12px 2px;background:var(--bg)}
-.home-search-panel .search-box{min-height:43px}
-.home-search-panel .search-box input{padding:10px 8px}
-.home-search-panel #homeSearchClose{border:0;background:transparent;color:var(--muted);font-size:23px;padding:0 3px}
-.notification-panel{position:absolute;right:12px;top:72px;width:min(330px,calc(100vw - 24px));z-index:80;padding:14px;border:1px solid var(--border);border-radius:15px;background:var(--card);color:var(--text);box-shadow:0 12px 35px #0005}
-.notification-panel[hidden],.home-search-panel[hidden]{display:none!important}
-.notification-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.notification-panel-head strong{font-size:15px}
-.notification-panel-head button{border:0;background:transparent;color:var(--text);font-size:23px}
-.notification-panel p{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0}
-.notification-allow-btn{border:0;border-radius:20px;padding:9px 13px;background:var(--gold);color:#111;font-weight:800;font-size:12px}
-.notification-items{margin-top:10px;max-height:220px;overflow:auto}
-.notification-empty{text-align:center;padding:12px 4px}
-.notification-item{padding:10px;border:1px solid var(--border);border-radius:10px;margin-top:8px;font-size:12px;line-height:1.45}
-/* Banner cards stay separated while preserving swipe/autoplay */
-.channel-banner{width:100%;padding:12px 7px;overflow:hidden}
-.channel-banner-track{display:flex;width:100%;transition:transform .48s cubic-bezier(.22,.7,.2,1);touch-action:pan-y;will-change:transform}
-.channel-banner-slide{flex:0 0 100%;width:100%;padding:0 7px;min-width:0}
-.channel-banner-slide img{width:100%;height:auto;display:block;border-radius:13px;user-select:none;-webkit-user-drag:none}
-/* Refresh only animates its circular icon; it never moves page content */
-.ipo-refresh-btn.is-loading .refresh-symbol{display:inline-block;animation:ipoRefreshSpin .8s linear infinite}
-.ipo-refresh-btn.is-loading{font-size:0;min-width:38px;width:38px;padding:0}
-.ipo-refresh-btn.is-loading .refresh-symbol{font-size:20px}
-/* Full-screen, phone-friendly IPO details and data sub-pages */
-.ipo-detail-modal{padding:0;align-items:stretch;justify-content:center}
-.ipo-detail-panel{width:100%;max-width:600px;height:100%;max-height:100dvh;border:0;border-radius:0;padding:0;overflow:auto;background:var(--bg)}
-.ipo-detail-topbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:13px 15px;background:var(--card);border-bottom:1px solid var(--border)}
-.ipo-detail-topbar h3{flex:1;min-width:0;margin:0;font-size:16px;overflow-wrap:anywhere}
-.ipo-detail-topbar button{width:34px;height:34px;border:1px solid var(--border);border-radius:50%;background:var(--card2);color:var(--text);font-size:21px}
-.ipo-detail-content{padding:14px 13px 28px}
-.ipo-detail-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
-.ipo-detail-tab{min-width:0;padding:10px 3px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:11px;font-weight:800}
-.ipo-detail-tab.active{background:var(--gold);color:#111;border-color:var(--gold)}
-.ipo-detail-card{padding:13px;margin:10px 0;border:1px solid var(--border);border-radius:13px;background:var(--card);min-width:0}
-.ipo-detail-card h4{font-size:14px;margin-bottom:10px;color:var(--gold)}
-.ipo-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.ipo-detail-cell{padding:10px;border-radius:9px;background:var(--card2);min-width:0}
-.ipo-detail-cell small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
-.ipo-detail-cell strong{display:block;font-size:12px;overflow-wrap:anywhere}
-.ipo-detail-note{font-size:11px;line-height:1.55;color:var(--muted);margin:10px 0}
-.ipo-calculator{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.ipo-calculator label{font-size:11px;color:var(--muted)}
-.ipo-calculator input{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font-size:14px}
-.ipo-calc-result{grid-column:1/-1;padding:12px;border-radius:10px;background:#e8f4d5;color:#17230f;font-size:13px;font-weight:800;line-height:1.6}
-.ipo-detail-loading{text-align:center;padding:22px;color:var(--muted);font-size:12px}
-.ipo-doc-link{display:block;color:var(--gold);font-size:12px;margin:8px 0;overflow-wrap:anywhere}
-@media(max-width:380px){header{padding:10px 9px}.brand{gap:7px}.brand img{width:36px;height:36px}.brand h1{font-size:15px}.brand p{font-size:9px}.header-tools{gap:5px}.header-icon-btn{width:31px;height:35px}.theme-switch{width:49px;flex-basis:49px}.theme-switch-knob{width:20px;height:20px}.theme-switch-sun,.theme-switch-moon{font-size:10px}body.light .theme-switch-knob{transform:translateX(21px)}.ipo-detail-grid{gap:6px}.ipo-detail-cell{padding:8px}}
-
-
 </style>
   
 <!-- VERCEL ANALYTICS -->
@@ -1178,74 +1106,6 @@ body.light .theme-switch-knob{transform:translateX(25px);background:linear-gradi
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 
-
-<style>
-#buybackPage{padding-bottom:18px}
-#buybackPage .buyback-page-header{display:flex;align-items:center;gap:10px}
-#buybackPage .buyback-page-header h2{font-size:20px;flex:1;min-width:0}
-.buyback-refresh{border:0;border-radius:24px;background:var(--gold);color:#111;font-weight:800;padding:10px 14px;font-size:13px;white-space:nowrap}
-.buyback-refresh:disabled{opacity:.65}
-.buyback-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:12px 15px 4px}
-.buyback-tab{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:12px;min-height:43px;font-weight:800;font-size:12px}
-.buyback-tab.active{background:var(--gold);border-color:var(--gold);color:#111}
-.buyback-updated{padding:7px 16px 10px;color:var(--muted);font-size:10px;text-align:right}
-.buyback-list{padding:0 14px;display:grid;gap:14px}
-.buyback-card{overflow:hidden;border:2px solid var(--gold);border-radius:20px;background:var(--card);box-shadow:0 4px 13px rgba(0,0,0,.10);min-width:0}
-.buyback-card-head{background:#111;color:#fff;display:flex;align-items:center;gap:9px;padding:11px 12px;min-height:58px}
-.buyback-megaphone{color:#ffd32a;font-size:24px;flex:0 0 auto}
-.buyback-company-name{font-size:15px;font-weight:800;line-height:1.25;min-width:0;flex:1;overflow-wrap:anywhere}
-.buyback-type-pill{background:#ffd21f;color:#111;border-radius:20px;padding:7px 9px;font-size:10px;font-weight:900;max-width:43%;text-align:center;line-height:1.2}
-.buyback-card-main{display:grid;grid-template-columns:minmax(96px,31%) minmax(0,1fr);gap:10px;padding:12px 10px 8px;align-items:stretch}
-.buyback-logo-box{border:2px solid var(--gold);border-radius:15px;background:#fff;min-height:132px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
-.buyback-logo-box img{display:block;width:100%;height:100px;max-height:115px;object-fit:contain}
-.buyback-logo-fallback{color:#1b65b9;font-weight:900;font-size:23px;text-align:center;overflow-wrap:anywhere}
-.buyback-facts{min-width:0;display:grid;align-content:start}
-.buyback-fact{display:grid;grid-template-columns:31px minmax(0,1fr) auto;align-items:center;gap:7px;min-height:39px;padding:4px 0;border-bottom:1px solid var(--border)}
-.buyback-fact:last-child{border-bottom:0}
-.buyback-fact-icon{width:29px;height:29px;border-radius:9px;background:#ffd21f;color:#171717;display:grid;place-items:center;font-size:16px;font-weight:900}
-.buyback-fact-label{font-size:11px;color:var(--text);line-height:1.25;min-width:0}
-.buyback-fact-value{font-size:12px;font-weight:800;text-align:right;line-height:1.25;overflow-wrap:anywhere;max-width:112px}
-.buyback-premium{margin:4px 10px 8px;border:2px solid #b7d98d;background:#e7f7c9;color:#111;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;font-weight:900}
-.buyback-premium-label{font-size:16px}
-.buyback-premium-value{font-size:22px;color:#267a2d;white-space:nowrap}
-.buyback-bottom-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;padding:2px 10px 10px}
-.buyback-bottom-fact{display:flex;align-items:center;gap:6px;min-width:0;font-size:10px;line-height:1.25}
-.buyback-bottom-fact strong{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:auto}
-.buyback-bottom-icon{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:50%;background:#ffd21f;color:#111;font-weight:900;font-size:14px}
-.buyback-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 10px 11px}
-.buyback-action{min-height:44px;border:2px solid var(--gold);border-radius:13px;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:7px}
-.buyback-action.details{background:#111;color:#fff}
-.buyback-action.discuss{background:#ffd21f;color:#111}
-.buyback-empty{background:var(--card);border:1px dashed var(--border);border-radius:14px;padding:25px 16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
-.buyback-disclaimer{padding:13px 18px 8px;color:var(--muted);font-size:10px;line-height:1.5;text-align:center}
-.more-item{cursor:pointer}
-.more-item-icon{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#f00;color:#fff;font-size:15px;font-weight:900;flex:0 0 26px}
-.more-item-arrow{margin-left:auto;color:var(--muted);font-size:23px}
-.buyback-modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center}
-.buyback-modal.open{display:flex}
-.buyback-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.62)}
-.buyback-modal-card{position:relative;width:min(100%,600px);max-height:84dvh;overflow:auto;background:var(--bg);color:var(--text);border-radius:20px 20px 0 0;padding:17px 16px 24px;border:1px solid var(--border);box-shadow:0 -8px 30px rgba(0,0,0,.25)}
-.buyback-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.buyback-modal-head h3{font-size:18px}
-.buyback-modal-head button{border:0;background:var(--card2);color:var(--text);width:34px;height:34px;border-radius:50%;font-size:24px}
-.buyback-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.buyback-detail{padding:11px;border-radius:10px;background:var(--card);border:1px solid var(--border);min-width:0}
-.buyback-detail small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
-.buyback-detail strong{font-size:13px;overflow-wrap:anywhere}
-.buyback-source-link{display:inline-block;margin-top:14px;color:var(--gold);font-size:12px;font-weight:800;text-decoration:none}
-@media(max-width:380px){
- .buyback-list{padding:0 10px;gap:11px}
- .buyback-card-main{grid-template-columns:minmax(86px,29%) minmax(0,1fr);gap:8px;padding:10px 8px 7px}
- .buyback-logo-box{min-height:119px;padding:5px}.buyback-logo-box img{height:90px}
- .buyback-fact{grid-template-columns:26px minmax(0,1fr) auto;gap:5px;min-height:36px}
- .buyback-fact-icon{width:25px;height:25px;font-size:14px}
- .buyback-fact-label{font-size:10px}.buyback-fact-value{font-size:11px;max-width:92px}
- .buyback-premium{padding:8px 10px}.buyback-premium-label{font-size:14px}.buyback-premium-value{font-size:20px}
- .buyback-bottom-fact{font-size:9px;gap:4px}.buyback-bottom-fact strong{font-size:10px}
- .buyback-action{font-size:12px;min-height:42px}
-}
-</style>
-
 </head>
 
 <body>
@@ -1253,7 +1113,6 @@ body.light .theme-switch-knob{transform:translateX(25px);background:linear-gradi
 
 <!-- HOME PAGE -->
 <div class="page active" id="homePage">
-  <div class="home-pull-indicator" id="homePullIndicator" aria-hidden="true"><span class="home-pull-spinner"></span></div>
   <header>
     <div class="brand">
       <img src="/file_00000000386881fa9a7f793087377043.png" alt="IPO Discussions Logo">
@@ -1262,40 +1121,11 @@ body.light .theme-switch-knob{transform:translateX(25px);background:linear-gradi
         <p>Your IPO. Your Decisions.</p>
       </div>
     </div>
-    <div class="header-tools">
-      <button class="header-icon-btn" id="homeSearchToggle" type="button" aria-label="Search IPO" title="Search IPO">⌕</button>
-      <button class="header-icon-btn notification-btn" id="notificationBell" type="button" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><i id="notificationDot" hidden></i></button>
-      <button class="theme-switch" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Change theme" title="Switch theme"><span class="theme-switch-sun">☀</span><span class="theme-switch-knob"></span><span class="theme-switch-moon">☾</span></button>
-    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Change theme" title="Switch theme">☀</button>
   </header>
 
-  <div class="home-search-panel" id="homeSearchPanel" hidden>
-    <div class="search-box">
-      <span aria-hidden="true">⌕</span>
-      <input id="homeIpoSearchInput" type="search" placeholder="Search Mainboard IPO..." autocomplete="off" aria-label="Search Mainboard IPO">
-      <button type="button" id="homeSearchClose" aria-label="Close search">×</button>
-    </div>
-  </div>
-  <section class="notification-panel" id="notificationPanel" hidden aria-label="Notifications">
-    <div class="notification-panel-head"><strong>Notifications</strong><button type="button" id="notificationClose" aria-label="Close notifications">×</button></div>
-    <p id="notificationPermissionText">Allow notifications to receive important IPO updates.</p>
-    <button type="button" id="enableNotificationsBtn" class="notification-allow-btn">Enable Notifications</button>
-    <div id="notificationItems" class="notification-items"><p class="notification-empty">No new updates yet.</p></div>
-  </section>
-
-  <div class="channel-banner" id="homeBannerSlider" aria-label="IPO Discussions banners">
-    <div class="channel-banner-track" id="homeBannerTrack">
-      <div class="channel-banner-slide"><img src="/file_00000000893c81f5b5525d8fcd15f223.png" alt="IPO Discussions banner 1"></div>
-      <div class="channel-banner-slide"><img src="/file_00000000893c81f5b5525d8fcd15f223.png" alt="IPO Discussions banner 2"></div>
-      <div class="channel-banner-slide"><img src="/file_00000000893c81f5b5525d8fcd15f223.png" alt="IPO Discussions banner 3"></div>
-      <div class="channel-banner-slide"><img src="/file_00000000893c81f5b5525d8fcd15f223.png" alt="IPO Discussions banner 4"></div>
-    </div>
-    <div class="channel-banner-dots" id="homeBannerDots" aria-label="Choose banner">
-      <button class="channel-banner-dot active" type="button" aria-label="Banner 1" data-banner-dot="0"></button>
-      <button class="channel-banner-dot" type="button" aria-label="Banner 2" data-banner-dot="1"></button>
-      <button class="channel-banner-dot" type="button" aria-label="Banner 3" data-banner-dot="2"></button>
-      <button class="channel-banner-dot" type="button" aria-label="Banner 4" data-banner-dot="3"></button>
-    </div>
+  <div class="channel-banner">
+    <img src="/file_00000000893c81f5b5525d8fcd15f223.png" alt="IPO Discussions YouTube Banner">
   </div>
 
   
@@ -1519,7 +1349,7 @@ body.light .theme-switch-knob{transform:translateX(25px);background:linear-gradi
 <div class="page" id="videoPage">
 
   <div class="video-watch-header">
-    <button class="back-btn" onclick="showPage('youtubePage','more')">‹</button>
+    <button class="back-btn" onclick="showPage('youtubePage','youtube')">‹</button>
     <div class="video-watch-brand">
       <span class="video-watch-logo">▶</span>
       <strong>YouTube</strong>
@@ -1611,31 +1441,6 @@ body.light .theme-switch-knob{transform:translateX(25px);background:linear-gradi
 <!-- END PROFESSIONAL VIDEO PLAYER PAGE -->
 
 
-
-<!-- BUYBACK PAGE -->
-<div class="page" id="buybackPage">
-  <div class="page-header buyback-page-header">
-    <button class="back-btn" onclick="showPage('homePage','home')">‹</button>
-    <h2>Buyback Updates</h2>
-    <button class="buyback-refresh" id="buybackRefreshBtn" onclick="loadBuybacks(true)" aria-label="Refresh buyback updates">↻ <span>Refresh</span></button>
-  </div>
-  <div class="buyback-tabs" role="tablist" aria-label="Buyback status">
-    <button class="buyback-tab active" data-buyback-status="open" onclick="setBuybackStatus('open',this)">OPEN</button>
-    <button class="buyback-tab" data-buyback-status="upcoming" onclick="setBuybackStatus('upcoming',this)">UPCOMING</button>
-    <button class="buyback-tab" data-buyback-status="closed" onclick="setBuybackStatus('closed',this)">CLOSED</button>
-  </div>
-  <div class="buyback-updated" id="buybackUpdated">Checking latest exchange disclosures…</div>
-  <div id="buybackList" class="buyback-list" aria-live="polite"><div class="buyback-empty">Loading buyback updates…</div></div>
-  <p class="buyback-disclaimer">Latest available closing price may be delayed (not a live quote). Some offer fields may show Not disclosed when the public feed does not provide them. Verify the official offer document before acting.</p>
-</div>
-<div class="buyback-modal" id="buybackModal" aria-hidden="true">
-  <div class="buyback-modal-backdrop" onclick="closeBuybackDetails()"></div>
-  <section class="buyback-modal-card" role="dialog" aria-modal="true" aria-labelledby="buybackModalTitle">
-    <div class="buyback-modal-head"><h3 id="buybackModalTitle">Buyback Details</h3><button onclick="closeBuybackDetails()" aria-label="Close details">×</button></div>
-    <div id="buybackModalBody"></div>
-  </section>
-</div>
-
 <!-- MORE PAGE -->
 <div class="page" id="morePage">
   <div class="page-header">
@@ -1643,7 +1448,6 @@ body.light .theme-switch-knob{transform:translateX(25px);background:linear-gradi
     <h2>More</h2>
   </div>
   <div class="more-list">
-    <div class="more-item" onclick="showPage('youtubePage','more')"><span class="more-item-icon more-youtube-icon">▶</span><span>YouTube</span><span class="more-item-arrow">›</span></div>
     <div class="more-item" onclick="showToast('IPO Calendar')">📅 <span>IPO Calendar</span></div>
     <div class="more-item" onclick="showToast('Settings coming soon')">⚙️ <span>Settings</span></div>
     <div class="more-item" onclick="showToast('About IPO Discussions')">ⓘ <span>About IPO Discussions</span></div>
@@ -1653,19 +1457,24 @@ body.light .theme-switch-knob{transform:translateX(25px);background:linear-gradi
 <!-- BOTTOM NAV -->
 <nav class="bottom-nav">
   <a class="nav-item active" href="#" onclick="showPage('homePage','home');return false;">
-    <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span>
+    <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>
+    <span>Home</span>
   </a>
   <a class="nav-item" href="#" onclick="showPage('iposPage','ipos');return false;">
-    <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M8 16v-4M13 16V7M18 16V3"/></svg><span>IPOs</span>
-  </a>
-  <a class="nav-item" href="#" onclick="showPage('buybackPage','buyback');return false;">
-    <svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5c0-1.7-2.2-3-5-3s-5 1.3-5 3 2.2 3 5 3 5 1.3 5 3-2.2 3-5 3-5-1.3-5-3"/><circle cx="12" cy="12" r="10"/></svg><span>Buyback</span>
+    <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M8 16v-4M13 16V7M18 16V3"/></svg>
+    <span>IPOs</span>
   </a>
   <a class="nav-item" href="#" onclick="showPage('discussionPage','discussion');return false;">
-    <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.4A8 8 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z"/><path d="M8 11h8M8 15h5"/></svg><span>IPO Discussion</span>
+    <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.4A8 8 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z"/><path d="M8 11h8M8 15h5"/></svg>
+    <span>IPO Discussion</span>
+  </a>
+  <a class="nav-item" href="#" onclick="showPage('youtubePage','youtube');return false;">
+    <svg class="yt-icon" viewBox="0 0 24 24"><path d="M22 8a3 3 0 0 0-2-2c-1.8-.5-8-.5-8-.5s-6.2 0-8 .5a3 3 0 0 0-2 2 25 25 0 0 0-.5 4 25 25 0 0 0 .5 4 3 3 0 0 0 2 2c1.8.5 8 .5 8 .5s6.2 0 8-.5a3 3 0 0 0 2-2 25 25 0 0 0 .5-4 25 25 0 0 0-.5-4Z"/><path d="m10 9 5 3-5 3z"/></svg>
+    <span>YouTube</span>
   </a>
   <a class="nav-item" href="#" onclick="showPage('morePage','more');return false;">
-    <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span>
+    <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+    <span>More</span>
   </a>
 </nav>
 
@@ -1681,11 +1490,15 @@ const CHANNEL_URL = "https://www.youtube.com/@ipodiscussions";
 function toggleTheme() {
   document.body.classList.toggle("light");
   const light = document.body.classList.contains("light");
-  localStorage.setItem("ipoTheme", light ? "light" : "dark");
+  document.getElementById("themeBtn").textContent = light ? "☾" : "☀";
+  localStorage.setItem("ipoTheme",light ? "light" : "dark");
 }
 
 const savedTheme = localStorage.getItem("ipoTheme");
-if (savedTheme === "light") document.body.classList.add("light");
+if(savedTheme === "light") {
+  document.body.classList.add("light");
+  document.getElementById("themeBtn").textContent = "☾";
+}
 
 function showPage(pageId,navName) {
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
@@ -1693,7 +1506,7 @@ function showPage(pageId,navName) {
 
   document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
   const navItems = document.querySelectorAll(".nav-item");
-  const map = {home:0,ipos:1,buyback:2,discussion:3,more:4,youtube:4};
+  const map = {home:0,ipos:1,discussion:2,youtube:3,more:4};
   if(navName in map) navItems[map[navName]].classList.add("active");
 
   window.scrollTo(0,0);
@@ -1713,12 +1526,20 @@ function filterIPO(type,button) {
   updateEmptyMessage();
 }
 
+const searchInput = document.getElementById("searchInput");
+if (searchInput) {
+  searchInput.addEventListener("input",function() {
+    const query = this.value.toLowerCase().trim();
+    document.querySelectorAll(".ipo-card").forEach(card => {
+      card.style.display = card.textContent.toLowerCase().includes(query) ? "block" : "none";
+    });
+    updateEmptyMessage();
+  });
+}
 
 function updateEmptyMessage() {
-  const empty = document.getElementById("emptyMessage");
-  if (!empty) return;
   const visible = [...document.querySelectorAll(".ipo-card")].some(card => card.style.display !== "none");
-  empty.style.display = visible ? "none" : "block";
+  document.getElementById("emptyMessage").style.display = visible ? "none" : "block";
 }
 
 function switchYTTab(tab,button) {
@@ -1773,170 +1594,6 @@ if("serviceWorker" in navigator) {
       .catch(error => console.log("Service worker registration failed:",error));
   });
 }
-
-/* BUYBACK DATA + UI */
-let buybackRecords = [];
-let selectedBuybackStatus = "open";
-let buybackLoadBusy = false;
-const BUYBACK_EXCHANGE_URL = "https://www.nseindia.com/market-data/public-issues-tender";
-function buybackEscape(value) {
-  return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[ch]));
-}
-function buybackMoney(value) {
-  if (value === null || value === undefined || value === "") return "Not disclosed";
-  const n = Number(value);
-  return Number.isFinite(n) ? "₹ " + n.toLocaleString("en-IN",{maximumFractionDigits:2}) : String(value);
-}
-function buybackDate(value) {
-  if (!value) return "Not disclosed";
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return String(value);
-  return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});
-}
-function buybackStatus(item) {
-  const now = new Date();
-  const today = [now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
-  const open = item.openDate ? String(item.openDate).slice(0,10) : "";
-  const close = item.closeDate ? String(item.closeDate).slice(0,10) : "";
-  if (close && close < today) return "closed";
-  if (open && open > today) return "upcoming";
-  if (open && (!close || close >= today)) return "open";
-  return item.status || "upcoming";
-}
-function buybackCompanyInitials(name) {
-  return String(name || "BB").replace(/\b(limited|ltd|company|corporation)\b/ig,"").trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase() || "BB";
-}
-function setBuybackStatus(status, button) {
-  selectedBuybackStatus = status;
-  document.querySelectorAll(".buyback-tab").forEach(tab => tab.classList.toggle("active", tab === button));
-  renderBuybacks();
-}
-function buybackFact(icon,label,value) {
-  return `<div class="buyback-fact"><span class="buyback-fact-icon">${icon}</span><span class="buyback-fact-label">${label}</span><strong class="buyback-fact-value">${buybackEscape(value)}</strong></div>`;
-}
-function renderBuybacks() {
-  const list = document.getElementById("buybackList");
-  if (!list) return;
-  const items = buybackRecords.filter(item => buybackStatus(item) === selectedBuybackStatus);
-  if (!items.length) {
-    list.innerHTML = `<div class="buyback-empty">No ${selectedBuybackStatus} buybacks found in the latest available exchange feed.<br><small>Try Refresh or check the official exchange disclosures.</small></div>`;
-    return;
-  }
-  list.innerHTML = items.map((item,index) => {
-    const safeName = buybackEscape(item.company || item.symbol || "Company");
-    const logo = item.logoUrl ? `<img src="${buybackEscape(item.logoUrl)}" alt="${safeName} logo" loading="lazy" onerror="this.remove();this.parentElement.querySelector('.buyback-logo-fallback').hidden=false">` : "";
-    const initials = buybackEscape(buybackCompanyInitials(item.company || item.symbol));
-    const price = item.buybackPrice != null ? buybackMoney(item.buybackPrice) : "Not disclosed";
-    const recordDate = buybackDate(item.recordDate);
-    const issueSize = item.issueSize || "Not disclosed";
-    const type = item.buybackType || "Buyback";
-    const premium = item.premiumPct != null ? Number(item.premiumPct).toFixed(1) + "%" : "—";
-    const ratio = item.entitlementRatio || "Not disclosed";
-    const current = item.currentPrice != null ? buybackMoney(item.currentPrice) : "Not available";
-    return `<article class="buyback-card">
-      <div class="buyback-card-head"><span class="buyback-megaphone">📢</span><strong class="buyback-company-name">${safeName}</strong><span class="buyback-type-pill">${buybackEscape(type.toUpperCase())}</span></div>
-      <div class="buyback-card-main">
-        <div class="buyback-logo-box">${logo}<span class="buyback-logo-fallback" ${logo?'hidden':''}>${initials}</span></div>
-        <div class="buyback-facts">
-          ${buybackFact("▤","Buyback Price",price)}
-          ${buybackFact("▦","Record Date",recordDate)}
-          ${buybackFact("▣","Issue Size",issueSize)}
-          ${buybackFact("◆","Buyback Type",type)}
-        </div>
-      </div>
-      <div class="buyback-premium"><span class="buyback-premium-label">↗ &nbsp;Premium</span><strong class="buyback-premium-value">${buybackEscape(premium)}</strong></div>
-      <div class="buyback-bottom-facts">
-        <div class="buyback-bottom-fact"><span class="buyback-bottom-icon">♟</span><span>Entitlement Ratio</span><strong>${buybackEscape(ratio)}</strong></div>
-        <div class="buyback-bottom-fact"><span class="buyback-bottom-icon">₹</span><span>Current Price</span><strong>${buybackEscape(current)}</strong></div>
-      </div>
-      <div class="buyback-actions">
-        <button class="buyback-action details" onclick="openBuybackDetails(${index})">▤ &nbsp; Details</button>
-        <button class="buyback-action discuss" onclick="openBuybackDiscussion(${index})">◯ &nbsp; Discussion</button>
-      </div>
-    </article>`;
-  }).join("");
-}
-async function enrichBuybackLogos(items) {
-  await Promise.all(items.map(async item => {
-    if (item.logoUrl || !(item.company || item.symbol)) return;
-    try {
-      const response = await fetch("https://logoapi.sh/search?q=" + encodeURIComponent(item.company || item.symbol));
-      if (!response.ok) return;
-      const result = await response.json();
-      const rows = Array.isArray(result.results) ? result.results : [];
-      const norm = value => String(value || "").toLowerCase().replace(/\b(limited|ltd|private|pvt|company|corporation|corp)\b/g,"").replace(/[^a-z0-9]/g,"");
-      const exact = rows.find(row => norm(row.name || row.title || row.company) === norm(item.company));
-      const candidate = exact && (exact.icon || exact.logo || exact.url || exact.image);
-      if (typeof candidate === "string" && /^https?:\/\//i.test(candidate)) item.logoUrl = candidate;
-    } catch(error) { console.warn("Buyback logo lookup failed", error); }
-  }));
-  renderBuybacks();
-}
-async function loadBuybacks(manual=false) {
-  if (buybackLoadBusy) return;
-  buybackLoadBusy = true;
-  const button = document.getElementById("buybackRefreshBtn");
-  const updated = document.getElementById("buybackUpdated");
-  if (button) { button.disabled = true; button.innerHTML = "↻ <span>Updating…</span>"; }
-  if (updated && manual) updated.textContent = "Fetching latest buyback disclosures…";
-  try {
-    const response = await fetch("/api/buyback" + (manual ? "?refresh=1" : ""), {
-      cache: manual ? "no-store" : "default",
-      headers: manual ? {"Cache-Control":"no-cache"} : {}
-    });
-    const result = await response.json();
-    if (!response.ok || !Array.isArray(result.data)) throw new Error(result.error || "Buyback feed unavailable");
-    buybackRecords = result.data;
-    await enrichBuybackLogos(buybackRecords);
-    renderBuybacks();
-    const stamp = result.updatedAt ? new Date(result.updatedAt) : new Date();
-    if (updated) updated.textContent = "Exchange data checked " + stamp.toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
-  } catch(error) {
-    console.error("Buyback update failed:",error);
-    if (updated) updated.textContent = "Latest data could not be loaded. Please retry.";
-    if (!buybackRecords.length) {
-      const list = document.getElementById("buybackList");
-      if (list) list.innerHTML = `<div class="buyback-empty">Buyback data is temporarily unavailable.<br><small>${buybackEscape(error.message)}</small></div>`;
-    }
-  } finally {
-    buybackLoadBusy = false;
-    if (button) { button.disabled = false; button.innerHTML = "↻ <span>Refresh</span>"; }
-  }
-}
-function openBuybackDetails(index) {
-  const item = buybackRecords.filter(row => buybackStatus(row) === selectedBuybackStatus)[index];
-  if (!item) return;
-  const fields = [
-    ["Company",item.company || item.symbol],["Buyback Price",item.buybackPrice != null ? buybackMoney(item.buybackPrice) : "Not disclosed"],
-    ["Record Date",buybackDate(item.recordDate)],["Opening Date",buybackDate(item.openDate)],
-    ["Closing Date",buybackDate(item.closeDate)],["Issue Size",item.issueSize || "Not disclosed"],
-    ["Buyback Type",item.buybackType || "Not disclosed"],["Entitlement Ratio",item.entitlementRatio || "Not disclosed"],
-    ["Current Price",item.currentPrice != null ? buybackMoney(item.currentPrice) : "Not available"],
-    ["Premium",item.premiumPct != null ? Number(item.premiumPct).toFixed(2)+"%" : "Not available"],
-    ["Exchange",item.exchange || "NSE / BSE disclosure"],["Symbol",item.symbol || "Not disclosed"]
-  ];
-  document.getElementById("buybackModalTitle").textContent = (item.company || "Buyback") + " — Details";
-  document.getElementById("buybackModalBody").innerHTML =
-    `<div class="buyback-detail-grid">${fields.map(([k,v])=>`<div class="buyback-detail"><small>${buybackEscape(k)}</small><strong>${buybackEscape(v)}</strong></div>`).join("")}</div>
-    <a class="buyback-source-link" href="${BUYBACK_EXCHANGE_URL}" target="_blank" rel="noopener">View official NSE tender / buyback disclosures ↗</a>`;
-  const modal = document.getElementById("buybackModal");
-  modal.classList.add("open"); modal.setAttribute("aria-hidden","false");
-}
-function closeBuybackDetails() {
-  const modal = document.getElementById("buybackModal");
-  if (modal) { modal.classList.remove("open"); modal.setAttribute("aria-hidden","true"); }
-}
-function openBuybackDiscussion(index) {
-  const item = buybackRecords.filter(row => buybackStatus(row) === selectedBuybackStatus)[index];
-  if (!item) return;
-  showPage("discussionPage","discussion");
-  showToast("Community discussion: " + (item.company || item.symbol));
-}
-loadBuybacks(false);
-window.setInterval(() => {
-  if (document.visibilityState === "visible") loadBuybacks(false);
-}, 15 * 60 * 1000);
-
 </script>
   
 <!-- IPO DISCUSSION LIVE CHAT ADD-ON -->
@@ -2057,139 +1714,330 @@ window.setInterval(() => {
   .chat-shell {height:calc(100dvh - 140px)}
 }
 
-/* IPO DETAILS - polished cream, black and gold full-screen layout */
-.ipo-detail-panel{background:#f8f1df!important;color:#191714!important}
-body.light .ipo-detail-panel{background:#fbf7ed!important}
-.ipo-detail-topbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:14px 15px;background:var(--card)!important;border-bottom:1px solid var(--border)!important;color:var(--text)}
-.ipo-detail-topbar .ipo-detail-back,.ipo-detail-topbar .ipo-detail-camera{flex:0 0 auto;width:auto;height:auto;min-width:0;padding:0;border:0;background:transparent;color:var(--gold);font-size:23px;line-height:1;display:grid;place-items:center;border-radius:0;cursor:pointer;box-shadow:none}
-.ipo-detail-topbar .ipo-detail-back{font-size:25px;font-weight:500}
-body.light .ipo-detail-topbar .ipo-detail-back,body.light .ipo-detail-topbar .ipo-detail-camera{color:#111}
-.ipo-detail-brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
-.ipo-detail-brand img{width:43px;height:43px;flex:0 0 43px;object-fit:contain;border-radius:10px}
-.ipo-detail-brand div{display:flex;flex-direction:column;min-width:0}
-.ipo-detail-brand strong{font-size:18px;letter-spacing:0;color:var(--gold);white-space:nowrap}
-.ipo-detail-brand small{font-size:10px;color:var(--muted);margin-top:3px}
-.ipo-detail-brand-arrow{display:none}
-.ipo-detail-camera svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:380px){.ipo-detail-topbar{padding:10px 9px;gap:7px}.ipo-detail-brand{gap:7px}.ipo-detail-brand img{width:36px;height:36px;flex-basis:36px}.ipo-detail-brand strong{font-size:15px}.ipo-detail-brand small{font-size:9px}.ipo-detail-topbar .ipo-detail-back{font-size:22px}.ipo-detail-camera svg{width:18px;height:18px}}
-.ipo-detail-content{padding:12px 12px 32px}
-.ipo-profile-card{padding:13px;background:#fff9e9;border:1.5px solid #c99c2e;border-radius:15px;box-shadow:0 3px 10px #5b42151a}
-.ipo-profile-main{display:flex;align-items:center;gap:12px}
-.ipo-profile-logo{width:72px;height:72px;flex:0 0 72px;border:1px solid #d7b75c;border-radius:13px;background:#fff;display:grid;place-items:center;overflow:hidden}
-.ipo-profile-logo img{width:100%;height:100%;object-fit:contain;padding:5px}
-.ipo-profile-logo span{font-size:28px;font-weight:900;color:#a47a18}
-.ipo-profile-copy{min-width:0;flex:1}
-.ipo-profile-badges{display:flex;flex-wrap:wrap;gap:5px}
-.ipo-profile-badges span{font-size:9px;font-weight:900;letter-spacing:.4px;padding:4px 7px;border-radius:20px;background:#111;color:#f2cf6b}
-.ipo-profile-badges .ipo-profile-status{background:#e9dfc4;color:#342a12}
-.ipo-profile-badges .status-open{background:#d9efcf;color:#245b22}
-.ipo-profile-badges .status-upcoming{background:#e8e2f8;color:#51408c}
-.ipo-profile-badges .status-closed,.ipo-profile-badges .status-listed{background:#e8e1d4;color:#5b4a30}
-.ipo-profile-copy h2{font-size:16px;line-height:1.25;margin:7px 0 4px;color:#17140e;overflow-wrap:anywhere}
-.ipo-profile-copy p{font-size:10px;line-height:1.4;color:#6b604b;margin:0 0 4px}
-.ipo-profile-copy>small{font-size:9px;color:#8a7136;font-weight:800}
-.ipo-profile-apply{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;margin-top:12px;padding:11px;border-radius:10px;background:linear-gradient(110deg,#17130b,#050505);border:1px solid #c99c2e;color:#f6d36b;text-decoration:none;font-size:12px;font-weight:900}
-.ipo-profile-apply-disabled{background:#eee5d0;color:#796a4a;border-color:#d9c99d}
-.ipo-detail-tabs{gap:5px;margin:12px 0}
-.ipo-detail-tab{background:#090909!important;border:1px solid #b88d25!important;color:#f5d477!important;border-radius:9px;padding:11px 2px;font-size:11px}
-.ipo-detail-tab.active{background:#e5b93f!important;color:#15110a!important;border-color:#9b741b!important}
-.ipo-detail-card{background:#fff9e9!important;border:1.5px solid #c99c2e!important;border-radius:13px;padding:12px;margin:10px 0;box-shadow:0 2px 7px #654b1710}
-.ipo-card-heading{display:flex;align-items:center;gap:8px;margin:-12px -12px 12px;padding:10px 12px;background:#090909;color:#f3ce67;border-radius:11px 11px 0 0;font-size:13px;font-weight:900}
-.ipo-card-heading>span{width:23px;height:23px;display:grid;place-items:center;border:1px solid #b88d25;border-radius:7px;color:#f5d36c;font-size:15px}
-.ipo-detail-grid{gap:7px}
-.ipo-detail-cell{position:relative;background:#f4ecd8;border:1px solid #ead9ae;border-radius:9px;padding:9px 8px 9px 34px;min-height:54px}
-.ipo-cell-icon{position:absolute;left:8px;top:10px;color:#a57a19;font-size:17px;font-weight:900}
-.ipo-detail-cell small{font-size:9px;color:#81724f;margin-bottom:4px}
-.ipo-detail-cell strong{font-size:11px;color:#201b10}
-.ipo-detail-note{font-size:10px;color:#76694f;line-height:1.55}
-.ipo-about-text{font-size:12px;color:#39301e}
-.ipo-calculator label{font-size:10px;color:#796b4c;font-weight:700}
-.ipo-calculator input{background:#fffdf7;color:#17140e;border:1px solid #d9c48c}
-.ipo-calc-result{background:#f0dfad;color:#30250b;border:1px solid #d1ad50;font-size:11px}
-.ipo-detail-disclaimer{padding:10px 11px;border-left:3px solid #c99c2e;background:#efe5ca;color:#70603b;font-size:10px;line-height:1.55;border-radius:7px}
-.ipo-ratio-strip{display:flex;gap:8px;overflow-x:auto;padding:1px 1px 8px;scroll-snap-type:x mandatory}
-.ipo-ratio-item{flex:0 0 112px;min-height:95px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#f4ecd8;border:1px solid #ead9ae;border-radius:10px;scroll-snap-align:start;text-align:center;padding:8px}
-.ipo-ratio-item>span{font-size:19px;color:#a57a19;font-weight:900}
-.ipo-ratio-item small{font-size:9px;color:#796b4c;min-height:22px}
-.ipo-ratio-item strong{font-size:12px;color:#211b0e}
-.ipo-doc-link{display:block;padding:11px;margin:7px 0;border:1px solid #e0cb91;border-radius:9px;color:#74540e;background:#f6edda;text-decoration:none;font-size:11px;font-weight:800}
-.ipo-detail-loading{color:#796b4c}
-.ipo-subscription-top{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ipo-subscription-top>div{padding:11px;background:#f4ecd8;border:1px solid #ead9ae;border-radius:9px}
-.ipo-subscription-top small,.ipo-sub-row small{display:block;color:#796b4c;font-size:9px}
-.ipo-subscription-top strong{display:block;color:#211b0e;font-size:17px;margin-top:5px;overflow-wrap:anywhere}
-.ipo-subscription-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.ipo-sub-row{min-width:0;padding:9px 7px;background:#f4ecd8;border:1px solid #ead9ae;border-radius:9px}
-.ipo-sub-row>div:first-child{display:flex;justify-content:space-between;gap:3px;align-items:center}
-.ipo-sub-row strong,.ipo-sub-row b{font-size:10px;color:#30250b}
-.ipo-progress{height:7px;background:#dfd2b3;border-radius:20px;overflow:hidden;margin-top:9px}
-.ipo-progress span{display:block;height:100%;background:linear-gradient(90deg,#9b741b,#e9bd4b);border-radius:20px}
-.ipo-trend-wrap{padding:8px 5px 2px;background:#f4ecd8;border:1px solid #ead9ae;border-radius:10px}
-.ipo-trend-wrap svg{width:100%;height:auto;display:block}
-.ipo-trend-labels{display:flex;justify-content:space-between;color:#84734c;font-size:9px;padding:0 5px 5px}
-.ipo-history-row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #e8d9b5;font-size:10px;color:#57492d}
-.ipo-history-row:last-child{border-bottom:0}
-.ipo-history-row strong{flex:0 0 auto;color:#3a2b0d}
-.ipo-history-row span{min-width:0;text-align:right}
-.ipo-history-table{overflow-x:auto}
-.ipo-history-grid{display:grid;grid-template-columns:1fr .7fr .8fr 1fr;min-width:380px;align-items:center}
-.ipo-history-head{display:grid;grid-template-columns:1fr .7fr .8fr 1fr;min-width:380px;padding:8px;background:#eee2c4;color:#6c531d;font-size:9px;font-weight:900}
-.ipo-gmp-highlight{display:flex;align-items:center;gap:10px;padding:13px;background:#f2e6c7;border:1px solid #dfc47d;border-radius:10px;margin-bottom:9px}
-.ipo-gmp-highlight small{font-size:10px;color:#75623a}
-.ipo-gmp-highlight strong{font-size:23px;color:#221a08}
-.ipo-gmp-highlight span{margin-left:auto;font-size:12px;font-weight:900;color:#7b5b13}
-.ipo-gmp-periods{display:flex;gap:6px;margin-bottom:10px}
-.ipo-gmp-periods button{flex:1;padding:8px 3px;border:1px solid #c99c2e;border-radius:8px;background:#f4ecd8;color:#6c531d;font-size:10px;font-weight:900}
-.ipo-gmp-periods button.active{background:#090909;color:#f5d477}
-@media(max-width:390px){
- .ipo-detail-content{padding-left:9px;padding-right:9px}
- .ipo-profile-logo{width:62px;height:62px;flex-basis:62px}
- .ipo-profile-copy h2{font-size:14px}
- .ipo-profile-copy p{font-size:9px}
- .ipo-detail-cell{padding-left:30px}
- .ipo-cell-icon{left:6px;font-size:15px}
- .ipo-subscription-categories{gap:5px}
- .ipo-sub-row{padding:8px 5px}
- .ipo-sub-row strong,.ipo-sub-row b{font-size:9px}
+/* TELEGRAM-STYLE LIVE MESSENGER SKIN — Discussion page only */
+#discussionPage .chat-shell {
+  height: calc(100dvh - 150px);
+  min-height: 430px;
+  background: var(--bg);
+  overflow: hidden;
+}
+#discussionPage .chat-head {
+  background: var(--card);
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--border);
+}
+#discussionPage .chat-avatar {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 50%;
+  background: #229ed9;
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: .4px;
+}
+#discussionPage .chat-head-info strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+}
+#discussionPage .chat-head-info p {
+  font-size: 11px;
+  margin-top: 4px;
+}
+#discussionPage .chat-pin {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: var(--card2);
+  border-left: 3px solid var(--gold);
+  font-size: 11px;
+}
+#discussionPage .chat-messages {
+  padding: 14px 11px 18px;
+  gap: 9px;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(230,184,74,.045) 1.5px, transparent 2px),
+    radial-gradient(circle at 82% 62%, rgba(230,184,74,.035) 1.5px, transparent 2px);
+  background-size: 58px 58px, 76px 76px;
+  overscroll-behavior: contain;
+}
+#discussionPage .chat-message {
+  max-width: 86%;
+  padding: 8px 10px 7px;
+  border: 1px solid var(--border);
+  border-radius: 13px 13px 13px 4px;
+  background: var(--card2);
+  box-shadow: 0 1px 2px rgba(0,0,0,.10);
+}
+#discussionPage .chat-message.mine {
+  align-self: flex-end;
+  border-color: rgba(230,184,74,.28);
+  border-radius: 13px 13px 4px 13px;
+  background: color-mix(in srgb, var(--gold) 15%, var(--card));
+}
+#discussionPage .chat-user {
+  color: var(--gold);
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+#discussionPage .chat-body {
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.48;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#discussionPage .chat-time {
+  font-size: 9px;
+  margin-top: 5px;
+}
+#discussionPage .chat-reply {
+  border-left: 2px solid var(--gold);
+  background: var(--card);
+  color: var(--muted);
+  border-radius: 6px;
+}
+#discussionPage .chat-actions {
+  gap: 5px;
+  margin-top: 6px;
+}
+#discussionPage .chat-actions button {
+  padding: 4px 7px;
+  border-radius: 12px;
+  font-size: 10px;
+}
+#discussionPage .chat-composer {
+  padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+  background: var(--card);
+  border-top: 1px solid var(--border);
+}
+#discussionPage .chat-compose-row textarea {
+  min-height: 42px;
+  max-height: 100px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--card2);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+#discussionPage .chat-compose-row textarea::placeholder {
+  color: var(--muted);
+}
+#discussionPage .chat-send {
+  flex: 0 0 43px;
+  background: #229ed9;
+  color: #fff;
+  cursor: pointer;
+}
+#discussionPage .chat-send:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+#discussionPage .chat-status {
+  font-size: 10px;
+}
+#discussionPage .chat-auth {
+  margin: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+#discussionPage .chat-auth h3 {
+  font-size: 15px;
+}
+#discussionPage .chat-auth input {
+  box-sizing: border-box;
+  background: var(--card2);
+  color: var(--text);
+}
+#discussionPage .chat-auth button {
+  background: var(--gold);
+  color: #111;
+}
+#discussionPage .chat-auth button.secondary {
+  background: var(--card2);
+  color: var(--text);
+}
+body.light #discussionPage .chat-messages {
+  background-color: #f3f0e8;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(189,139,25,.07) 1.5px, transparent 2px),
+    radial-gradient(circle at 82% 62%, rgba(189,139,25,.05) 1.5px, transparent 2px);
+}
+body.light #discussionPage .chat-message {
+  background: #fff;
+  border-color: #e5e0d5;
+}
+body.light #discussionPage .chat-message.mine {
+  background: #f9edcf;
+  border-color: #ead8a7;
 }
 
-/* Overview visual system: uses the existing Home theme variables */
-.ipo-detail-panel{background:var(--bg)!important;color:var(--text)!important}
-.ipo-detail-content{background:var(--bg);padding:10px 10px 22px}
-.ipo-profile-card{padding:9px 10px 8px;background:#eaf5e4;border:1px solid #b8d2a9;border-radius:13px;box-shadow:0 2px 7px #00000012}
-.ipo-profile-main{gap:9px;min-height:66px}
-.ipo-profile-logo{width:58px;height:58px;flex:0 0 58px;border:1px solid #d5dfca;border-radius:10px}
-.ipo-profile-logo img{padding:4px}.ipo-profile-logo span{font-size:24px}
-.ipo-profile-copy{flex:1;min-width:0}.ipo-profile-copy h2{font-size:15px;line-height:1.15;margin:0 0 5px;color:#172316;font-weight:900}
-.ipo-profile-copy>small{display:block;font-size:9px;color:#5d7055;margin-top:4px}
-.ipo-profile-badges{gap:0}.ipo-profile-badges .ipo-profile-board{background:transparent;border:1px solid #b88d25;color:#85600d;padding:2px 6px;font-size:8px;border-radius:5px;letter-spacing:.45px}
-.ipo-profile-status-box{flex:0 0 82px;min-height:49px;border:1px solid #c6d7ba;border-radius:9px;background:#f7fbf3;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:5px 4px;text-align:center}
-.ipo-profile-status-box small{font-size:7px;letter-spacing:.5px;color:#73816b;font-weight:900}.ipo-profile-status-box strong{font-size:9px;line-height:1.2;margin-top:4px;color:#285e2c}
-.ipo-profile-status-box strong.status-closed,.ipo-profile-status-box strong.status-listed{color:#695b42}.ipo-profile-status-box strong.status-upcoming{color:#65519b}
-.ipo-profile-apply{margin-top:7px;padding:7px;border-radius:8px;background:linear-gradient(110deg,#17130b,#050505);font-size:10px;gap:6px}.ipo-profile-apply span{font-size:13px;line-height:1}
-.ipo-profile-apply-disabled{background:#dce9d4;color:#52654b;border-color:#b8d2a9}
-.ipo-detail-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:9px 0 10px}
-.ipo-detail-tab{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;padding:8px 2px;border-radius:8px;background:var(--card)!important;border:1px solid var(--border)!important;color:var(--muted)!important;font-size:9px;font-weight:800;white-space:nowrap}
-.ipo-detail-tab>span{font-size:12px;color:var(--gold)}.ipo-detail-tab.active{background:#171717!important;border:1px solid var(--gold)!important;color:#fff!important}.ipo-detail-tab.active>span{color:var(--gold)!important}
-.ipo-detail-card{background:var(--card)!important;border:1px solid var(--border)!important;border-radius:11px;padding:10px;margin:8px 0;box-shadow:0 2px 7px #0000000c}
-.ipo-card-heading{margin:-10px -10px 9px;padding:8px 10px;background:var(--card2);color:var(--text);border-radius:10px 10px 0 0;font-size:11px;font-weight:850}
-.ipo-card-heading>span{width:20px;height:20px;border:1px solid var(--gold);border-radius:6px;color:var(--gold);font-size:13px}
-.ipo-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 0}
-.ipo-detail-cell{min-height:48px;padding:7px 6px 7px 31px;background:var(--card2);border:0;border-radius:0}.ipo-detail-cell:nth-child(odd){border-right:1px solid var(--gold);margin-right:7px;padding-right:9px}.ipo-detail-cell:nth-child(even){padding-left:31px}
-.ipo-cell-icon{left:6px;top:9px;color:var(--gold);font-size:15px}.ipo-detail-cell small{font-size:8px;color:var(--muted);margin-bottom:3px}.ipo-detail-cell strong{font-size:10px;color:var(--text);overflow-wrap:anywhere}
-.ipo-about-text{font-size:10px;line-height:1.5;color:var(--text);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.ipo-financial-metrics{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;gap:0}.ipo-financial-metric{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:5px 2px}.ipo-financial-metric small{font-size:8px;line-height:1.15;color:var(--muted);min-height:18px}.ipo-financial-metric strong{font-size:10px;color:var(--text);overflow-wrap:anywhere}.ipo-financial-icon{font-size:17px;line-height:1;color:var(--gold);font-weight:900}.ipo-financial-divider{width:1px;background:var(--gold);opacity:.8;margin:4px 1px}
-.ipo-subscription-top{gap:6px}.ipo-subscription-top>div,.ipo-sub-row{background:var(--card2);border:1px solid var(--border);padding:7px;border-radius:8px}.ipo-subscription-top small,.ipo-sub-row small{font-size:8px;color:var(--muted)}.ipo-subscription-top strong{font-size:13px;color:var(--text);margin-top:3px}
-.ipo-subscription-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:7px}.ipo-sub-row strong,.ipo-sub-row b{font-size:9px;color:var(--text)}.ipo-sub-row .ipo-progress{height:5px;background:var(--border);margin-top:6px}.ipo-sub-note{font-size:8px;margin-top:7px}
-.ipo-overview-bottom-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:7px;align-items:stretch}.ipo-overview-bottom-grid .ipo-detail-card{min-width:0;margin:8px 0;padding:8px}.ipo-overview-bottom-grid .ipo-card-heading{margin:-8px -8px 7px;padding:7px 8px;font-size:10px;gap:5px}.ipo-overview-bottom-grid .ipo-card-heading>span{width:18px;height:18px;font-size:11px}
-.ipo-date-list{display:flex;flex-direction:column;gap:0}.ipo-date-row{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:7px 0;border-bottom:1px solid var(--border);font-size:8px;line-height:1.2}.ipo-date-row:last-child{border-bottom:0}.ipo-date-row span{color:var(--muted);white-space:nowrap}.ipo-date-row strong{font-size:8px;color:var(--text);text-align:right;overflow-wrap:anywhere}
-.ipo-calculator{display:flex;flex-direction:column;gap:7px}.ipo-calculator label{display:flex;align-items:center;justify-content:space-between;gap:4px;color:var(--text);font-size:8px;font-weight:700;line-height:1.2}.ipo-calculator input{width:58px;min-width:0;height:25px;padding:3px 4px;border-radius:6px;background:var(--bg);color:var(--text);border:1px solid var(--border);font-size:9px;text-align:center}.ipo-percent-input{display:flex;align-items:center;gap:3px}.ipo-percent-input b{display:grid;place-items:center;width:19px;height:25px;border-radius:5px;background:var(--gold);color:#17130b;font-size:10px}
-.ipo-calc-button{width:100%;border:1px solid #a77a15;border-radius:7px;padding:7px 5px;background:linear-gradient(110deg,#f5d878,#c99522);box-shadow:inset 0 1px #fff8c9,0 2px 4px #0002;color:#201706;font-size:10px;font-weight:900;letter-spacing:.2px}.ipo-calc-button span{margin-right:4px}.ipo-calc-output{display:flex;justify-content:space-between;align-items:center;gap:3px;padding-top:2px}.ipo-calc-output small{font-size:8px;color:var(--muted);font-weight:800}.ipo-calc-output strong{font-size:10px;color:#278443;text-align:right;overflow-wrap:anywhere}.ipo-calc-output strong.is-loss{color:#c44b42}
-.ipo-disclaimer-card{margin-top:2px}.ipo-disclaimer-card .ipo-card-heading{margin-bottom:7px}.ipo-detail-disclaimer{padding:0;border:0;background:transparent;color:var(--muted);font-size:9px;line-height:1.5;border-radius:0}
-@media(max-width:390px){.ipo-detail-content{padding-left:8px;padding-right:8px}.ipo-profile-logo{width:54px;height:54px;flex-basis:54px}.ipo-profile-copy h2{font-size:13px}.ipo-profile-status-box{flex-basis:74px}.ipo-detail-tab{font-size:8px;gap:3px}.ipo-detail-tab>span{font-size:11px}.ipo-overview-bottom-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6px}.ipo-overview-bottom-grid .ipo-detail-card{padding:7px}.ipo-overview-bottom-grid .ipo-card-heading{margin:-7px -7px 6px;padding:7px}.ipo-date-row,.ipo-date-row strong{font-size:7.5px}.ipo-calculator label{font-size:7.5px}.ipo-calculator input{width:53px;height:23px;font-size:8px}.ipo-percent-input b{width:17px;height:23px}}
-@media(max-width:340px){.ipo-profile-status-box{flex-basis:67px}.ipo-profile-copy h2{font-size:12px}.ipo-financial-metric small{font-size:7px}.ipo-financial-metric strong{font-size:9px}.ipo-overview-bottom-grid{grid-template-columns:1fr}}
-
-
+/* Final Telegram-inspired messenger layout — scoped to Discussion only */
+#discussionPage .chat-shell {
+  height: calc(100dvh - 150px);
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+#discussionPage .tg-live-topbar {
+  flex: 0 0 auto;
+  min-height: 66px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+#discussionPage .tg-live-back {
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 32px;
+  line-height: 1;
+  padding: 0 5px;
+  cursor: pointer;
+}
+#discussionPage .tg-live-avatar {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #229ed9;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+#discussionPage .tg-live-heading {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#discussionPage .tg-live-heading strong {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+#discussionPage .tg-live-heading span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+#discussionPage .tg-live-heading span i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #20c878;
+}
+#discussionPage .tg-live-heading span b {font-weight: 600}
+#discussionPage .tg-live-menu {
+  color: var(--muted);
+  font-size: 23px;
+  padding: 0 4px;
+}
+#discussionPage .tg-live-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+}
+#discussionPage .tg-live-content > .chat-pin {
+  flex: 0 0 auto;
+  margin: 9px 10px 0;
+}
+#discussionPage .tg-live-content > .chat-pin-admin {padding: 0 10px}
+#discussionPage .tg-live-content > #chatAuthArea {flex: 0 0 auto; max-height: 42%; overflow-y: auto}
+#discussionPage .tg-live-content > .chat-status {flex: 0 0 auto; padding: 5px 12px; font-size: 10px}
+#discussionPage .chat-messages {
+  flex: 1 1 auto;
+  min-height: 70px;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(230,184,74,.045) 1.5px, transparent 2px),
+    radial-gradient(circle at 82% 62%, rgba(230,184,74,.035) 1.5px, transparent 2px);
+  background-size: 58px 58px, 76px 76px;
+  overscroll-behavior: contain;
+}
+#discussionPage .chat-message {
+  position: relative;
+  max-width: 86%;
+  padding: 9px 11px 8px;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--card);
+}
+#discussionPage .chat-message.mine {
+  border-radius: 14px 14px 4px 14px;
+}
+#discussionPage .chat-composer {
+  flex: 0 0 auto;
+  padding: 8px 10px calc(7px + env(safe-area-inset-bottom));
+  background: var(--card);
+  border-top: 1px solid var(--border);
+}
+#discussionPage .chat-compose-row {gap: 7px}
+#discussionPage .tg-live-compose-icon {
+  flex: 0 0 24px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 22px;
+}
+#discussionPage .chat-compose-row textarea {
+  min-height: 42px;
+  max-height: 92px;
+  box-sizing: border-box;
+  padding: 11px 14px;
+}
+#discussionPage .chat-send {
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  background: #229ed9;
+  color: #fff;
+}
+#discussionPage .tg-live-footnote {
+  padding: 5px 4px 0;
+  color: var(--muted);
+  font-size: 9px;
+  text-align: center;
+}
+body.light #discussionPage .tg-live-topbar,
+body.light #discussionPage .chat-composer {background: #fff}
+body.light #discussionPage .tg-live-heading strong,
+body.light #discussionPage .tg-live-back {color: #171717}
+body.light #discussionPage .tg-live-content,
+body.light #discussionPage .chat-messages {background-color: #f3f0e8}
+@media(max-width:380px) {
+  #discussionPage .chat-shell {height: calc(100dvh - 145px)}
+  #discussionPage .tg-live-topbar {gap: 7px; padding: 8px 8px}
+  #discussionPage .tg-live-heading strong {font-size: 14px}
+  #discussionPage .chat-message {max-width: 91%}
+}
+@media(min-width:700px) {
+  #discussionPage .chat-shell {max-width: 760px; margin: 0 auto; border-left: 1px solid var(--border); border-right: 1px solid var(--border)}
+}
+@media(max-width:380px) {
+  #discussionPage .chat-shell { height: calc(100dvh - 145px); }
+  #discussionPage .chat-message { max-width: 91%; }
+}
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -2203,37 +2051,35 @@ body.light .ipo-detail-topbar .ipo-detail-back,body.light .ipo-detail-topbar .ip
   const page = document.getElementById("discussionPage");
 
   page.innerHTML = `
-    <div class="page-header">
-      <button class="back-btn" onclick="showPage('homePage','home')">‹</button>
-      <h2>IPO Discussion</h2>
-    </div>
-
     <div class="chat-shell">
-      <div class="chat-head">
-        <div class="chat-head-row">
-          <div class="chat-avatar">IPO</div>
-          <div class="chat-head-info">
-            <strong>IPO Discussions Community</strong>
-            <p><span id="chatOnline" class="chat-online">0 online</span> · Live Group Chat</p>
-          </div>
+      <div class="tg-live-topbar">
+        <button class="tg-live-back" aria-label="Back to Home"
+          onclick="showPage('homePage','home')">‹</button>
+        <div class="tg-live-avatar" aria-hidden="true">IPO</div>
+        <div class="tg-live-heading">
+          <strong>IPO Discussions</strong>
+          <span><i></i><b id="chatOnline">0 online</b> · Live Community</span>
         </div>
-        <div class="chat-pin" id="chatPinned">
-          📌 No pinned message yet.
-        </div>
-        <div id="chatPinAdmin" class="chat-pin-admin"></div>
+        <span class="tg-live-menu" aria-hidden="true">⋮</span>
       </div>
 
-      <div id="chatAuthArea"></div>
-      <div id="chatStatus" class="chat-status">Connecting to discussion...</div>
-      <div id="chatMessages" class="chat-messages"></div>
+      <div class="tg-live-content">
+        <div class="chat-pin" id="chatPinned">📌 No pinned message yet.</div>
+        <div id="chatPinAdmin" class="chat-pin-admin"></div>
+        <div id="chatAuthArea"></div>
+        <div id="chatStatus" class="chat-status">Connecting to discussion...</div>
+        <div id="chatMessages" class="chat-messages"></div>
+      </div>
 
       <div class="chat-composer">
         <div id="chatReplying" class="chat-replying"></div>
         <div class="chat-compose-row">
+          <span class="tg-live-compose-icon" aria-hidden="true">☺</span>
           <textarea id="chatInput" rows="1"
             placeholder="Login to send a message..." disabled></textarea>
-          <button id="chatSend" class="chat-send" disabled>➤</button>
+          <button id="chatSend" class="chat-send" aria-label="Send message" disabled>➤</button>
         </div>
+        <div class="tg-live-footnote">Keep the discussion respectful and IPO-focused</div>
       </div>
     </div>
   `;
@@ -2855,60 +2701,53 @@ loadYouTubeVideos();
 /* HOME IPO DEMO SYSTEM */
 
 const homeIpoDemoData = [];
-// IPO COMPANY LOGOS: API logo first, then exact company/symbol lookup.
-function getIpoLogo(ipo) {
-  const raw = firstIpoValue(ipo || {}, [
-    "logoUrl", "logo_url", "companyLogo", "company_logo", "logo",
-    "imageUrl", "image_url", "iconUrl", "icon_url", "company.logo", "company.logoUrl"
-  ]);
-  if (typeof raw !== "string") return "";
-  const url = raw.trim();
-  return /^https?:\/\//i.test(url) ? url : "";
+// VERIFIED IPO COMPANY LOGOS
+function getIpoLogo(company, symbol) {
+  const name = (company || "").toLowerCase();
+
+  if (name.includes("encube")) {
+    return "https://d1h53oncnz25tl.cloudfront.net/company/logo/lin_Encube_Ethicals_1747906592_2Vm8pXN5Pv.jpeg";
+  }
+
+  return "https://api.dharun.dev/v1/logos/" +
+    encodeURIComponent(symbol || company || "IPO");
 }
 
-const ipoLogoCache = new Map();
-function normalizeIpoCompanyName(value) {
-  return String(value || "").toLowerCase()
-    .replace(/\b(limited|ltd|private|pvt|company|co|corporation|corp)\b/g, "")
-    .replace(/[^a-z0-9]/g, "");
-}
+  // AUTOMATIC COMPANY LOGO SEARCH
+async function findCompanyLogo(company) {
+  if (!company) return "";
 
-async function findCompanyLogo(company, symbol) {
-  const cleanCompany = String(company || "").trim();
-  const cleanSymbol = String(symbol || "").trim();
-  if (!cleanCompany && !cleanSymbol) return "";
-  const cacheKey = (cleanCompany + "|" + cleanSymbol).toLowerCase();
-  if (ipoLogoCache.has(cacheKey)) return ipoLogoCache.get(cacheKey);
+  try {
+    const response = await fetch(
+      "https://logoapi.sh/search?q=" +
+      encodeURIComponent(company)
+    );
 
-  const lookup = (async () => {
-    const queries = [...new Set([cleanCompany, cleanCompany.replace(/\b(limited|ltd)\.?$/i, "").trim(), cleanSymbol].filter(Boolean))];
-    const wantedName = normalizeIpoCompanyName(cleanCompany);
-    const wantedSymbol = cleanSymbol.toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (!response.ok) return "";
 
-    for (const query of queries) {
-      try {
-        const response = await fetch("https://logoapi.sh/search?q=" + encodeURIComponent(query));
-        if (!response.ok) continue;
-        const result = await response.json();
-        const matches = Array.isArray(result.results) ? result.results : [];
-        const exact = matches.find(item => {
-          const itemName = normalizeIpoCompanyName(item.name || item.title || item.company);
-          const itemSymbol = String(item.symbol || item.ticker || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-          return (wantedName && itemName && itemName === wantedName) ||
-            (wantedSymbol && itemSymbol && itemSymbol === wantedSymbol);
-        });
-        const candidate = exact && (exact.icon || exact.logo || exact.url || exact.image);
-        if (typeof candidate === "string" && /^https?:\/\//i.test(candidate.trim())) return candidate.trim();
-      } catch (error) {
-        console.warn("IPO logo lookup failed for", query, error);
-      }
-    }
+    const result = await response.json();
+    const matches = result.results || [];
+
+    const normalize = value =>
+      String(value || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+
+    const companyName = normalize(company);
+
+    const exactMatch = matches.find(item =>
+      normalize(item.name) === companyName
+    );
+
+    return exactMatch
+      ? (exactMatch.icon || exactMatch.logo || "")
+      : "";
+
+  } catch (error) {
+    console.error("Logo Search Error:", error);
     return "";
-  })();
-  ipoLogoCache.set(cacheKey, lookup);
-  return lookup;
+  }
 }
-
 let selectedHomeIpoStatus = "upcoming";
 
 // Shared card helpers for Home and All IPOs
@@ -2940,44 +2779,31 @@ function ipoIssueSize(ipo) {
 }
 
 function ipoBoardValue(ipo) {
-  return String(firstIpoValue(ipo, ["segment", "type", "board", "marketSegment", "ipoType", "issueType", "category", "listingCategory"]) || "").toLowerCase().replace(/[^a-z]/g, "");
+  return String(firstIpoValue(ipo, ["segment", "type", "board", "marketSegment", "ipoType", "category"]) || "").toLowerCase().replace(/[^a-z]/g, "");
 }
 
 function isMainboardIpo(ipo) {
-  const explicitSme = ipo && (ipo.isSME === true || ipo.sme === true || ipo.isSme === true);
-  if (explicitSme) return false;
   const board = ipoBoardValue(ipo);
-  if (board.includes("sme") || board.includes("smallmedium") || board.includes("emerge")) return false;
+  if (board.includes("sme") || board.includes("smallmedium")) return false;
   if (board.includes("mainboard") || board === "main" || board.includes("mainmarket")) return true;
-  const exchange = String(firstIpoValue(ipo, ["exchange", "listingExchange", "market", "exchangeSegment"]) || "").toLowerCase();
-  if (exchange.includes("bse sme") || exchange.includes("nse emerge") || exchange.includes("sme") || exchange.includes("emerge")) return false;
+  const exchange = String(firstIpoValue(ipo, ["exchange", "listingExchange", "market"]) || "").toLowerCase();
+  if (exchange.includes("bse sme") || exchange.includes("nse emerge") || exchange.includes("sme")) return false;
   if (exchange.includes("bse") || exchange.includes("nse")) return true;
-  // Unknown classifications are kept out of Home rather than accidentally showing an SME IPO.
   return false;
 }
 
 function ipoStatusValue(ipo) {
-  const raw = String(firstIpoValue(ipo, ["status", "ipoStatus", "issueStatus"]) || "").toLowerCase().trim();
-  if (/listed|listing/.test(raw)) return "listed";
-  if (/closed|complete|completed|expired/.test(raw)) return "listed"; // Home LISTED tab also includes closed issues, as requested.
-  if (/open|active|live|ongoing/.test(raw)) return "open";
-  if (/upcoming|forthcoming|draft|filed|pending/.test(raw)) return "upcoming";
-
-  const parseDay = value => {
-    if (!value) return null;
-    const d = new Date(value);
-    if (Number.isNaN(d.getTime())) return null;
-    d.setHours(0,0,0,0);
-    return d;
-  };
-  const today = new Date(); today.setHours(0,0,0,0);
-  const open = parseDay(firstIpoValue(ipo, ["openDate", "open", "openingDate"]));
-  const close = parseDay(firstIpoValue(ipo, ["closeDate", "close", "closingDate"]));
-  const listing = parseDay(firstIpoValue(ipo, ["listingDate", "listing", "listing_date"]));
-  if (listing && listing <= today) return "listed";
-  if (open && open > today) return "upcoming";
-  if (open && close && open <= today && close >= today) return "open";
-  if (close && close < today) return "listed";
+  const raw = String(firstIpoValue(ipo, ["status", "ipoStatus", "issueStatus"]) || "").toLowerCase();
+  if (raw.includes("list")) return "listed";
+  if (raw.includes("open") || raw.includes("live")) return "open";
+  if (raw.includes("upcoming") || raw.includes("draft") || raw.includes("filed") || raw.includes("pending")) return "upcoming";
+  const close = firstIpoValue(ipo, ["closeDate", "close", "closingDate"]);
+  const listing = firstIpoValue(ipo, ["listingDate", "listing", "listing_date"]);
+  const now = new Date();
+  const parsedListing = listing ? new Date(listing) : null;
+  const parsedClose = close ? new Date(close) : null;
+  if (parsedListing && !Number.isNaN(parsedListing.getTime()) && parsedListing <= now) return "listed";
+  if (parsedClose && !Number.isNaN(parsedClose.getTime()) && parsedClose >= now) return "open";
   return "upcoming";
 }
 
@@ -3057,7 +2883,7 @@ function buildPremiumIpoCard(ipo, source, index) {
   const gmpPercent = gmp !== null && priceNumber > 0 ? (gmp / priceNumber * 100).toFixed(0) + "%" : "N/A";
   const expectedProfit = gmp !== null && lotNumber > 0 ? "₹ " + (gmp * lotNumber).toLocaleString("en-IN", {maximumFractionDigits:0}) : "N/A";
   const gmpLabel = gmp === null ? "Not Available" : "₹ " + gmp.toLocaleString("en-IN");
-  const logoSource = getIpoLogo(ipo);
+  const logoSource = getIpoLogo(company, ipo.symbol);
   const issuePrice = price === "N/A" ? "Not Available" : price;
 
   return `
@@ -3070,8 +2896,8 @@ function buildPremiumIpoCard(ipo, source, index) {
       <div class="ipo-premium-body">
         <div class="ipo-premium-top">
           <div class="ipo-premium-logo">
-            <img src="${escapeHomeIpo(logoSource)}" alt="${escapeHomeIpo(company)} logo" data-company="${escapeHomeIpo(company)}" data-symbol="${escapeHomeIpo(ipo.symbol || "")}" style="${logoSource ? "display:block" : "display:none"}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-            <span style="${logoSource ? "display:none" : "display:block"}">${escapeHomeIpo(company.split(/\s+/).filter(Boolean).slice(0,2).map(word => word[0]).join("").toUpperCase() || "IPO")}</span>
+            <img src="${escapeHomeIpo(logoSource)}" alt="${escapeHomeIpo(company)} logo" data-company="${escapeHomeIpo(company)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <span style="display:none">${escapeHomeIpo(company.substring(0,2).toUpperCase())}</span>
           </div>
           <div class="ipo-premium-details">
             <div><span class="ipo-row-icon">${ipoCardIcon("calendar")}</span><small>Date</small><span class="ipo-arrow">→</span><strong>${escapeHomeIpo(dateRange)}</strong></div>
@@ -3099,37 +2925,15 @@ function buildPremiumIpoCard(ipo, source, index) {
 }
 
 function loadPremiumCardLogos(list) {
-  list.querySelectorAll(".ipo-premium-logo img").forEach(img => {
-    const company = img.dataset.company || "";
-    const symbol = img.dataset.symbol || "";
-    const fallback = img.nextElementSibling;
-    const showFallback = () => {
-      img.style.display = "none";
-      if (fallback) fallback.style.display = "block";
-    };
-    const showLogo = url => new Promise(resolve => {
-      if (!url || !img.isConnected) return resolve(false);
-      const probe = new Image();
-      probe.onload = () => {
-        if (img.isConnected) {
-          img.onerror = showFallback;
-          img.src = url;
-          img.style.display = "block";
-          if (fallback) fallback.style.display = "none";
-        }
-        resolve(true);
-      };
-      probe.onerror = () => resolve(false);
-      probe.src = url;
-    });
-
-    (async () => {
-      const apiLogo = img.getAttribute("src");
-      if (apiLogo && await showLogo(apiLogo)) return;
-      const searchedLogo = await findCompanyLogo(company, symbol);
-      if (searchedLogo && await showLogo(searchedLogo)) return;
-      showFallback();
-    })();
+  list.querySelectorAll(".ipo-premium-logo img").forEach(async img => {
+    const company = img.dataset.company;
+    const logo = await findCompanyLogo(company);
+    if (logo && img.isConnected) {
+      img.onerror = null;
+      img.src = logo;
+      img.style.display = "block";
+      if (img.nextElementSibling) img.nextElementSibling.style.display = "none";
+    }
   });
 }
 
@@ -3149,303 +2953,27 @@ function bindPremiumCardActions(list) {
   });
 }
 
-async function showIpoDetails(ipo) {
+function showIpoDetails(ipo) {
   const old = document.getElementById("ipoDetailModal");
   if (old) old.remove();
-
-  const symbol = String(ipo.symbol || ipo.nseSymbol || "").trim();
-  const company = ipo.name || ipo.company || ipo.companyName || "IPO Details";
-  const statusRaw = String(firstIpoValue(ipo, ["status","ipoStatus","issueStatus"]) || "").toLowerCase();
-  const status = /closed|complete|completed|expired/.test(statusRaw) ? "closed" : ipoStatusValue(ipo);
-  const board = isMainboardIpo(ipo) ? "MAINBOARD" : "SME";
-  const price = ipoPrice(ipo);
-  const low = Number(ipo.priceBandLow ?? ipo.issuePrice ?? 0);
-  const lot = Number(String(ipo.lotSize ?? ipo.lot ?? "").match(/\d+/)?.[0] || 0);
-  const logo = await findCompanyLogo(company, symbol);
-  const applyUrl = (() => {
-    const raw = String(firstIpoValue(ipo, ["applyUrl","applyLink","applicationUrl","brokerUrl","link"]) || "").trim();
-    return /^https?:\/\//i.test(raw) ? raw : "";
-  })();
-  const fmtIpoDetails = v => ipoValue(v, "Not Announced");
-
+  const rows = [
+    ["Company", ipo.name || ipo.company || ipo.symbol],
+    ["IPO Type", ipo.type || ipo.segment],
+    ["Price Band", ipoPrice(ipo)],
+    ["Lot Size", ipoLotSize(ipo)],
+    ["Issue Size", ipoIssueSize(ipo)],
+    ["Open Date", ipo.open || ipo.openDate],
+    ["Close Date", ipo.close || ipo.closeDate],
+    ["Allotment Date", ipo.allotment || ipo.allotmentDate],
+    ["Listing Date", firstIpoValue(ipo, ["listing", "listingDate", "listing_date"]) || "Not announced"],
+    ["GMP", ipoGmpNumber(ipo) === null ? "Not Available" : "₹" + ipoGmpNumber(ipo)]
+  ];
   const modal = document.createElement("div");
   modal.id = "ipoDetailModal";
   modal.className = "ipo-detail-modal";
-  modal.innerHTML = `<div class="ipo-detail-panel" role="dialog" aria-modal="true" aria-label="${escapeHomeIpo(company)} details">
-    <div class="ipo-detail-topbar">
-      <button type="button" class="ipo-detail-back" aria-label="Back" title="Back">←</button>
-      <div class="ipo-detail-brand">
-        <img src="/file_00000000386881fa9a7f793087377043.png" alt="IPO Discussions Logo">
-        <div><strong>IPO DISCUSSIONS</strong><small>Your IPO. Your Decisions.</small></div>
-      </div>
-      <button type="button" class="ipo-detail-camera" aria-label="Save full Overview image" title="Save Overview image">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.5"/></svg>
-      </button>
-    </div>
-    <div class="ipo-detail-content" id="ipoOverviewCapture">
-      <section class="ipo-profile-card">
-        <div class="ipo-profile-main">
-          <div class="ipo-profile-logo">${logo ? `<img src="${escapeHomeIpo(logo)}" alt="${escapeHomeIpo(company)} logo">` : `<span>${escapeHomeIpo(company.slice(0,1).toUpperCase())}</span>`}</div>
-          <div class="ipo-profile-copy">
-            <h2>${escapeHomeIpo(company)}</h2>
-            <div class="ipo-profile-badges"><span class="ipo-profile-board">MAINBOARD</span></div>
-            <small>${escapeHomeIpo(symbol || "Symbol not announced")}</small>
-          </div>
-          <div class="ipo-profile-status-box"><small>IPO STATUS</small><strong class="status-${escapeHomeIpo(status)}">${escapeHomeIpo(status.toUpperCase())}</strong></div>
-        </div>
-        ${applyUrl ? `<a class="ipo-profile-apply" href="${escapeHomeIpo(applyUrl)}" target="_blank" rel="noopener noreferrer"><span>▦</span> Apply Now</a>` : `<span class="ipo-profile-apply ipo-profile-apply-disabled"><span>▦</span> Apply Now</span>`}
-      </section>
-      <div class="ipo-detail-tabs" role="tablist" aria-label="IPO information">
-        <button class="ipo-detail-tab active" data-detail-tab="overview" role="tab" aria-selected="true"><span>ⓘ</span>Overview</button>
-        <button class="ipo-detail-tab" data-detail-tab="financials" role="tab" aria-selected="false"><span>▥</span>Financial</button>
-        <button class="ipo-detail-tab" data-detail-tab="subscription" role="tab" aria-selected="false"><span>♧</span>Subscription</button>
-        <button class="ipo-detail-tab" data-detail-tab="gmp" role="tab" aria-selected="false"><span>⌂</span>GMP</button>
-      </div>
-      <div id="ipoDetailTabContent" aria-live="polite"></div>
-    </div>
-  </div>`;
+  modal.innerHTML = `<div class="ipo-detail-panel" role="dialog" aria-modal="true"><h3>${escapeHomeIpo(ipo.name || ipo.company || "IPO Details")}</h3>${rows.map(row => `<p><strong>${escapeHomeIpo(ipoValue(row[0]))}:</strong> ${escapeHomeIpo(ipoValue(row[1]))}</p>`).join("")}<button class="ipo-detail-close" type="button">Close</button></div>`;
+  modal.addEventListener("click", event => { if (event.target === modal || event.target.closest(".ipo-detail-close")) modal.remove(); });
   document.body.appendChild(modal);
-
-  const close = () => modal.remove();
-  modal.querySelector(".ipo-detail-back").addEventListener("click", close);
-  modal.addEventListener("click", e => { if (e.target === modal) close(); });
-
-  const content = modal.querySelector("#ipoDetailTabContent");
-  const fmt = v => ipoValue(v, "N/A");
-  const card = (title, items, icon) => `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>${icon || "◆"}</span>${title}</h3><div class="ipo-detail-grid">${items.map(([k,v,ico])=>`<div class="ipo-detail-cell"><span class="ipo-cell-icon">${ico || "◆"}</span><small>${escapeHomeIpo(k)}</small><strong>${escapeHomeIpo(fmt(v))}</strong></div>`).join("")}</div></section>`;
-  const setActiveTab = section => modal.querySelectorAll("[data-detail-tab]").forEach(btn => {
-    const active = btn.dataset.detailTab === section;
-    btn.classList.toggle("active", active);
-    btn.setAttribute("aria-selected", String(active));
-  });
-  const dateItems = [
-    ["Open Date", firstIpoValue(ipo,["openDate","open","openingDate"]), "▦"],
-    ["Close Date", firstIpoValue(ipo,["closeDate","close","closingDate"]), "▦"],
-    ["Allotment Date", firstIpoValue(ipo,["allotmentDate","allotment","basisOfAllotment"]), "✓"],
-    ["Listing Date", firstIpoValue(ipo,["listingDate","listing","listing_date"]), "↗"]
-  ];
-  const overview = () => {
-    const keyItems = [
-      ["Issue Size", ipoIssueSize(ipo), "▤"], ["Price Band", price, "↕"], ["Lot Size", ipoLotSize(ipo), "▦"],
-      ["Issue Type", firstIpoValue(ipo,["issueType","issue_type","type"]), "◇"],
-      ["Face Value", firstIpoValue(ipo,["faceValue","face_value"]), "₹"],
-      ["Listing At", firstIpoValue(ipo,["exchange","listingExchange","market"]), "⌁"]
-    ];
-    const about = firstIpoValue(ipo,["about","description","businessDescription","companyOverview"]);
-    const financialItems = [
-      ["Revenue", firstIpoValue(ipo,["totalRevenue","revenue","financials.revenue","revenueFromOperations"]), "▤"],
-      ["PAT", firstIpoValue(ipo,["netProfit","profitAfterTax","pat","financials.netProfit"]), "⌁"],
-      ["EPS", firstIpoValue(ipo,["eps","earningPerShare","financials.eps"]), "₹"],
-      ["P/E Ratio", firstIpoValue(ipo,["peRatio","p_e_ratio","financials.peRatio"]), "▦"]
-    ];
-    const subRows = [
-      ["Retail", firstIpoValue(ipo,["retailSubscription","subscription.retail","subscription.retailTimes","retailTimes"])],
-      ["NII", firstIpoValue(ipo,["niiSubscription","subscription.nii","subscription.niiTimes","niiTimes"])],
-      ["QIB", firstIpoValue(ipo,["qibSubscription","subscription.qib","subscription.qibTimes","qibTimes"])],
-      ["Total", firstIpoValue(ipo,["totalSubscription","totalTimes","subscription.total","subscription.totalTimes"])]
-    ];
-    const fmtSub=val=>val==null||val===""?"N/A":(String(val).trim().toLowerCase().endsWith("x")?String(val):`${fmt(val)}x`);
-    const knownSub=subRows.map(x=>Number(String(x[1]??"").replace(/[x,]/gi,""))).filter(n=>Number.isFinite(n)&&n>=0);
-    const maxSub=knownSub.length?Math.max(...knownSub):0;
-    const subMarkup=subRows.map(([name,val])=>{
-      const n=Number(String(val??"").replace(/[x,]/gi,""));
-      const width=val!=null&&Number.isFinite(n)&&maxSub>0?Math.max(0,Math.min(100,n/maxSub*100)):0;
-      return `<div class="ipo-sub-row"><div><strong>${name}</strong><b>${escapeHomeIpo(fmtSub(val))}</b></div><div class="ipo-progress"><span style="width:${width}%"></span></div></div>`;
-    }).join("");
-    content.innerHTML = `
-      <section class="ipo-detail-card ipo-company-overview"><h3 class="ipo-card-heading"><span>▤</span>Company Overview</h3><p class="ipo-detail-note ipo-about-text">${about?escapeHomeIpo(fmtIpoDetails(about)):"Company overview is not available in the current IPO data."}</p></section>
-      ${card("IPO Key Details",keyItems,"▣")}
-      <section class="ipo-detail-card ipo-financial-highlights"><h3 class="ipo-card-heading"><span>▥</span>Financial Highlights FY 25</h3><div class="ipo-financial-metrics">${financialItems.map(([k,v,ic],i)=>`<div class="ipo-financial-metric"><span class="ipo-financial-icon">${ic}</span><small>${escapeHomeIpo(k)}</small><strong>${escapeHomeIpo(fmt(v))}</strong></div>${i<3?'<i class="ipo-financial-divider"></i>':''}`).join("")}</div></section>
-      <section class="ipo-detail-card ipo-subscription-card"><h3 class="ipo-card-heading"><span>♧</span>Subscription Status</h3><div class="ipo-subscription-top"><div><small>Total Subscription</small><strong>${escapeHomeIpo(fmtSub(subRows[3][1]))}</strong></div><div><small>Subscription Update</small><strong>${escapeHomeIpo(fmt(firstIpoValue(ipo,["subscriptionAsOf","subscriptionDate","subscription.asOf"])))}</strong></div></div><div class="ipo-subscription-categories">${subMarkup}</div><p class="ipo-detail-note ipo-sub-note">Subscription figures appear only when available in the IPO data.</p></section>
-      <div class="ipo-overview-bottom-grid">
-        <section class="ipo-detail-card ipo-dates-card"><h3 class="ipo-card-heading"><span>▦</span>Important Dates</h3><div class="ipo-date-list">${dateItems.map(([k,v])=>`<div class="ipo-date-row"><span>${escapeHomeIpo(k.replace(" Date",""))}</span><strong>${escapeHomeIpo(fmt(v))}</strong></div>`).join("")}</div></section>
-        <section class="ipo-detail-card ipo-calculator-card"><h3 class="ipo-card-heading"><span>▦</span>IPO Calculator</h3><div class="ipo-calculator">
-          <label for="ipoCalcInvestment">Investment Amount (₹)<input id="ipoCalcInvestment" type="number" min="0" step="1" value="${lot&&low?Math.round(lot*low):""}" placeholder="Amount"></label>
-          <label for="ipoCalcPercent">Expected Listing Gain (%)<span class="ipo-percent-input"><input id="ipoCalcPercent" type="number" step="0.01" placeholder="Gain"><b>%</b></span></label>
-          <button type="button" class="ipo-calc-button" id="ipoCalcButton"><span>▦</span> Calculate</button>
-          <div class="ipo-calc-output"><small>Expected Profit</small><strong id="ipoCalcResult">~ ₹ N/A</strong></div>
-        </div></section>
-      </div>
-      <section class="ipo-detail-card ipo-disclaimer-card"><h3 class="ipo-card-heading"><span>ⓘ</span>Disclaimer</h3><p class="ipo-detail-disclaimer">IPO Discussions provides information for educational purposes only. IPO details, financial figures, subscription data and GMP may change or be delayed. Verify all information in the official offer documents and exchange updates before making an investment decision. This is not investment advice.</p></section>`;
-    const calc=()=>{
-      const amount=Number(document.getElementById("ipoCalcInvestment")?.value||0);
-      const pctInput=document.getElementById("ipoCalcPercent")?.value;
-      const result=document.getElementById("ipoCalcResult");
-      if(!result)return;
-      if(!(amount>0)||pctInput===""||!Number.isFinite(Number(pctInput))){result.textContent="~ ₹ N/A";result.classList.remove("is-loss");return;}
-      const profit=amount*Number(pctInput)/100;
-      result.textContent=`${profit<0?"− ":""}~ ₹ ${Math.abs(profit).toLocaleString("en-IN",{maximumFractionDigits:2})}`;
-      result.classList.toggle("is-loss",profit<0);
-    };
-    document.getElementById("ipoCalcButton")?.addEventListener("click",calc);
-    document.getElementById("ipoCalcInvestment")?.addEventListener("input",calc);
-    document.getElementById("ipoCalcPercent")?.addEventListener("input",calc);
-  };
-
-  const loadHtml2Canvas = () => new Promise((resolve,reject) => {
-    if (window.html2canvas) return resolve(window.html2canvas);
-    const script = document.createElement("script");
-    script.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
-    script.onload = () => window.html2canvas ? resolve(window.html2canvas) : reject(new Error("Image capture library did not load."));
-    script.onerror = () => reject(new Error("Could not load the image capture library. Check your internet connection."));
-    document.head.appendChild(script);
-  });
-  modal.querySelector(".ipo-detail-camera").addEventListener("click", async () => {
-    const button = modal.querySelector(".ipo-detail-camera");
-    const original = button.innerHTML;
-    button.disabled = true;
-    button.style.opacity = ".55";
-    try {
-      const activeTab = modal.querySelector('[data-detail-tab].active')?.dataset.detailTab;
-      if (activeTab !== "overview") {
-        modal.querySelector('[data-detail-tab="overview"]')?.click();
-        await new Promise(resolve => setTimeout(resolve, 80));
-      }
-      const html2canvas = await loadHtml2Canvas();
-      const target = modal.querySelector("#ipoOverviewCapture");
-      if (!target) throw new Error("Overview content is not available.");
-      const canvas = await html2canvas(target, {
-        backgroundColor: getComputedStyle(target).backgroundColor || (document.body.classList.contains("light") ? "#fbf7ed" : "#090909"),
-        scale: Math.min(2, window.devicePixelRatio || 1.5),
-        useCORS: true,
-        allowTaint: false,
-        width: target.clientWidth,
-        height: target.scrollHeight,
-        windowWidth: target.clientWidth,
-        windowHeight: target.scrollHeight,
-        scrollX: 0,
-        scrollY: 0,
-        ignoreElements: element => element.classList?.contains("ipo-detail-disclaimer")
-      });
-      const link = document.createElement("a");
-      link.download = `${company.replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")}-IPO-Overview.png`;
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-    } catch (error) {
-      console.error("Overview image capture failed:", error);
-      alert(error.message || "Could not create the Overview image.");
-    } finally {
-      button.disabled = false;
-      button.style.opacity = "1";
-      button.innerHTML = original;
-    }
-  });
-
-  const loadFinancials = async () => {
-    const metrics = [
-      ["Total Revenue", firstIpoValue(ipo,["totalRevenue","revenue","financials.revenue","revenueFromOperations"]), "₹"],
-      ["Net Profit", firstIpoValue(ipo,["netProfit","profitAfterTax","pat","financials.netProfit"]), "₹"],
-      ["EPS", firstIpoValue(ipo,["eps","earningPerShare","financials.eps"]), "₹"],
-      ["P/E Ratio", firstIpoValue(ipo,["peRatio","p_e_ratio","financials.peRatio"]), "×"],
-      ["Net Worth", firstIpoValue(ipo,["netWorth","financials.netWorth"]), "₹"]
-    ];
-    const ratios = [
-      ["ROE",firstIpoValue(ipo,["roe","returnOnEquity","financials.roe"]),"◉"],
-      ["ROCE",firstIpoValue(ipo,["roce","returnOnCapitalEmployed","financials.roce"]),"◈"],
-      ["Net Profit Margin",firstIpoValue(ipo,["netProfitMargin","profitMargin","financials.netProfitMargin"]),"％"],
-      ["Debt-to-Equity",firstIpoValue(ipo,["debtToEquity","debt_equity","financials.debtToEquity"]),"⇄"]
-    ];
-    content.innerHTML = `${card("Financial Highlights",metrics,"▥")}
-      <section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>◈</span>Key Financial Ratios</h3><div class="ipo-ratio-strip">${ratios.map(([k,v,ic])=>`<div class="ipo-ratio-item"><span>${ic}</span><small>${escapeHomeIpo(k)}</small><strong>${escapeHomeIpo(fmt(v))}</strong></div>`).join("")}</div></section>
-      <section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>▤</span>Financial Summary</h3><p class="ipo-detail-note">Financial values are shown only when supplied in the IPO data record. Missing values are marked N/A; refer to the official offer document for audited figures.</p></section>
-      <section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>↗</span>Official Offer Documents</h3><div id="ipoFinancialDocs" class="ipo-detail-loading">Checking available document links…</div></section>`;
-    const docBox = content.querySelector("#ipoFinancialDocs");
-    try {
-      if (!symbol) throw new Error("No symbol is available for document lookup.");
-      const r = await fetch(`/api/ipo?symbol=${encodeURIComponent(symbol)}&section=financials`);
-      const j = await r.json();
-      const docs = Array.isArray(j.data) ? j.data : [];
-      const links = docs.map(d => {
-        const u = String(d.url || d.link || "").trim();
-        if (!/^https?:\/\//i.test(u)) return "";
-        return `<a class="ipo-doc-link" href="${escapeHomeIpo(u)}" target="_blank" rel="noopener noreferrer">${escapeHomeIpo(d.title || d.type || "Official IPO document")} ↗</a>`;
-      }).filter(Boolean);
-      docBox.innerHTML = links.length ? links.join("") : `<p class="ipo-detail-note">Official financial document links are not available for this IPO.</p>`;
-    } catch (e) { docBox.innerHTML = `<p class="ipo-detail-note">${escapeHomeIpo(e.message)}</p>`; }
-  };
-
-  const renderTrend = (rows, key, label) => {
-    const valid = rows.map((d,i)=>({x:i,y:Number(d[key])})).filter(p=>Number.isFinite(p.y));
-    if (valid.length < 2) return `<p class="ipo-detail-note">Trend graph will appear when at least two dated data points are available.</p>`;
-    const min=Math.min(...valid.map(p=>p.y)), max=Math.max(...valid.map(p=>p.y));
-    const range=max-min || 1;
-    const points=valid.map((p,i)=>`${(i/(valid.length-1))*280},${90-((p.y-min)/range)*72}`).join(" ");
-    return `<div class="ipo-trend-wrap"><svg viewBox="0 0 300 112" role="img" aria-label="${label} trend graph"><polyline points="${points}" fill="none" stroke="#d6a72e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${valid.map(p=>`<circle cx="${(p.x/(rows.length-1))*280}" cy="${90-((p.y-min)/range)*72}" r="3.5" fill="#d6a72e"/>`).join("")}</svg><div class="ipo-trend-labels"><span>${escapeHomeIpo(fmt(rows[0]?.asOf || rows[0]?.date))}</span><span>${escapeHomeIpo(fmt(rows[rows.length-1]?.asOf || rows[rows.length-1]?.date))}</span></div></div>`;
-  };
-
-  const loadLiveSection = async section => {
-    if (!symbol) {
-      content.innerHTML = `<section class="ipo-detail-card"><p class="ipo-detail-note">This IPO record has no symbol. ${section === "gmp" ? "GMP" : "Subscription"} data is not available for lookup.</p></section>`;
-      return;
-    }
-    content.innerHTML = `<div class="ipo-detail-loading">Loading ${section === "gmp" ? "GMP" : "subscription"} data…</div>`;
-    try {
-      const r = await fetch(`/api/ipo?symbol=${encodeURIComponent(symbol)}&section=${encodeURIComponent(section)}`);
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.error || "Data not available");
-      const payload = j.data;
-
-      if (section === "subscription") {
-        // EJI returns one object for the latest snapshot, or an array when history=true.
-        const rows = Array.isArray(payload) ? payload : (payload && typeof payload === "object" ? [payload] : []);
-        if (!rows.length) throw new Error("Subscription data has not been supplied for this IPO yet.");
-        const latest = rows[rows.length - 1] || {};
-        const categories = Array.isArray(latest.categories) ? latest.categories : [];
-        const findCategory = pattern => categories.find(item => pattern.test(String(item.category || "")));
-        const retailItem = findCategory(/retail/i);
-        const niiItem = findCategory(/nii|non.?institutional/i);
-        const qibItem = findCategory(/qib|qualified institutional/i);
-        const cats = [
-          ["Retail", retailItem?.times],
-          ["NII", niiItem?.times],
-          ["QIB", qibItem?.times]
-        ];
-        const total = latest.totalTimes;
-        const asOf = latest.asOf;
-        const totalNumber = Number(total);
-        const pct = value => {
-          const n = Number(value);
-          return Number.isFinite(n) && Number.isFinite(totalNumber) && totalNumber > 0
-            ? Math.max(0, Math.min(100, n / totalNumber * 100)) : 0;
-        };
-        const hasHistory = rows.length > 1;
-        content.innerHTML = `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>▥</span>Subscription Status</h3><div class="ipo-subscription-top"><div><small>Total Subscription</small><strong>${escapeHomeIpo(fmt(total))}${total != null ? "x" : ""}</strong></div><div><small>Last Updated</small><strong>${escapeHomeIpo(fmt(asOf))}</strong></div></div>
-          <div class="ipo-subscription-categories">${cats.map(([name,val])=>`<div class="ipo-sub-row"><div><strong>${name}</strong><b>${escapeHomeIpo(fmt(val))}${val != null ? "x" : ""}</b></div><div class="ipo-progress"><span style="width:${pct(val)}%"></span></div></div>`).join("")}</div>
-          <p class="ipo-detail-note">Category-wise figures are supplied by NSE through EJI. A category may show N/A when its offered quantity or subscription multiple is unavailable, including some SME issues.</p></section>
-          ${hasHistory ? `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>◷</span>Subscription Trend</h3>${renderTrend(rows,"totalTimes","Subscription trend")}</section><section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>◷</span>Latest Updates</h3>${rows.slice().reverse().map(x=>{const c=Array.isArray(x.categories)?x.categories:[];const find=p=>c.find(y=>p.test(String(y.category||"")))?.times;return `<p class="ipo-history-row"><strong>${escapeHomeIpo(fmt(x.asOf))}</strong><span>Total ${escapeHomeIpo(fmt(x.totalTimes))}x · Retail ${escapeHomeIpo(fmt(find(/retail/i)))}x · NII ${escapeHomeIpo(fmt(find(/nii|non.?institutional/i)))}x · QIB ${escapeHomeIpo(fmt(find(/qib|qualified institutional/i)))}x</span></p>`;}).join("")}</section>` : `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>◷</span>Latest Updates</h3><p class="ipo-detail-note">Only one subscription snapshot is currently available from the data provider.</p></section>`}
-          <p class="ipo-detail-disclaimer">Subscription data is sourced from exchange bid updates and may be delayed. Check the exchange for the latest official figures.</p>`;
-      } else {
-        // EJI GMP response: data.latest is the current snapshot and data.history is the timeline.
-        const latest = payload && typeof payload === "object" ? (payload.latest || null) : null;
-        const history = payload && Array.isArray(payload.history) ? payload.history : [];
-        const d = latest || history[history.length - 1] || {};
-        if (!latest && !history.length) throw new Error("GMP data is not available for this IPO yet.");
-        const rows = history.length ? history : [d];
-        const priceBandHigh = Number(ipo.priceBandHigh ?? ipo.issuePrice ?? 0);
-        const gmpValue = d.gmp;
-        const gmpPct = d.gmpPct;
-        const implied = d.impliedPrice;
-        content.innerHTML = `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>↗</span>Grey Market Premium</h3><div class="ipo-gmp-highlight"><small>Current GMP</small><strong>${escapeHomeIpo(fmt(gmpValue))}</strong><span>${gmpPct == null ? "N/A" : escapeHomeIpo(gmpPct + "%")}</span></div><div class="ipo-detail-grid">${[["Expected / Implied Listing Price",implied,"₹"],["Issue Price",priceBandHigh || price,"₹"],["Last Updated",d.asOf,"◷"],["Source",d.source || j.source,"⌁"]].map(([k,v,ic])=>`<div class="ipo-detail-cell"><span class="ipo-cell-icon">${ic}</span><small>${escapeHomeIpo(k)}</small><strong>${escapeHomeIpo(fmt(v))}</strong></div>`).join("")}</div></section>
-          <section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>⌁</span>GMP Trend</h3><div class="ipo-gmp-periods"><button class="active" data-gmp-period="1D">1D</button><button data-gmp-period="3D">3D</button><button data-gmp-period="1W">1W</button><button data-gmp-period="1M">1M</button></div>${renderTrend(rows,"gmp","GMP trend")}<p class="ipo-detail-note">The graph uses the complete history returned by the provider. Period buttons are currently display selectors and do not request separate historical ranges.</p></section>
-          ${rows.length>1 ? `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>▤</span>Historical GMP</h3><div class="ipo-history-table"><div class="ipo-history-head"><span>Date</span><span>GMP</span><span>Premium</span><span>Expected Price</span></div>${rows.slice().reverse().map(x=>`<div class="ipo-history-row ipo-history-grid"><span>${escapeHomeIpo(fmt(x.asOf))}</span><span>${escapeHomeIpo(fmt(x.gmp))}</span><span>${x.gmpPct == null ? "N/A" : escapeHomeIpo(x.gmpPct + "%")}</span><span>${escapeHomeIpo(fmt(x.impliedPrice))}</span></div>`).join("")}</div></section>` : `<section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>▤</span>Historical GMP</h3><p class="ipo-detail-note">Only one GMP update is currently available from the provider.</p></section>`}
-          <section class="ipo-detail-card"><h3 class="ipo-card-heading"><span>ⓘ</span>Key Insights</h3><p class="ipo-detail-note">GMP is an unofficial grey-market indicator collected from an off-exchange source. It is not an exchange price, forecast or guarantee of listing returns.</p></section>
-          <p class="ipo-detail-disclaimer">GMP is unofficial and speculative. Do not make an investment decision based only on GMP.</p>`;
-        content.querySelectorAll("[data-gmp-period]").forEach(btn=>btn.addEventListener("click",()=> {
-          content.querySelectorAll("[data-gmp-period]").forEach(b=>b.classList.toggle("active",b===btn));
-        }));
-      }
-    } catch(e) {
-      content.innerHTML = `<section class="ipo-detail-card"><p class="ipo-detail-note">${escapeHomeIpo(e.message)}</p></section>`;
-    }
-  };
-
-  modal.querySelectorAll("[data-detail-tab]").forEach(btn=>btn.addEventListener("click",async()=>{
-    const section=btn.dataset.detailTab; setActiveTab(section);
-    if(section==="overview") overview();
-    else if(section==="financials") await loadFinancials();
-    else await loadLiveSection(section);
-  }));
-  overview();
 }
 
 function renderHomeIpoCards() {
@@ -3453,19 +2981,12 @@ function renderHomeIpoCards() {
   const empty = document.getElementById("homeIpoEmpty");
   if (!list || !empty) return;
 
-  const query = String(document.getElementById("homeIpoSearchInput")?.value || "").trim().toLowerCase();
-  let filtered = homeIpoDemoData.filter(ipo => isMainboardIpo(ipo) && (query || ipoStatusValue(ipo) === selectedHomeIpoStatus));
-  if (query) {
-    filtered = filtered.filter(ipo => [ipo.name, ipo.company, ipo.symbol, ipo.companyName].filter(Boolean).join(" ").toLowerCase().includes(query));
-    filtered.sort((a,b) => {
-      const aName = String(a.name || a.company || "").toLowerCase();
-      const bName = String(b.name || b.company || "").toLowerCase();
-      const aRank = aName === query ? 0 : aName.startsWith(query) ? 1 : 2;
-      const bRank = bName === query ? 0 : bName.startsWith(query) ? 1 : 2;
-      return aRank - bRank;
-    });
-  }
-  empty.textContent = query ? "इस नाम से कोई Mainboard IPO नहीं मिला।" : (homeIpoDemoData.length ? "इस Category में अभी कोई Mainboard IPO उपलब्ध नहीं है।" : "IPO डेटा लोड हो रहा है या अभी उपलब्ध नहीं है। Refresh करके दोबारा कोशिश करें।");
+  const filtered = homeIpoDemoData.filter(ipo =>
+    isMainboardIpo(ipo) && ipoStatusValue(ipo) === selectedHomeIpoStatus
+  );
+  empty.textContent = homeIpoDemoData.length
+    ? "इस Category में अभी कोई Mainboard IPO उपलब्ध नहीं है।"
+    : "IPO डेटा लोड हो रहा है या अभी उपलब्ध नहीं है। Refresh करके दोबारा कोशिश करें।";
   empty.hidden = filtered.length > 0;
   list.innerHTML = filtered.map(ipo => buildPremiumIpoCard(ipo, "home", homeIpoDemoData.indexOf(ipo))).join("");
   loadPremiumCardLogos(list);
@@ -3512,12 +3033,17 @@ function updateIpoRefreshUI(isLoading, message) {
   document.querySelectorAll("[data-ipo-refresh]").forEach(button => {
     button.disabled = isLoading;
     button.classList.toggle("is-loading", isLoading);
-    button.innerHTML = '<span class="refresh-symbol" aria-hidden="true">↻</span>';
-    button.setAttribute("aria-label", isLoading ? "Refreshing IPO data" : "Refresh IPO data");
-    button.title = isLoading ? "Refreshing IPO data" : "Refresh IPO data";
+    button.innerHTML = isLoading
+      ? '<span class="refresh-symbol" aria-hidden="true">↻</span> Updating...'
+      : '<span class="refresh-symbol" aria-hidden="true">↻</span> Refresh';
   });
 
-  // Do not change surrounding labels or dimensions while refreshing; only the icon spins.
+  if (message) {
+    const homeStatus = document.getElementById("homeIpoRefreshStatus");
+    const allStatus = document.getElementById("allIpoRefreshStatus");
+    if (homeStatus) homeStatus.textContent = message;
+    if (allStatus) allStatus.textContent = message;
+  }
 }
 
 async function refreshIpoData(manual = false) {
@@ -3563,7 +3089,6 @@ async function refreshIpoData(manual = false) {
         ...ipo,
         name: ipo.company || ipo.name || ipo.symbol || "IPO",
         symbol: ipo.symbol || "",
-        providerStatus: ipo.status || ipo.ipoStatus || ipo.issueStatus || "",
         status: ipoStatusValue(ipo),
         type: firstIpoValue(ipo, ["segment", "type", "board", "marketSegment", "ipoType", "category"]) || "",
         price: ipo.priceBandLow != null
@@ -3647,121 +3172,27 @@ function renderAllIPOs() {
 }
 
 
-// Professional Home pull-to-refresh: small spinner, no page displacement.
+// Pull down from the top of Home to refresh IPO data.
 (function enableHomePullToRefresh() {
-  const home = document.getElementById("homePage");
-  const indicator = document.getElementById("homePullIndicator");
-  if (!home || !indicator) return;
   let startY = 0;
-  let pullDistance = 0;
   let tracking = false;
-  let refreshing = false;
-  const threshold = 78;
-
-  function showIndicator(loading, message) {
-    indicator.classList.add("visible");
-    indicator.classList.toggle("loading", !!loading);
-  }
-  function hideIndicator() {
-    indicator.classList.remove("visible", "loading");
-  }
-
+  const home = document.getElementById("homePage");
+  if (!home) return;
   home.addEventListener("touchstart", event => {
-    if (!home.classList.contains("active") || window.scrollY > 2 || event.touches.length !== 1 || ipoRefreshInProgress || refreshing) {
-      tracking = false;
-      return;
-    }
-    startY = event.touches[0].clientY;
-    pullDistance = 0;
-    tracking = true;
+    if (window.scrollY <= 2 && home.classList.contains("active") && event.touches.length === 1) {
+      startY = event.touches[0].clientY;
+      tracking = true;
+    } else tracking = false;
   }, {passive:true});
-
-  home.addEventListener("touchmove", event => {
-    if (!tracking || !event.touches.length) return;
-    pullDistance = Math.max(0, event.touches[0].clientY - startY);
-    if (pullDistance > 28 && window.scrollY <= 2) {
-      showIndicator(false, pullDistance >= threshold ? "Release to refresh IPO & GMP" : "Pull down to refresh IPO & GMP");
-    }
-  }, {passive:true});
-
-  home.addEventListener("touchend", async event => {
+  home.addEventListener("touchend", event => {
     if (!tracking) return;
     tracking = false;
     const endY = event.changedTouches && event.changedTouches[0] ? event.changedTouches[0].clientY : startY;
-    const distance = Math.max(pullDistance, endY - startY);
-    if (distance >= threshold && window.scrollY <= 2 && !ipoRefreshInProgress && !refreshing) {
-      refreshing = true;
-      showIndicator(true, "Updating IPO & GMP data...");
-      try {
-        await refreshIpoData(true);
-      } finally {
-        refreshing = false;
-        hideIndicator();
-      }
-    } else {
-      hideIndicator();
+    if (endY - startY > 85 && window.scrollY <= 2 && !ipoRefreshInProgress) {
+      updateIpoRefreshUI(true, "Pull-to-refresh: updating IPO data...");
+      refreshIpoData(true);
     }
-    pullDistance = 0;
   }, {passive:true});
-
-  home.addEventListener("touchcancel", () => {
-    tracking = false;
-    pullDistance = 0;
-    hideIndicator();
-  }, {passive:true});
-})();
-
-// Home banner slider: four current-image slides, autoplay and touch swipe.
-(function initHomeBannerSlider() {
-  const slider = document.getElementById("homeBannerSlider");
-  const track = document.getElementById("homeBannerTrack");
-  const dots = [...document.querySelectorAll("[data-banner-dot]")];
-  if (!slider || !track || dots.length !== 4) return;
-  let active = 0;
-  let timer = null;
-  let touchStartX = 0;
-  function goTo(index, restart = true) {
-    active = (index + 4) % 4;
-    track.style.transform = "translateX(-" + (active * 100) + "%)";
-    dots.forEach((dot, i) => dot.classList.toggle("active", i === active));
-    if (restart) startTimer();
-  }
-  function startTimer() {
-    if (timer) clearInterval(timer);
-    timer = setInterval(() => goTo(active + 1, false), 4500);
-  }
-  dots.forEach(dot => dot.addEventListener("click", () => goTo(Number(dot.dataset.bannerDot))));
-  slider.addEventListener("touchstart", event => {
-    if (event.touches.length === 1) touchStartX = event.touches[0].clientX;
-  }, {passive:true});
-  slider.addEventListener("touchend", event => {
-    if (!event.changedTouches.length) return;
-    const delta = event.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(delta) > 35) goTo(active + (delta < 0 ? 1 : -1));
-  }, {passive:true});
-  slider.addEventListener("mouseenter", () => { if (timer) clearInterval(timer); });
-  slider.addEventListener("mouseleave", startTimer);
-  startTimer();
-})();
-
-// Home header search opens directly below the app header and searches Mainboard cards only.
-(function initHomeHeaderTools(){
-  const toggle=document.getElementById("homeSearchToggle"), panel=document.getElementById("homeSearchPanel"), input=document.getElementById("homeIpoSearchInput"), close=document.getElementById("homeSearchClose");
-  toggle?.addEventListener("click",()=>{panel.hidden=!panel.hidden;if(!panel.hidden) input?.focus();else if(input){input.value="";renderHomeIpoCards();}});
-  close?.addEventListener("click",()=>{panel.hidden=true;if(input){input.value="";renderHomeIpoCards();}});
-  input?.addEventListener("input",renderHomeIpoCards);
-  const bell=document.getElementById("notificationBell"), box=document.getElementById("notificationPanel"), closeBell=document.getElementById("notificationClose"), allow=document.getElementById("enableNotificationsBtn"), permText=document.getElementById("notificationPermissionText");
-  bell?.addEventListener("click",()=>{box.hidden=!box.hidden;});
-  closeBell?.addEventListener("click",()=>box.hidden=true);
-  allow?.addEventListener("click",async()=>{
-    if(!('Notification' in window)){permText.textContent="This browser does not support web notifications.";return;}
-    try{const permission=await Notification.requestPermission();permText.textContent=permission==="granted"?"Notifications enabled on this device.":permission==="denied"?"Notifications are blocked in browser settings.":"Notification permission was not granted.";if(permission==="granted")new Notification("IPO Discussions",{body:"Notifications are allowed on this device. Server push updates still need a push service connection."});}
-    catch(e){permText.textContent="Could not request notification permission.";}
-  });
-  if ("Notification" in window && Notification.permission === "default" && !localStorage.getItem("ipoNotificationPromptSeen")) {
-    box.hidden = false;
-    localStorage.setItem("ipoNotificationPromptSeen", "1");
-  }
 })();
 
 // Initial load and periodic background refresh every five minutes.
