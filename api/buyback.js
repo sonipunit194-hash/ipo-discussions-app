@@ -1,10 +1,11 @@
-
-// Vercel serverless function: save this file as /api/buyback.js
-// Uses the same EJI_API_KEY environment variable already used by /api/ipo.js.
+// Vercel serverless function: /api/buyback.js
+// Uses the existing EJI_API_KEY environment variable.
 
 export default async function handler(req, res) {
   if (req.method !== "GET") {
-    return res.status(405).json({ error: "Method not allowed" });
+    return res.status(405).json({
+      error: "Method not allowed"
+    });
   }
 
   const apiKey = process.env.EJI_API_KEY;
@@ -31,10 +32,72 @@ export default async function handler(req, res) {
 
   function first(...values) {
     return values.find(
-      value => value !== undefined &&
-      value !== null &&
-      value !== ""
+      value =>
+        value !== undefined &&
+        value !== null &&
+        value !== ""
     );
+  }
+
+  function numberValue(value) {
+    if (value == null || value === "") return null;
+
+    const n = Number(
+      String(value).replace(/[₹,\s]/g, "")
+    );
+
+    return Number.isFinite(n) && n > 0 ? n : null;
+  }
+
+  // Supports ISO dates and common DD-MM-YYYY formats.
+  function parseDate(value) {
+    if (!value) return null;
+
+    const text = String(value).trim();
+
+    const iso = text.match(
+      /^(\d{4})-(\d{2})-(\d{2})/
+    );
+
+    if (iso) {
+      return `${iso[1]}-${iso[2]}-${iso[3]}`;
+    }
+
+    const indian = text.match(
+      /^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/
+    );
+
+    if (indian) {
+      const day = indian[1].padStart(2, "0");
+      const month = indian[2].padStart(2, "0");
+      const year = indian[3];
+
+      return `${year}-${month}-${day}`;
+    }
+
+    const d = new Date(text);
+
+    if (Number.isNaN(d.getTime())) return null;
+
+    return d.toISOString().slice(0, 10);
+  }
+
+  // Indian local date, avoiding UTC date mismatch.
+  function todayIndia() {
+    const parts = new Intl.DateTimeFormat(
+      "en-CA",
+      {
+        timeZone: "Asia/Kolkata",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }
+    ).formatToParts(new Date());
+
+    const get = type =>
+      parts.find(p => p.type === type)?.value;
+
+    return `${get("year")}-${get("month")}-${get("day")}`;
   }
 
   function parseAmount(text) {
@@ -43,14 +106,16 @@ export default async function handler(req, res) {
     const patterns = [
       /(?:buyback|buy\s*back)\s*(?:price|at)?\s*(?:of|:)?\s*(?:rs\.?|₹)\s*([\d,]+(?:\.\d+)?)/i,
       /(?:price|at)\s*(?:rs\.?|₹)\s*([\d,]+(?:\.\d+)?)/i,
-      /(?:rs\.?|₹)\s*([\d,]+(?:\.\d+)?)\s*(?:per\s+share)?/i
+      /(?:rs\.?|₹)\s*([\d,]+(?:\.\d+)?)(?:\s*per\s+share)?/i
     ];
 
     for (const pattern of patterns) {
       const match = value.match(pattern);
 
       if (match) {
-        const amount = Number(match[1].replace(/,/g, ""));
+        const amount = Number(
+          match[1].replace(/,/g, "")
+        );
 
         if (Number.isFinite(amount) && amount > 0) {
           return amount;
@@ -63,19 +128,25 @@ export default async function handler(req, res) {
 
   function parseIssueSize(text, row) {
     const direct = first(
-      row.issueSize,
       row.issueSizeCr,
-      row.aggregateAmount,
-      row.amountCr
+      row.amountCr,
+      row.issueSize,
+      row.aggregateAmount
     );
 
-    if (direct !== undefined) {
-      const n = Number(direct);
+    if (direct != null) {
+      const n = numberValue(direct);
 
-      if (Number.isFinite(n)) {
-        return row.issueSizeCr != null || row.amountCr != null
-          ? "₹ " + n.toLocaleString("en-IN") + " Cr"
-          : "₹ " + n.toLocaleString("en-IN");
+      if (n != null) {
+        const isCr =
+          row.issueSizeCr != null ||
+          row.amountCr != null;
+
+        return (
+          "₹ " +
+          n.toLocaleString("en-IN") +
+          (isCr ? " Cr" : "")
+        );
       }
     }
 
@@ -85,47 +156,92 @@ export default async function handler(req, res) {
 
     if (!match) return null;
 
-    return "₹ " + match[1] +
-      (match[2]
-        ? " " + match[2]
-            .replace(/^crore$/i, "Cr")
-            .replace(/^lakh$/i, "Lakh")
-        : "");
+    let unit = match[2] || "";
+
+    if (/crore|cr/i.test(unit)) unit = "Cr";
+    if (/lakh|lac/i.test(unit)) unit = "Lakh";
+
+    return `₹ ${match[1]}${unit ? " " + unit : ""}`;
   }
 
   function parseRatio(text, row) {
     const direct = first(
       row.entitlementRatio,
-      row.acceptanceRatio,
-      row.ratio
+      row.entitlement_ratio
     );
 
-    if (direct) return String(direct);
+    if (direct != null) return String(direct);
 
     const match = String(text || "").match(
-      /(?:entitlement|ratio)[^\d]{0,20}(\d+\s*:\s*\d+)/i
+      /(?:entitlement|eligible)\s*(?:ratio)?[^\d]{0,20}(\d+\s*:\s*\d+)/i
     );
 
-    return match ? match[1].replace(/\s/g, " ") : null;
+    return match
+      ? match[1].replace(/\s/g, " ")
+      : null;
   }
 
-  function parseOfferType(text) {
-    const value = String(text || "").toLowerCase();
+  function parseAcceptanceRatio(text, row) {
+    const direct = first(
+      row.acceptanceRatio,
+      row.acceptance_ratio
+    );
 
-    if (value.includes("open market")) return "Open Market";
-    if (value.includes("tender")) return "Tender Offer";
+    if (direct != null) return String(direct);
+
+    const match = String(text || "").match(
+      /acceptance\s*ratio[^\d]{0,20}(\d+\s*:\s*\d+)/i
+    );
+
+    return match
+      ? match[1].replace(/\s/g, " ")
+      : null;
+  }
+
+  function parseOfferType(text, row) {
+    const value = String(
+      first(row.method, row.buybackType, text, "")
+    ).toLowerCase();
+
+    if (value.includes("open market")) {
+      return "Open Market";
+    }
+
+    if (value.includes("tender")) {
+      return "Tender Offer";
+    }
 
     return "Buyback";
   }
 
-  function parseDate(value) {
-    if (!value) return null;
+  // Dates take priority over provider status.
+  function getStatus(row) {
+    const today = todayIndia();
 
-    const d = new Date(value);
+    const openDate = row.openDate;
+    const closeDate = row.closeDate;
 
-    return Number.isNaN(d.getTime())
-      ? null
-      : d.toISOString().slice(0, 10);
+    if (openDate && closeDate) {
+      if (today < openDate) return "upcoming";
+
+      if (today >= openDate && today <= closeDate) {
+        return "open";
+      }
+
+      if (today > closeDate) return "closed";
+    }
+
+    const raw = String(row.status || "").toLowerCase();
+
+    if (/closed|complete|expired/.test(raw)) {
+      return "closed";
+    }
+
+    if (/open|active|ongoing/.test(raw)) {
+      return "open";
+    }
+
+    return "unknown";
   }
 
   async function getLatestClose(symbol) {
@@ -133,7 +249,6 @@ export default async function handler(req, res) {
 
     try {
       const since = new Date();
-
       since.setDate(since.getDate() - 20);
 
       const url =
@@ -155,16 +270,14 @@ export default async function handler(req, res) {
       if (!rows.length) return null;
 
       const latest = rows.reduce((a, b) =>
-        String(a.date || "") > String(b.date || "") ? a : b
+        String(a.date || "") > String(b.date || "")
+          ? a
+          : b
       );
 
-      const close = Number(
+      return numberValue(
         first(latest.close, latest.last, latest.price)
       );
-
-      return Number.isFinite(close) && close > 0
-        ? close
-        : null;
 
     } catch {
       return null;
@@ -178,18 +291,28 @@ export default async function handler(req, res) {
       historyStart.getFullYear() - 1
     );
 
-    const startDate = historyStart.toISOString().slice(0, 10);
+    const startDate = historyStart
+      .toISOString()
+      .slice(0, 10);
 
-    const response = await fetch(
+    const url =
       "https://fin.ejiapi.com/api/market/corporate-actions?type=buyback&start=" +
-      startDate,
-      {
-        method: "GET",
-        headers
-      }
-    );
+      startDate;
 
-    const payload = await response.json();
+    const response = await fetch(url, {
+      method: "GET",
+      headers
+    });
+
+    let payload;
+
+    try {
+      payload = await response.json();
+    } catch {
+      return res.status(502).json({
+        error: "Invalid JSON received from EJI"
+      });
+    }
 
     if (!response.ok) {
       return res.status(
@@ -234,28 +357,40 @@ export default async function handler(req, res) {
         row.ticker
       );
 
-      const buybackPrice = first(
-        row.buybackPrice,
-        row.buyback_price,
-        row.price,
-        parseAmount(subject)
+      const buybackPrice = numberValue(
+        first(
+          row.buybackPrice,
+          row.buyback_price,
+          row.tenderPrice,
+          row.tender_price,
+          parseAmount(subject)
+        )
       );
 
       return {
         company: company || symbol || "Company",
+
         symbol: symbol || null,
-        exchange: row.exchange || row.source || "NSE / BSE",
+
+        exchange:
+          row.exchange ||
+          row.source ||
+          "NSE / BSE",
+
         subject,
 
-        buybackPrice:
-          buybackPrice != null
-            ? Number(buybackPrice)
-            : null,
+        buybackPrice,
 
+        // Record Date and Ex-Date are separate.
         recordDate: parseDate(
           first(
             row.recordDate,
-            row.record_date,
+            row.record_date
+          )
+        ),
+
+        exDate: parseDate(
+          first(
             row.exDate,
             row.ex_date
           )
@@ -265,7 +400,9 @@ export default async function handler(req, res) {
           first(
             row.openDate,
             row.open_date,
-            row.openingDate
+            row.openingDate,
+            row.opening_date,
+            row.offerStartDate
           )
         ),
 
@@ -273,48 +410,48 @@ export default async function handler(req, res) {
           first(
             row.closeDate,
             row.close_date,
-            row.closingDate
+            row.closingDate,
+            row.closing_date,
+            row.offerEndDate
           )
         ),
 
         issueSize: parseIssueSize(subject, row),
 
-        buybackType: parseOfferType(
-          subject || row.method || row.buybackType
-        ),
+        buybackType: parseOfferType(subject, row),
 
         entitlementRatio: parseRatio(subject, row),
 
+        acceptanceRatio: parseAcceptanceRatio(subject, row),
+
         currentPrice: null,
+
         premiumPct: null,
 
-        status: (() => {
-          const rawStatus = String(
-            row.status || ""
-          ).toLowerCase();
-
-          if (/open|active|ongoing/.test(rawStatus)) {
-            return "open";
-          }
-
-          if (/closed|complete|expired/.test(rawStatus)) {
-            return "closed";
-          }
-
-          return "upcoming";
-        })(),
+        status: "unknown",
 
         sourceUrl:
           row.url ||
           row.sourceUrl ||
+          row.source_url ||
           "https://www.nseindia.com/market-data/public-issues-tender"
       };
     });
 
-    // Fetch latest available end-of-day prices.
+    // Remove duplicate records using symbol and subject.
+    const uniqueRecords = [
+      ...new Map(
+        records.map(row => [
+          `${row.symbol || row.company}|${row.subject}|${row.exDate || ""}`,
+          row
+        ])
+      ).values()
+    ];
+
+    // Fetch latest available closing prices.
     const uniqueSymbols = [
       ...new Set(
-        records
+        uniqueRecords
           .map(row => row.symbol)
           .filter(Boolean)
       )
@@ -328,11 +465,10 @@ export default async function handler(req, res) {
       })
     );
 
-    for (const row of records) {
-      if (
-        row.symbol &&
-        prices[row.symbol] != null
-      ) {
+    for (const row of uniqueRecords) {
+      row.status = getStatus(row);
+
+      if (row.symbol && prices[row.symbol] != null) {
         row.currentPrice = prices[row.symbol];
       }
 
@@ -342,16 +478,19 @@ export default async function handler(req, res) {
         row.currentPrice > 0
       ) {
         row.premiumPct =
-          ((row.buybackPrice - row.currentPrice) /
-            row.currentPrice) * 100;
+          (
+            (row.buybackPrice - row.currentPrice) /
+            row.currentPrice
+          ) * 100;
       }
     }
 
     return res.status(200).json({
       status: "success",
       updatedAt: new Date().toISOString(),
-      source: "EJI exchange-derived corporate actions",
-      data: records
+      source: "EJI corporate actions",
+      count: uniqueRecords.length,
+      data: uniqueRecords
     });
 
   } catch (error) {
