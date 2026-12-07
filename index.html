@@ -2016,14 +2016,28 @@ function buybackDate(value) {
   return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});
 }
 function buybackStatus(item) {
-  const now = new Date();
-  const today = [now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const part = type => parts.find(p => p.type === type)?.value || "";
+  const today = `${part("year")}-${part("month")}-${part("day")}`;
   const open = item.openDate ? String(item.openDate).slice(0,10) : "";
   const close = item.closeDate ? String(item.closeDate).slice(0,10) : "";
-  if (close && close < today) return "closed";
-  if (open && open > today) return "upcoming";
-  if (open && (!close || close >= today)) return "open";
-  return item.status || "upcoming";
+  const record = item.recordDate ? String(item.recordDate).slice(0,10) : "";
+  if (open && close) {
+    if (today < open) return "upcoming";
+    if (today <= close) return "open";
+    return "closed";
+  }
+  const raw = String(item.status || "").toLowerCase().trim();
+  if (/^(open|active|ongoing|live)$/.test(raw)) return "open";
+  if (/^(upcoming|announced|scheduled|forthcoming)$/.test(raw)) return "upcoming";
+  if (/^(closed|complete|completed|expired|ended)$/.test(raw)) return "closed";
+  if (open) return today < open ? "upcoming" : "open";
+  if (close) return today > close ? "closed" : "open";
+  // A past Record Date alone does not prove an offer is live; keep it in Closed.
+  if (record) return record > today ? "upcoming" : "closed";
+  return "upcoming";
 }
 function buybackCompanyInitials(name) {
   return String(name || "BB").replace(/\b(limited|ltd|company|corporation)\b/ig,"").trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase() || "BB";
@@ -2041,7 +2055,7 @@ function renderBuybacks() {
   if (!list) return;
   const items = buybackRecords.filter(item => buybackStatus(item) === selectedBuybackStatus);
   if (!items.length) {
-    list.innerHTML = `<div class="buyback-empty">No ${selectedBuybackStatus} buybacks found in the latest available exchange feed.<br><small>Try Refresh or check the official exchange disclosures.</small></div>`;
+    list.innerHTML = `<div class="buyback-empty">No ${selectedBuybackStatus} buybacks found in the latest available exchange feed.<br><small>Other disclosed buybacks remain available in their respective tabs. Try Refresh to check again.</small></div>`;
     return;
   }
   list.innerHTML = items.map((item,index) => {
@@ -2102,9 +2116,9 @@ async function loadBuybacks(manual=false) {
   if (button) { button.disabled = true; button.innerHTML = "↻ <span>Updating…</span>"; }
   if (updated && manual) updated.textContent = "Fetching latest buyback disclosures…";
   try {
-    const response = await fetch("/api/buyback" + (manual ? "?refresh=1" : ""), {
-      cache: manual ? "no-store" : "default",
-      headers: manual ? {"Cache-Control":"no-cache"} : {}
+    const response = await fetch("/api/buyback" + (manual ? "?refresh=1" : "?t=" + Date.now()), {
+      cache: "no-store",
+      headers: {"Cache-Control":"no-cache", "Pragma":"no-cache"}
     });
     const result = await response.json();
     if (!response.ok || !Array.isArray(result.data)) throw new Error(result.error || "Buyback feed unavailable");
