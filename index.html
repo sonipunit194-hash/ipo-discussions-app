@@ -1187,7 +1187,7 @@ body:not(.light) #ipoDetailView .id-disclaimer{background:#3a3017;color:#fff3c7;
 #allotmentPage .allotment-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
 #allotmentPage .allotment-panel-head button{border:0;background:transparent;color:var(--text);font-size:22px}
 .allotment-content{padding:13px 15px 18px;display:grid;gap:14px}
-.allotment-card{overflow:hidden;border:2px solid #d9a900;border-radius:18px;background:#fffaf0;color:#151515;box-shadow:0 4px 12px rgba(0,0,0,.13);min-width:0}
+.allotment-card{overflow:hidden;border:1px solid var(--border);border-radius:17px;background:var(--card);color:var(--text);box-shadow:none;min-width:0;transition:background .2s,color .2s,border-color .2s}
 .allotment-hero{min-height:94px;display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(145deg,#252525,#080808);color:#fff}
 .allotment-hero-icon{flex:0 0 48px;color:#ffd21f;display:grid;place-items:center}
 .allotment-hero-icon svg{width:43px;height:43px;fill:#ffd21f;stroke:#ffd21f}
@@ -1211,10 +1211,10 @@ body:not(.light) #ipoDetailView .id-disclaimer{background:#3a3017;color:#fff3c7;
 .allotment-pan-right p{font-size:12px;line-height:1.45;margin:0 0 12px}
 .allotment-outline-btn{width:100%;min-height:43px;border:2px solid #d9b63f;border-radius:15px;background:transparent;color:#111;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px}
 .allotment-outline-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.5}
-.allotment-section-head{min-height:54px;padding:10px 13px;background:#111;color:#fff;display:flex;align-items:center;gap:10px}
-.allotment-section-head svg{width:27px;height:27px;flex:0 0 27px;stroke:#ffd21f;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.allotment-section-head{min-height:54px;padding:10px 13px;margin:-1px -1px 0;width:calc(100% + 2px);box-sizing:border-box;background:var(--card2);color:var(--text);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.allotment-section-head svg{width:27px;height:27px;flex:0 0 27px;stroke:var(--gold);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .allotment-section-head h3{font-size:17px;font-weight:900;line-height:1.2;flex:1;min-width:0}
-.allotment-view-all{border:0;background:transparent;color:#ffd21f;font-size:13px;font-weight:900;white-space:nowrap}
+.allotment-view-all{border:0;background:transparent;color:var(--gold);font-size:13px;font-weight:900;white-space:nowrap}
 .allotment-app-list{padding:8px 10px 5px}
 .allotment-app-row{display:grid;grid-template-columns: minmax(0,1fr) minmax(112px,38%);gap:9px;align-items:center;padding:10px 0}
 .allotment-app-main{display:flex;align-items:center;gap:9px;min-width:0}
@@ -1232,10 +1232,10 @@ body:not(.light) #ipoDetailView .id-disclaimer{background:#3a3017;color:#fff3c7;
 .allotment-congrats span{font-size:18px;margin-right:5px}
 .allotment-app-divider{height:1px;background:#e0d7b7;margin:0 3px}
 .allotment-demo-note{padding:3px 12px 0;text-align:right;color:#777;font-size:9px}
-.allotment-check-head{padding:11px 13px;background:#111;color:#fff;display:flex;align-items:center;gap:10px}
-.allotment-check-head svg{width:39px;height:39px;stroke:#ffd21f;fill:none;stroke-width:2.4;flex:0 0 39px}
+.allotment-check-head{padding:11px 13px;margin:-1px -1px 0;width:calc(100% + 2px);box-sizing:border-box;background:var(--card2);color:var(--text);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.allotment-check-head svg{width:39px;height:39px;stroke:var(--gold);fill:none;stroke-width:2.4;flex:0 0 39px}
 .allotment-check-head strong{display:block;font-size:17px;font-weight:900;line-height:1.2}
-.allotment-check-head p{font-size:11px;color:#eee;margin-top:3px}
+.allotment-check-head p{font-size:11px;color:var(--muted);margin-top:3px}
 .allotment-check-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,36%);gap:9px;padding:12px}
 .allotment-pan-input-wrap{display:flex;align-items:center;gap:8px;min-width:0;min-height:52px;padding:0 10px;border:1px solid #d3d3d3;border-radius:12px;background:#fff;color:#555}
 .allotment-pan-input-wrap svg{width:23px;height:23px;flex:0 0 23px;stroke:#555;fill:none;stroke-width:1.8}
@@ -1469,7 +1469,7 @@ body:not(.light) #ipoDetailView .id-disclaimer{background:#3a3017;color:#fff3c7;
       </div>
     </section>
 
-    <section class="allotment-card">
+    <section class="allotment-card" id="allotmentCheckCard">
       <div class="allotment-check-head"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.5"/><path d="m16.5 16.5 5 5"/></svg><div><strong>Check Allotment Status</strong><p>Enter your PAN to check the latest status</p></div></div>
       <form class="allotment-check-form" id="allotmentCheckForm">
         <label class="allotment-pan-input-wrap"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16c.5-2 1.5-3 3-3s2.5 1 3 3M13 9h5M13 13h5M13 16h3"/></svg><input id="allotmentCheckPan" maxlength="10" autocomplete="off" placeholder="Enter PAN Number" aria-label="Enter PAN Number"></label>
