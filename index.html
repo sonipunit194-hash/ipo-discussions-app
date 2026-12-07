@@ -737,237 +737,6 @@ section {padding:13px 15px}
   }
 }
 
-/* ===== TELEGRAM STYLE IPO DISCUSSION ===== */
-
-#discussionPage {
-  background: var(--bg, #090f1a);
-  color: var(--text-color, #f5f7fa);
-  overflow-x: hidden;
-}
-
-#discussionPage .tg-topbar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 15px 14px;
-  background: var(--card-bg, #172333);
-  border-bottom: 1px solid var(--border-color, #293746);
-}
-
-#discussionPage .tg-back {
-  border: none;
-  background: transparent;
-  color: var(--text-color, #fff);
-  font-size: 36px;
-  line-height: 1;
-  padding: 0 5px;
-  cursor: pointer;
-}
-
-#discussionPage .tg-group-avatar {
-  width: 49px;
-  height: 49px;
-  min-width: 49px;
-  border-radius: 50%;
-  background: #229ed9;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-#discussionPage .tg-group-avatar svg {
-  width: 29px;
-  height: 29px;
-}
-
-#discussionPage .tg-heading {
-  flex: 1;
-  min-width: 0;
-}
-
-#discussionPage .tg-heading h2 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 700;
-}
-
-#discussionPage .tg-heading p {
-  margin: 3px 0;
-  font-size: 12px;
-  color: var(--muted-text, #aab4c2);
-}
-
-#discussionPage .tg-heading span {
-  font-size: 11px;
-  color: #27c879;
-}
-
-#discussionPage .tg-menu {
-  font-size: 25px;
-  padding: 0 5px;
-}
-
-#discussionPage .tg-chat-area {
-  padding: 20px 13px;
-  min-height: 390px;
-  background-color: var(--bg, #090f1a);
-  background-image:
-    radial-gradient(circle at 15% 20%, rgba(34,158,217,.07) 2px, transparent 3px),
-    radial-gradient(circle at 80% 45%, rgba(34,158,217,.06) 2px, transparent 3px),
-    radial-gradient(circle at 45% 85%, rgba(34,158,217,.05) 2px, transparent 3px);
-  background-size: 55px 55px, 70px 70px, 60px 60px;
-}
-
-#discussionPage .tg-date {
-  text-align: center;
-  margin-bottom: 22px;
-}
-
-#discussionPage .tg-date span {
-  display: inline-block;
-  padding: 7px 18px;
-  border-radius: 30px;
-  background: var(--card-bg, #263444);
-  color: var(--muted-text, #c5cfda);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-#discussionPage .tg-message {
-  position: relative;
-  width: 88%;
-  box-sizing: border-box;
-  margin: 0 0 16px;
-  padding: 16px;
-  border-radius: 17px 17px 17px 5px;
-  background: var(--card-bg, #202d3d);
-  border: 1px solid var(--border-color, #344252);
-  box-shadow: 0 3px 10px rgba(0,0,0,.08);
-}
-
-#discussionPage .tg-message h3 {
-  margin: 0 0 10px;
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-#discussionPage .tg-message p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--text-color, #e8edf4);
-}
-
-#discussionPage .tg-message small {
-  display: block;
-  text-align: right;
-  margin-top: 9px;
-  font-size: 10px;
-  color: var(--muted-text, #aab4c2);
-}
-
-#discussionPage .tg-join-message {
-  width: 96%;
-  margin-left: auto;
-  background: #c9f2c2;
-  border-color: #b6e7ae;
-  color: #142619;
-  border-radius: 17px 17px 5px 17px;
-}
-
-#discussionPage .tg-join-message p {
-  color: #29442d;
-}
-
-#discussionPage .tg-join-message small {
-  color: #527354;
-}
-
-#discussionPage .tg-join-button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  box-sizing: border-box;
-  margin-top: 16px;
-  padding: 15px 10px;
-  border-radius: 30px;
-  background: #229ed9;
-  color: #fff !important;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: .5px;
-}
-
-#discussionPage .tg-join-button:active {
-  transform: scale(.98);
-}
-
-#discussionPage .tg-composer {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px;
-  background: var(--card-bg, #172333);
-  border-top: 1px solid var(--border-color, #293746);
-}
-
-#discussionPage .tg-smile,
-#discussionPage .tg-attach {
-  font-size: 23px;
-  color: var(--muted-text, #aab4c2);
-  padding: 3px;
-}
-
-#discussionPage .tg-input-look {
-  flex: 1;
-  min-width: 0;
-  padding: 13px 16px;
-  border-radius: 30px;
-  background: var(--bg, #090f1a);
-  color: var(--muted-text, #9299a5);
-  font-size: 14px;
-}
-
-#discussionPage .tg-send {
-  width: 42px;
-  height: 42px;
-  min-width: 42px;
-  border-radius: 50%;
-  background: #229ed9;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 23px;
-  text-decoration: none;
-}
-
-@media (max-width: 380px) {
-  #discussionPage .tg-topbar {
-    gap: 8px;
-    padding: 12px 9px;
-  }
-
-  #discussionPage .tg-message {
-    width: 94%;
-    padding: 13px;
-  }
-
-  #discussionPage .tg-message h3 {
-    font-size: 14px;
-  }
-
-  #discussionPage .tg-message p {
-    font-size: 13px;
-  }
-}
-
-
-
 /* PHOTO-MATCH IPO CARD DESIGN - shared by Home and All IPOs */
 .ipo-premium-card{
   width:100%;margin:0 0 10px;overflow:hidden;border-radius:18px;
@@ -1407,6 +1176,117 @@ body:not(.light) #ipoDetailView .id-disclaimer{background:#3a3017;color:#fff3c7;
 }
 </style>
 
+
+<style>
+/* ALLOTMENT PAGE — follows the existing Home IPO premium-card surface in both themes */
+#allotmentPage{padding-bottom:18px;background:var(--bg);color:var(--text);min-height:calc(100vh - 75px)}
+#allotmentPage>header{position:sticky;top:0;z-index:12}
+#allotmentPage .allotment-search-panel{padding:8px 12px 2px;background:var(--bg)}
+#allotmentPage .allotment-search-panel[hidden],#allotmentPage .allotment-notification-panel[hidden]{display:none!important}
+#allotmentPage .allotment-notification-panel{position:absolute;right:12px;top:72px;width:min(330px,calc(100vw - 24px));z-index:80;padding:14px;border:1px solid var(--border);border-radius:15px;background:var(--card);color:var(--text);box-shadow:0 12px 35px #0005}
+#allotmentPage .allotment-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+#allotmentPage .allotment-panel-head button{border:0;background:transparent;color:var(--text);font-size:22px}
+.allotment-content{padding:13px 15px 18px;display:grid;gap:14px}
+.allotment-card{overflow:hidden;border:2px solid #d9a900;border-radius:18px;background:#fffaf0;color:#151515;box-shadow:0 4px 12px rgba(0,0,0,.13);min-width:0}
+.allotment-hero{min-height:94px;display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(145deg,#252525,#080808);color:#fff}
+.allotment-hero-icon{flex:0 0 48px;color:#ffd21f;display:grid;place-items:center}
+.allotment-hero-icon svg{width:43px;height:43px;fill:#ffd21f;stroke:#ffd21f}
+.allotment-hero-copy{min-width:0;flex:1}
+.allotment-hero-copy h2{font-size:clamp(19px,5vw,25px);font-weight:900;line-height:1.12}
+.allotment-hero-copy p{font-size:12px;font-weight:700;margin-top:5px;line-height:1.25}
+.allotment-live{flex:0 0 auto;border:0;border-radius:18px;padding:10px 12px;background:#ffd21f;color:#151515;font-size:12px;font-weight:900;white-space:nowrap}
+.allotment-live i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;background:#149b39}
+.allotment-pan-card{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);padding:13px 12px;align-items:center;min-height:178px}
+.allotment-pan-left{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:5px 8px;border-right:2px solid #e0bd4d;min-width:0}
+.allotment-pan-illustration{position:relative;width:116px;height:74px;display:grid;place-items:center;color:#111}
+.allotment-pan-illustration svg{width:100%;height:100%;stroke:#111;stroke-width:1.8;fill:none}
+.allotment-pan-illustration .allotment-check-bubble{position:absolute;right:0;bottom:0;width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:#159b42;color:white;border:3px solid #fffaf0;font-size:21px;font-weight:900}
+.allotment-pan-left h3{font-size:16px;font-weight:900;line-height:1.2}
+.allotment-pan-mask{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #9acb6b;border-radius:15px;background:#d9f4bd;color:#173d19;font-size:13px;font-weight:900;max-width:100%;overflow-wrap:anywhere}
+.allotment-pan-mask b{font-size:16px;color:#168d3b}
+.allotment-pan-right{padding:4px 4px 4px 15px;min-width:0}
+.allotment-ready{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.allotment-ready-icon{width:39px;height:39px;flex:0 0 39px;border-radius:50%;display:grid;place-items:center;background:#159b42;color:#fff;font-size:25px;font-weight:900}
+.allotment-ready strong{font-size:17px;font-weight:900;line-height:1.15}
+.allotment-pan-right p{font-size:12px;line-height:1.45;margin:0 0 12px}
+.allotment-outline-btn{width:100%;min-height:43px;border:2px solid #d9b63f;border-radius:15px;background:transparent;color:#111;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px}
+.allotment-outline-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.5}
+.allotment-section-head{min-height:54px;padding:10px 13px;background:#111;color:#fff;display:flex;align-items:center;gap:10px}
+.allotment-section-head svg{width:27px;height:27px;flex:0 0 27px;stroke:#ffd21f;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.allotment-section-head h3{font-size:17px;font-weight:900;line-height:1.2;flex:1;min-width:0}
+.allotment-view-all{border:0;background:transparent;color:#ffd21f;font-size:13px;font-weight:900;white-space:nowrap}
+.allotment-app-list{padding:8px 10px 5px}
+.allotment-app-row{display:grid;grid-template-columns: minmax(0,1fr) minmax(112px,38%);gap:9px;align-items:center;padding:10px 0}
+.allotment-app-main{display:flex;align-items:center;gap:9px;min-width:0}
+.allotment-company-logo{width:62px;height:62px;flex:0 0 62px;border:1px solid #ddd;border-radius:13px;background:#fff;display:grid;place-items:center;color:#1451cb;font-size:22px;font-weight:900;overflow:hidden}
+.allotment-company-logo img{width:100%;height:100%;object-fit:contain}
+.allotment-company-info{min-width:0}
+.allotment-company-info strong{display:block;font-size:14px;font-weight:900;line-height:1.2;margin-bottom:5px;overflow-wrap:anywhere}
+.allotment-company-info p{font-size:11px;line-height:1.55;color:#222}
+.allotment-status{min-height:82px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:7px 5px;text-align:center;border:1px solid #c8d889;background:#f0f6b8;color:#237b2c}
+.allotment-status strong{font-size:16px;font-weight:900;line-height:1.1}
+.allotment-status span{font-size:12px;font-weight:800;line-height:1.2}
+.allotment-status svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:3}
+.allotment-status.not-allotted{background:#e9eaf5;border-color:#d5d8e8;color:#171923}
+.allotment-congrats{margin:0 9px 8px;padding:9px 7px;border:1px solid #bfd58d;border-radius:12px;background:#eaf6c9;color:#111;text-align:center;font-size:12px;font-weight:800;line-height:1.35}
+.allotment-congrats span{font-size:18px;margin-right:5px}
+.allotment-app-divider{height:1px;background:#e0d7b7;margin:0 3px}
+.allotment-demo-note{padding:3px 12px 0;text-align:right;color:#777;font-size:9px}
+.allotment-check-head{padding:11px 13px;background:#111;color:#fff;display:flex;align-items:center;gap:10px}
+.allotment-check-head svg{width:39px;height:39px;stroke:#ffd21f;fill:none;stroke-width:2.4;flex:0 0 39px}
+.allotment-check-head strong{display:block;font-size:17px;font-weight:900;line-height:1.2}
+.allotment-check-head p{font-size:11px;color:#eee;margin-top:3px}
+.allotment-check-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,36%);gap:9px;padding:12px}
+.allotment-pan-input-wrap{display:flex;align-items:center;gap:8px;min-width:0;min-height:52px;padding:0 10px;border:1px solid #d3d3d3;border-radius:12px;background:#fff;color:#555}
+.allotment-pan-input-wrap svg{width:23px;height:23px;flex:0 0 23px;stroke:#555;fill:none;stroke-width:1.8}
+.allotment-pan-input-wrap input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#171717;font-size:13px;text-transform:uppercase}
+.allotment-check-btn{min-height:52px;border:2px solid #d4a900;border-radius:14px;background:linear-gradient(#ffe36b,#f5bd00);color:#111;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:7px;padding:7px}
+.allotment-check-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.5}
+.allotment-benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:9px 4px;background:#fffaf0;border:2px solid #eee0b2;border-radius:15px;color:#151515}
+.allotment-benefit{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:4px 5px;border-right:2px solid #dfbd4d}
+.allotment-benefit:last-child{border-right:0}
+.allotment-benefit svg{width:27px;height:27px;stroke:#d5a500;fill:#d5a500;stroke-width:1.8}
+.allotment-benefit span{font-size:10px;line-height:1.3;font-weight:700}
+.allotment-how{display:flex;align-items:flex-start;gap:10px;padding:13px;border:2px solid #eee0b2;border-radius:16px;background:#fff0bd;color:#151515}
+.allotment-info-icon{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#111;color:#ffd21f;border:3px solid #d6a900;display:grid;place-items:center;font-size:22px;font-weight:900}
+.allotment-how strong{display:block;font-size:15px;font-weight:900;margin:2px 0 4px}
+.allotment-how p{font-size:12px;line-height:1.4}
+.allotment-modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.62)}
+.allotment-modal.open{display:flex}
+.allotment-modal-card{width:min(100%,390px);padding:18px;border:2px solid #d9a900;border-radius:18px;background:#fffaf0;color:#151515;box-shadow:0 14px 40px #0005}
+.allotment-modal-card h3{font-size:18px;margin-bottom:7px}
+.allotment-modal-card p{font-size:12px;line-height:1.45;margin-bottom:12px;color:#444}
+.allotment-modal-card input{width:100%;height:47px;border:1px solid #bbb;border-radius:10px;padding:0 12px;background:#fff;color:#111;font-size:15px;text-transform:uppercase;outline:none}
+.allotment-modal-actions{display:flex;gap:8px;margin-top:12px}
+.allotment-modal-actions button{flex:1;min-height:42px;border-radius:10px;border:1px solid #d9a900;font-weight:800}
+.allotment-modal-actions .save{background:#ffd21f;color:#111}
+.allotment-modal-actions .cancel{background:transparent;color:#222}
+@media(max-width:390px){
+ .allotment-content{padding:10px 10px 16px;gap:11px}
+ .allotment-hero{min-height:82px;padding:10px;gap:8px}
+ .allotment-hero-icon{flex-basis:37px}.allotment-hero-icon svg{width:36px;height:36px}
+ .allotment-hero-copy h2{font-size:19px}.allotment-hero-copy p{font-size:10px}
+ .allotment-live{padding:9px 8px;font-size:10px}
+ .allotment-pan-card{min-height:162px;padding:10px 7px}
+ .allotment-pan-left{padding:4px 5px;gap:7px}
+ .allotment-pan-illustration{width:94px;height:62px}
+ .allotment-pan-left h3{font-size:14px}.allotment-pan-mask{font-size:11px;padding:5px 7px}
+ .allotment-pan-right{padding-left:10px}.allotment-ready{gap:7px}.allotment-ready-icon{width:32px;height:32px;flex-basis:32px;font-size:21px}
+ .allotment-ready strong{font-size:14px}.allotment-pan-right p{font-size:10px;margin-bottom:9px}
+ .allotment-outline-btn{min-height:39px;font-size:12px}
+ .allotment-section-head{min-height:49px;padding:8px 10px}.allotment-section-head h3{font-size:15px}
+ .allotment-app-list{padding:6px 8px 4px}.allotment-app-row{grid-template-columns:minmax(0,1fr) minmax(103px,37%);gap:7px;padding:8px 0}
+ .allotment-company-logo{width:54px;height:54px;flex-basis:54px}.allotment-company-info strong{font-size:12px}.allotment-company-info p{font-size:10px}
+ .allotment-status{min-height:72px}.allotment-status strong{font-size:14px}.allotment-status span{font-size:11px}
+ .allotment-check-head{padding:9px 10px}.allotment-check-head svg{width:34px;height:34px;flex-basis:34px}.allotment-check-head strong{font-size:15px}.allotment-check-head p{font-size:10px}
+ .allotment-check-form{grid-template-columns:minmax(0,1fr) 116px;gap:6px;padding:9px}
+ .allotment-pan-input-wrap{min-height:47px;padding:0 7px;gap:5px}.allotment-pan-input-wrap input{font-size:11px}
+ .allotment-check-btn{min-height:47px;font-size:11px;gap:4px;padding:5px}.allotment-check-btn svg{width:18px;height:18px}
+ .allotment-benefit{padding:3px 2px;gap:5px}.allotment-benefit svg{width:23px;height:23px}.allotment-benefit span{font-size:9px}
+ .allotment-how{padding:10px;gap:8px}.allotment-how strong{font-size:14px}.allotment-how p{font-size:11px}
+}
+</style>
+
 </head>
 
 <body>
@@ -1527,76 +1407,92 @@ body:not(.light) #ipoDetailView .id-disclaimer{background:#3a3017;color:#fff3c7;
 
 
 
-<!-- DISCUSSION PAGE -->
-<div class="page" id="discussionPage">
 
-  <div class="tg-topbar">
-    <button class="tg-back" onclick="showPage('homePage','home')">‹</button>
-
-    <div class="tg-group-avatar">
-      <svg viewBox="0 0 24 24" fill="currentColor">
-        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8 1l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.7 1.1 12.2c-1.1-.3-1.1-1 .2-1.5L20.5 3.2c.9-.3 1.6.2 1.3 0Z"/>
-      </svg>
+<!-- ALLOTMENT PAGE -->
+<div class="page" id="allotmentPage">
+  <header>
+    <div class="brand">
+      <img src="/file_00000000386881fa9a7f793087377043.png" alt="IPO Discussions Logo">
+      <div><h1>IPO DISCUSSIONS</h1><p>Your IPO. Your Decisions.</p></div>
     </div>
-
-    <div class="tg-heading">
-      <h2>IPO Discussions</h2>
-      <p>Telegram Community</p>
-      <span>● Community Group</span>
+    <div class="header-tools">
+      <button class="header-icon-btn" id="allotmentSearchToggle" type="button" aria-label="Search allotment applications" title="Search">⌕</button>
+      <button class="header-icon-btn notification-btn" id="allotmentNotificationBell" type="button" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button>
+      <button class="theme-switch" type="button" onclick="toggleTheme()" aria-label="Change theme" title="Switch theme"><span class="theme-switch-sun">☀</span><span class="theme-switch-knob"></span><span class="theme-switch-moon">☾</span></button>
     </div>
-
-    <div class="tg-menu">⋮</div>
+  </header>
+  <div class="allotment-search-panel" id="allotmentSearchPanel" hidden>
+    <div class="search-box"><span aria-hidden="true">⌕</span><input id="allotmentSearchInput" type="search" placeholder="Search your IPO applications..." autocomplete="off"><button type="button" id="allotmentSearchClose" aria-label="Close search">×</button></div>
   </div>
+  <section class="allotment-notification-panel" id="allotmentNotificationPanel" hidden aria-label="Notifications">
+    <div class="allotment-panel-head"><strong>Notifications</strong><button type="button" id="allotmentNotificationClose" aria-label="Close notifications">×</button></div>
+    <p style="font-size:12px;color:var(--muted)">Allotment notifications will appear here when a notification service is connected.</p>
+  </section>
 
-  <div class="tg-chat-area">
+  <main class="allotment-content">
+    <section class="allotment-card allotment-hero">
+      <div class="allotment-hero-icon"><svg viewBox="0 0 24 24"><path d="M3 10.5v-3l17-5v19l-17-5v-3"/><path d="M3 7.5h4v9H3zM7 16.5l2.5 5h3l-2.5-5"/></svg></div>
+      <div class="allotment-hero-copy"><h2>Allotment Plus</h2><p>Track Your IPO Allotment Status</p></div>
+      <button class="allotment-live" type="button" onclick="showToast('Live allotment status service is not connected yet.')"><i></i>Live Status</button>
+    </section>
 
-    <div class="tg-date"><span>TODAY</span></div>
+    <section class="allotment-card allotment-pan-card">
+      <div class="allotment-pan-left">
+        <div class="allotment-pan-illustration">
+          <svg viewBox="0 0 120 78" aria-hidden="true"><rect x="7" y="5" width="105" height="65" rx="8"/><circle cx="30" cy="28" r="10"/><path d="M15 57c1-12 8-18 15-18s14 6 15 18M58 24h40M58 37h29M58 50h19" stroke-linecap="round"/></svg>
+          <span class="allotment-check-bubble">✓</span>
+        </div>
+        <h3 id="allotmentPanTitle">PAN Not Saved</h3>
+        <div class="allotment-pan-mask"><b>✓</b><span id="allotmentPanMasked">Save PAN to continue</span></div>
+      </div>
+      <div class="allotment-pan-right">
+        <div class="allotment-ready"><span class="allotment-ready-icon">✓</span><strong id="allotmentReadyTitle">Get started!</strong></div>
+        <p id="allotmentReadyText">Add your PAN to prepare for future IPO allotment checks. Your PAN is not sent to any server from this demo screen.</p>
+        <button class="allotment-outline-btn" type="button" onclick="openAllotmentPanModal()"><svg viewBox="0 0 24 24"><path d="m4 16.5-.8 4.3 4.3-.8L20 7.5 16.5 4zM14.8 5.7l3.5 3.5"/></svg><span id="allotmentPanButtonText">Save PAN</span></button>
+      </div>
+    </section>
 
-    <div class="tg-message">
-      <h3>📢 Welcome to IPO Discussions!</h3>
-      <p>Join our community to discuss IPOs, GMP, allotment and listing updates.</p>
-      <small>7:30 PM</small>
-    </div>
+    <section class="allotment-card" id="allotmentApplicationsCard">
+      <div class="allotment-section-head"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h.01M12 8h7M8 12h.01M12 12h7M8 16h.01M12 16h7"/></svg><h3>Your IPO Applications</h3><button class="allotment-view-all" type="button" onclick="showToast('All application records will appear here when connected.')">View All →</button></div>
+      <div class="allotment-demo-note">Sample preview — replace with verified application data</div>
+      <div class="allotment-app-list" id="allotmentApplicationList">
+        <article class="allotment-app-row" data-company-search="Jio IPO">
+          <div class="allotment-app-main"><div class="allotment-company-logo" style="background:#073cce;color:#fff;font-size:27px">Jio</div><div class="allotment-company-info"><strong>Jio IPO</strong><p>Apply Date: 28 Nov 2026<br>Applied Qty: 1 Lot (75 Shares)</p></div></div>
+          <div class="allotment-status"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><strong>Allotted</strong><span>Shares: 75</span></div>
+        </article>
+        <div class="allotment-congrats"><span>🏆</span><strong>Congratulations!</strong> You have got the allotment.</div>
+        <div class="allotment-app-divider"></div>
+        <article class="allotment-app-row" data-company-search="SFC Environmental IPO">
+          <div class="allotment-app-main"><div class="allotment-company-logo" style="color:#286b82;font-size:17px">SFC</div><div class="allotment-company-info"><strong>SFC Environmental IPO</strong><p>Apply Date: 10 Nov 2026<br>Applied Qty: 1 Lot (120 Shares)</p></div></div>
+          <div class="allotment-status not-allotted"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M3 12h4M17 12h4M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/><circle cx="12" cy="12" r="8"/></svg><strong>Not Allotted</strong><span>No Shares Allotted</span></div>
+        </article>
+      </div>
+    </section>
 
-    <div class="tg-message">
-      <h3>🔥 Community Highlights</h3>
-      <p>
-        ✅ IPO Research & Analysis<br>
-        ✅ GMP & Listing Updates<br>
-        ✅ Investor Discussions<br>
-        ✅ Market Insights
-      </p>
-      <small>7:31 PM</small>
-    </div>
+    <section class="allotment-card">
+      <div class="allotment-check-head"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.5"/><path d="m16.5 16.5 5 5"/></svg><div><strong>Check Allotment Status</strong><p>Enter your PAN to check the latest status</p></div></div>
+      <form class="allotment-check-form" id="allotmentCheckForm">
+        <label class="allotment-pan-input-wrap"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16c.5-2 1.5-3 3-3s2.5 1 3 3M13 9h5M13 13h5M13 16h3"/></svg><input id="allotmentCheckPan" maxlength="10" autocomplete="off" placeholder="Enter PAN Number" aria-label="Enter PAN Number"></label>
+        <button class="allotment-check-btn" type="submit"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.5"/><path d="m16.5 16.5 5 5"/></svg>Check Status</button>
+      </form>
+    </section>
 
-    <div class="tg-message tg-join-message">
-      <h3>🚀 Join our Telegram Group</h3>
-      <p>Tap below to continue the conversation on Telegram.</p>
+    <section class="allotment-benefits" aria-label="Allotment benefits">
+      <div class="allotment-benefit"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Get Instant<br>Allotment Updates</span></div>
+      <div class="allotment-benefit"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Email &amp; SMS<br>Notifications</span></div>
+      <div class="allotment-benefit"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 17V9h3v8M11 17V5h3v12M17 17V2h3v15"/></svg><span>Track Multiple<br>Applications</span></div>
+      <div class="allotment-benefit"><svg viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="m8 12 2.5 2.5L16 9" stroke="#fffaf0"/></svg><span>Secure &amp;<br>Reliable</span></div>
+    </section>
 
-      <a href="https://t.me/ipodiscussion001"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="tg-join-button">
-        ✈ JOIN GROUP
-      </a>
-
-      <small>7:32 PM</small>
-    </div>
-
+    <section class="allotment-how"><span class="allotment-info-icon">i</span><div><strong>How It Works?</strong><p>Save your PAN once and get instant notification when your IPO allotment status is declared.</p></div></section>
+  </main>
+  <div class="allotment-modal" id="allotmentPanModal" role="dialog" aria-modal="true" aria-labelledby="allotmentPanModalTitle">
+    <div class="allotment-modal-card"><h3 id="allotmentPanModalTitle">Save PAN</h3><p>Enter your 10-character PAN. This prototype keeps it only in the current page session; secure account storage and live registrar checks are not connected yet.</p><input id="allotmentPanSaveInput" maxlength="10" autocomplete="off" placeholder="ABCDE1234F" aria-label="PAN number"><div class="allotment-modal-actions"><button class="cancel" type="button" onclick="closeAllotmentPanModal()">Cancel</button><button class="save" type="button" onclick="saveAllotmentPan()">Save PAN</button></div></div>
   </div>
-
-  <div class="tg-composer">
-    <span class="tg-smile">☺</span>
-    <div class="tg-input-look">Message</div>
-    <span class="tg-attach">📎</span>
-    <a href="https://t.me/ipodiscussion001"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="tg-send">➤</a>
-  </div>
-
 </div>
-<!-- DISCUSSION PAGE END -->
+<!-- ALLOTMENT PAGE END -->
+
+
 
 
 <!-- YOUTUBE CHANNEL PAGE -->
@@ -1882,8 +1778,8 @@ body:not(.light) #ipoDetailView .id-disclaimer{background:#3a3017;color:#fff3c7;
   <a class="nav-item" href="#" onclick="showPage('buybackPage','buyback');return false;">
     <svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5c0-1.7-2.2-3-5-3s-5 1.3-5 3 2.2 3 5 3 5 1.3 5 3-2.2 3-5 3-5-1.3-5-3"/><circle cx="12" cy="12" r="10"/></svg><span>Buyback</span>
   </a>
-  <a class="nav-item" href="#" onclick="showPage('discussionPage','discussion');return false;">
-    <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.4A8 8 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z"/><path d="M8 11h8M8 15h5"/></svg><span>IPO Discussion</span>
+  <a class="nav-item" href="#" onclick="showPage('allotmentPage','allotment');return false;">
+    <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 11l2 2 4-4M9 17h6"/></svg><span>Allotment</span>
   </a>
   <a class="nav-item" href="#" onclick="showPage('morePage','more');return false;">
     <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span>
@@ -1915,7 +1811,7 @@ function showPage(pageId,navName) {
 
   document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
   const navItems = document.querySelectorAll(".nav-item");
-  const map = {home:0,ipos:1,buyback:2,discussion:3,more:4,youtube:4};
+  const map = {home:0,ipos:1,buyback:2,allotment:3,more:4,youtube:4};
   if(navName in map) navItems[map[navName]].classList.add("active");
 
   window.scrollTo(0,0);
@@ -2165,8 +2061,8 @@ function closeBuybackDetails() {
 function openBuybackDiscussion(index) {
   const item = buybackRecords.filter(row => buybackStatus(row) === selectedBuybackStatus)[index];
   if (!item) return;
-  showPage("discussionPage","discussion");
-  showToast("Community discussion: " + (item.company || item.symbol));
+  window.open("https://t.me/ipodiscussion001", "_blank", "noopener,noreferrer");
+  showToast("Opening the IPO community for " + (item.company || item.symbol));
 }
 loadBuybacks(false);
 window.setInterval(() => {
@@ -2175,704 +2071,7 @@ window.setInterval(() => {
 
 </script>
   
-<!-- IPO DISCUSSION LIVE CHAT ADD-ON -->
-<style>
-#discussionPage .chat-shell {
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  height: calc(100dvh - 145px);
-  min-height: 420px;
-}
-.chat-head {
-  padding: 12px 15px;
-  background: var(--card);
-  border-bottom: 1px solid var(--border);
-}
-.chat-head-row {
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-.chat-avatar {
-  width:42px;height:42px;border-radius:50%;
-  background:var(--gold);color:#111;
-  display:grid;place-items:center;font-weight:bold;
-}
-.chat-head-info {flex:1;min-width:0}
-.chat-head-info strong {font-size:14px}
-.chat-head-info p {font-size:11px;color:var(--muted);margin-top:4px}
-.chat-online {color:#20c878}
-.chat-pin {
-  margin-top:10px;padding:10px;
-  background:var(--card2);border-radius:9px;
-  font-size:12px;line-height:1.5;
-  border-left:3px solid var(--gold);
-}
-.chat-messages {
-  flex:1;overflow-y:auto;padding:14px 12px;
-  display:flex;flex-direction:column;gap:12px;
-}
-.chat-message {
-  max-width:88%;align-self:flex-start;
-  background:var(--card);border:1px solid var(--border);
-  border-radius:12px;padding:10px 11px;
-}
-.chat-message.mine {
-  align-self:flex-end;
-  background:color-mix(in srgb,var(--gold) 13%,var(--card));
-}
-.chat-user {font-size:11px;color:var(--gold);font-weight:bold;margin-bottom:6px}
-.chat-body {font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-.chat-time {font-size:9px;color:var(--muted);text-align:right;margin-top:7px}
-.chat-reply {
-  background:var(--card2);padding:7px;
-  border-left:2px solid var(--gold);
-  border-radius:5px;margin-bottom:7px;
-  font-size:11px;color:var(--muted);
-}
-.chat-actions {display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.chat-actions button {
-  border:1px solid var(--border);border-radius:15px;
-  background:var(--card2);color:var(--text);
-  padding:5px 9px;font-size:11px;
-}
-.chat-composer {
-  padding:10px;background:var(--card);
-  border-top:1px solid var(--border);
-}
-.chat-replying {
-  font-size:11px;color:var(--gold);
-  margin-bottom:7px;display:none;
-}
-.chat-compose-row {display:flex;gap:8px;align-items:center}
-.chat-compose-row textarea {
-  flex:1;min-width:0;resize:none;
-  border:1px solid var(--border);border-radius:20px;
-  padding:11px 14px;background:var(--card2);
-  color:var(--text);font:13px Arial;
-  outline:none;max-height:90px;
-}
-.chat-send {
-  width:43px;height:43px;border:0;border-radius:50%;
-  background:var(--gold);color:#111;font-size:19px;
-}
-.chat-status {font-size:11px;color:var(--muted);padding:8px 12px}
-.chat-auth {
-  padding:18px 15px;background:var(--card);
-  border:1px solid var(--border);border-radius:13px;
-  margin:12px;
-}
-.chat-auth h3 {font-size:16px;margin-bottom:12px}
-.chat-auth input {
-  width:100%;padding:12px;margin:5px 0 10px;
-  border:1px solid var(--border);border-radius:9px;
-  background:var(--card2);color:var(--text);
-}
-.chat-auth button {
-  padding:11px 15px;border:0;border-radius:9px;
-  background:var(--gold);color:#111;font-weight:bold;
-  margin:5px 5px 5px 0;
-}
-.chat-auth .secondary {
-  background:var(--card2);color:var(--text);
-  border:1px solid var(--border);
-}
-.chat-admin {
-  color:var(--gold);font-size:10px;
-  border:1px solid var(--gold);border-radius:10px;
-  padding:2px 5px;margin-left:5px;
-}
-.chat-pin-admin {font-size:11px;color:var(--gold);margin-top:7px}
-.chat-pin-admin button {
-  background:var(--card2);color:var(--text);
-  border:1px solid var(--border);padding:5px 8px;
-  border-radius:7px;margin-right:5px;
-}
-@media(max-width:360px) {
-  .chat-shell {height:calc(100dvh - 140px)}
-}
 
-
-
-</style>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-(function () {
-  const SUPABASE_URL = "https://xxozldmuiiachjhlxidv.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_GkXdtNYzsgdjTQscJwvhFQ_iqBIZo4-";
-
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-  const page = document.getElementById("discussionPage");
-
-  page.innerHTML = `
-    <div class="page-header">
-      <button class="back-btn" onclick="showPage('homePage','home')">‹</button>
-      <h2>IPO Discussion</h2>
-    </div>
-
-    <div class="chat-shell">
-      <div class="chat-head">
-        <div class="chat-head-row">
-          <div class="chat-avatar">IPO</div>
-          <div class="chat-head-info">
-            <strong>IPO Discussions Community</strong>
-            <p><span id="chatOnline" class="chat-online">0 online</span> · Live Group Chat</p>
-          </div>
-        </div>
-        <div class="chat-pin" id="chatPinned">
-          📌 No pinned message yet.
-        </div>
-        <div id="chatPinAdmin" class="chat-pin-admin"></div>
-      </div>
-
-      <div id="chatAuthArea"></div>
-      <div id="chatStatus" class="chat-status">Connecting to discussion...</div>
-      <div id="chatMessages" class="chat-messages"></div>
-
-      <div class="chat-composer">
-        <div id="chatReplying" class="chat-replying"></div>
-        <div class="chat-compose-row">
-          <textarea id="chatInput" rows="1"
-            placeholder="Login to send a message..." disabled></textarea>
-          <button id="chatSend" class="chat-send" disabled>➤</button>
-        </div>
-      </div>
-    </div>
-  `;
-
-  let currentUser = null;
-  let profileName = "";
-  let replyTo = null;
-  let messages = [];
-  let profiles = {};
-  let reactions = {};
-  let realtimeChannel = null;
-  let presenceChannel = null;
-
-  const $ = id => document.getElementById(id);
-
-  function safe(value) {
-    return String(value ?? "").replace(/[&<>"']/g, c => ({
-      "&":"&amp;","<":"&lt;",">":"&gt;",
-      '"':"&quot;","'":"&#039;"
-    }[c]));
-  }
-
-  function status(message) {
-    $("chatStatus").textContent = message;
-  }
-
-  function dateLabel(value) {
-    return new Date(value).toLocaleTimeString([], {
-      hour:"2-digit",minute:"2-digit"
-    });
-  }
-
-  function isAdmin() {
-    return currentUser?.app_metadata?.role === "admin";
-  }
-
-  async function ensureProfile() {
-    if (!currentUser) return;
-
-    const {data:existing} = await db
-      .from("chat_profiles")
-      .select("display_name,avatar_url")
-      .eq("id",currentUser.id)
-      .maybeSingle();
-
-    if (existing) {
-      profileName = existing.display_name || "Investor";
-      return;
-    }
-
-    const name =
-      currentUser.user_metadata?.display_name ||
-      currentUser.email?.split("@")[0] ||
-      "Investor";
-
-    const {error} = await db.from("chat_profiles").insert({
-      id:currentUser.id,
-      display_name:name,
-      avatar_url:""
-    });
-
-    if (error && error.code !== "23505") {
-      console.error("Profile creation:",error);
-    }
-
-    profileName = name;
-  }
-
-  async function loadProfiles() {
-    const ids = [...new Set(messages.map(m => m.user_id).filter(Boolean))];
-    if (!ids.length) {
-      profiles = {};
-      return;
-    }
-
-    const {data,error} = await db
-      .from("chat_profiles")
-      .select("id,display_name,avatar_url")
-      .in("id",ids);
-
-    if (error) {
-      console.error(error);
-      return;
-    }
-
-    profiles = {};
-    (data || []).forEach(p => profiles[p.id] = p);
-  }
-
-  async function loadReactions() {
-    const ids = messages.map(m => m.id);
-    if (!ids.length) {
-      reactions = {};
-      return;
-    }
-
-    const {data,error} = await db
-      .from("chat_reactions")
-      .select("id,message_id,user_id,reaction")
-      .in("message_id",ids);
-
-    if (error) {
-      console.error(error);
-      return;
-    }
-
-    reactions = {};
-    (data || []).forEach(r => {
-      if (!reactions[r.message_id]) reactions[r.message_id] = [];
-      reactions[r.message_id].push(r);
-    });
-  }
-
-  async function loadPinned() {
-    const {data,error} = await db
-      .from("chat_settings")
-      .select("pinned_message_id")
-      .eq("id",true)
-      .maybeSingle();
-
-    if (error) {
-      console.error(error);
-      return;
-    }
-
-    const pinned = messages.find(m =>
-      String(m.id) === String(data?.pinned_message_id)
-    );
-
-    $("chatPinned").textContent = pinned
-      ? "📌 " + (profiles[pinned.user_id]?.display_name || "Investor")
-        + ": " + pinned.message
-      : "📌 No pinned message yet.";
-
-    $("chatPinAdmin").innerHTML = isAdmin()
-      ? `<button onclick="window.chatUnpin()">Unpin</button>`
-      : "";
-  }
-
-  function renderMessages() {
-    const box = $("chatMessages");
-    const wasNearBottom =
-      box.scrollHeight - box.scrollTop - box.clientHeight < 100;
-
-    box.innerHTML = messages.map(m => {
-      const mine = currentUser && m.user_id === currentUser.id;
-      const profile = profiles[m.user_id] || {};
-      const name = profile.display_name || "Investor";
-      const list = reactions[m.id] || [];
-
-      const grouped = {};
-      list.forEach(r => {
-        grouped[r.reaction] = (grouped[r.reaction] || 0) + 1;
-      });
-
-      const reactionHTML = Object.entries(grouped).map(([emoji,count]) =>
-        `<button onclick="window.chatReact(${m.id},'${safe(emoji)}')">${safe(emoji)} ${count}</button>`
-      ).join("");
-
-      const parent = m.reply_to
-        ? messages.find(x => String(x.id) === String(m.reply_to))
-        : null;
-
-      const replyHTML = parent
-        ? `<div class="chat-reply">↪ ${safe(
-            profiles[parent.user_id]?.display_name || "Investor"
-          )}: ${safe(parent.message)}</div>`
-        : "";
-
-      return `
-        <div class="chat-message ${mine ? "mine" : ""}">
-          <div class="chat-user">
-            ${safe(name)}
-            ${mine ? "(You)" : ""}
-            ${profile.avatar_url ? "" : ""}
-          </div>
-          ${replyHTML}
-          <div class="chat-body">${safe(m.message)}</div>
-          <div class="chat-time">${dateLabel(m.created_at)}</div>
-          <div class="chat-actions">
-            ${reactionHTML}
-            <button onclick="window.chatReply(${m.id})">↩ Reply</button>
-            ${isAdmin()
-              ? `<button onclick="window.chatPin(${m.id})">📌 Pin</button>`
-              : ""}
-          </div>
-        </div>
-      `;
-    }).join("");
-
-    if (!messages.length) {
-      box.innerHTML =
-        `<div class="yt-empty">Welcome! Be the first to start an IPO discussion.</div>`;
-    }
-
-    if (wasNearBottom) box.scrollTop = box.scrollHeight;
-  }
-
-  async function loadMessages() {
-    const {data,error} = await db
-      .from("chat_messages")
-      .select("id,user_id,message,reply_to,created_at")
-      .order("created_at",{ascending:false})
-      .limit(100);
-
-    if (error) {
-      status("Unable to load messages: " + error.message);
-      console.error(error);
-      return;
-    }
-
-    messages = (data || []).reverse();
-
-    await loadProfiles();
-    await loadReactions();
-    renderMessages();
-    await loadPinned();
-
-    status("Showing latest " + messages.length + " messages");
-  }
-
-  async function sendMessage() {
-    if (!currentUser) {
-      status("Please login to send messages.");
-      return;
-    }
-
-    const input = $("chatInput");
-    const message = input.value.trim();
-
-    if (!message) return;
-
-    input.disabled = true;
-    $("chatSend").disabled = true;
-
-    const payload = {
-      user_id:currentUser.id,
-      message:message,
-      reply_to:replyTo
-    };
-
-    const {error} = await db.from("chat_messages").insert(payload);
-
-    input.disabled = false;
-    $("chatSend").disabled = false;
-
-    if (error) {
-      status("Message not sent: " + error.message);
-      return;
-    }
-
-    input.value = "";
-    replyTo = null;
-    $("chatReplying").style.display = "none";
-    input.focus();
-    await loadMessages();
-  }
-
-  window.chatReply = function(id) {
-    const m = messages.find(x => String(x.id) === String(id));
-    if (!m) return;
-
-    replyTo = m.id;
-    $("chatReplying").textContent =
-      "Replying to: " + (profiles[m.user_id]?.display_name || "Investor")
-      + " — " + m.message;
-    $("chatReplying").style.display = "block";
-    $("chatInput").focus();
-  };
-
-  window.chatReact = async function(messageId,emoji) {
-    if (!currentUser) {
-      status("Login to react to messages.");
-      return;
-    }
-
-    const existing = (reactions[messageId] || []).find(r =>
-      r.user_id === currentUser.id && r.reaction === emoji
-    );
-
-    const result = existing
-      ? await db.from("chat_reactions").delete().eq("id",existing.id)
-      : await db.from("chat_reactions").insert({
-          message_id:messageId,
-          user_id:currentUser.id,
-          reaction:emoji
-        });
-
-    if (result.error) {
-      status("Reaction error: " + result.error.message);
-      return;
-    }
-
-    await loadMessages();
-  };
-
-  window.chatPin = async function(id) {
-    if (!isAdmin()) return;
-
-    const {error} = await db.rpc("pin_chat_message",{
-      p_message_id:id
-    });
-
-    if (error) {
-      status("Pin failed: " + error.message);
-      return;
-    }
-
-    await loadMessages();
-    status("Message pinned.");
-  };
-
-  window.chatUnpin = async function() {
-    if (!isAdmin()) return;
-
-    const {error} = await db.rpc("unpin_chat_message");
-
-    if (error) {
-      status("Unpin failed: " + error.message);
-      return;
-    }
-
-    await loadMessages();
-    status("Pinned message removed.");
-  };
-
-  function authUI() {
-    const area = $("chatAuthArea");
-
-    if (currentUser) {
-      area.innerHTML = `
-        <div class="chat-status">
-          Logged in as <b>${safe(profileName || currentUser.email)}</b>
-          ${isAdmin() ? '<span class="chat-admin">ADMIN</span>' : ""}
-          <button class="secondary" onclick="window.chatLogout()"
-            style="float:right;padding:5px 9px;border-radius:8px">
-            Logout
-          </button>
-        </div>
-      `;
-
-      $("chatInput").disabled = false;
-      $("chatInput").placeholder = "Write your IPO message...";
-      $("chatSend").disabled = false;
-      return;
-    }
-
-    area.innerHTML = `
-      <div class="chat-auth">
-        <h3>Join IPO Discussions</h3>
-        <input id="chatName" placeholder="Your display name (for sign up)">
-        <input id="chatEmail" type="email" placeholder="Email address">
-        <input id="chatPassword" type="password" placeholder="Password">
-        <button onclick="window.chatSignup()">Sign Up</button>
-        <button class="secondary" onclick="window.chatLogin()">Login</button>
-        <p id="chatAuthMessage" class="chat-status"></p>
-      </div>
-    `;
-
-    $("chatInput").disabled = true;
-    $("chatInput").placeholder = "Login to send a message...";
-    $("chatSend").disabled = true;
-  }
-
-  function authMessage(message) {
-    const el = $("chatAuthMessage");
-    if (el) el.textContent = message;
-    else status(message);
-  }
-
-  window.chatSignup = async function() {
-    const name = $("chatName").value.trim();
-    const email = $("chatEmail").value.trim();
-    const password = $("chatPassword").value;
-
-    if (!name || !email || !password) {
-      authMessage("Enter your name, email and password.");
-      return;
-    }
-
-    if (password.length < 6) {
-      authMessage("Password must be at least 6 characters.");
-      return;
-    }
-
-    const {data,error} = await db.auth.signUp({
-      email,password,
-      options:{
-        data:{display_name:name}
-      }
-    });
-
-    if (error) {
-      authMessage(error.message);
-      return;
-    }
-
-    if (!data.session) {
-      authMessage("Signup successful. Please confirm your email, then login.");
-    } else {
-      authMessage("Account created successfully.");
-    }
-  };
-
-  window.chatLogin = async function() {
-    const email = $("chatEmail").value.trim();
-    const password = $("chatPassword").value;
-
-    if (!email || !password) {
-      authMessage("Enter your email and password.");
-      return;
-    }
-
-    const {error} = await db.auth.signInWithPassword({
-      email,password
-    });
-
-    if (error) authMessage(error.message);
-  };
-
-  window.chatLogout = async function() {
-    if (presenceChannel) {
-      await db.removeChannel(presenceChannel);
-      presenceChannel = null;
-    }
-    await db.auth.signOut();
-  };
-
-  async function startPresence() {
-    if (!currentUser) {
-      $("chatOnline").textContent = "0 online";
-      return;
-    }
-
-    if (presenceChannel) {
-      await db.removeChannel(presenceChannel);
-    }
-
-    presenceChannel = db.channel("ipo-discussions-presence",{
-      config:{presence:{key:currentUser.id}}
-    });
-
-    presenceChannel
-      .on("presence",{event:"sync"},() => {
-        const state = presenceChannel.presenceState();
-        const unique = new Set();
-
-        Object.values(state).flat().forEach(user => {
-          if (user.user_id) unique.add(user.user_id);
-        });
-
-        $("chatOnline").textContent = unique.size + " online";
-      })
-      .subscribe(async state => {
-        if (state === "SUBSCRIBED") {
-          await presenceChannel.track({
-            user_id:currentUser.id,
-            display_name:profileName,
-            online_at:new Date().toISOString()
-          });
-        }
-      });
-  }
-
-  function subscribeMessages() {
-    if (realtimeChannel) db.removeChannel(realtimeChannel);
-
-    realtimeChannel = db.channel("ipo-discussions-messages")
-      .on("postgres_changes",{
-        event:"*",
-        schema:"public",
-        table:"chat_messages"
-      },() => loadMessages())
-      .on("postgres_changes",{
-        event:"*",
-        schema:"public",
-        table:"chat_reactions"
-      },() => loadMessages())
-      .subscribe(state => {
-        if (state === "SUBSCRIBED") {
-          status("Live connection active.");
-        }
-      });
-  }
-
-  $("chatSend").addEventListener("click",sendMessage);
-
-  $("chatInput").addEventListener("keydown",event => {
-    if (event.key === "Enter" && !event.shiftKey) {
-      event.preventDefault();
-      sendMessage();
-    }
-  });
-
-  async function initialize() {
-    const {data} = await db.auth.getSession();
-    currentUser = data.session?.user || null;
-
-    if (currentUser) await ensureProfile();
-
-    authUI();
-    await loadMessages();
-    subscribeMessages();
-    await startPresence();
-
-    db.auth.onAuthStateChange(async (_event,session) => {
-      currentUser = session?.user || null;
-
-      if (currentUser) {
-        await ensureProfile();
-      } else {
-        profileName = "";
-        if (presenceChannel) {
-          db.removeChannel(presenceChannel);
-          presenceChannel = null;
-        }
-      }
-
-      authUI();
-      await loadMessages();
-      await startPresence();
-    });
-
-    // Refresh the pinned message periodically.
-    setInterval(loadPinned,15000);
-  }
-
-  initialize().catch(error => {
-    console.error(error);
-    status("Chat initialization failed. Check Supabase settings.");
-  });
-})();
-</script>
-<!-- END IPO DISCUSSION LIVE CHAT ADD-ON -->
 <script>
 
 async function loadYouTubeVideos() {
@@ -3676,6 +2875,52 @@ function renderAllIPOs() {
 refreshIpoData(false);
 window.setInterval(() => refreshIpoData(false), 5 * 60 * 1000); 
   
+
+
+// Allotment page controls. PAN is intentionally kept in memory only until a secure backend is connected.
+let allotmentPanForSession = "";
+function maskAllotmentPan(pan){ return pan ? pan.slice(0,5) + "*****" + pan.slice(-1) : "Save PAN to continue"; }
+function openAllotmentPanModal(){
+  const modal=document.getElementById("allotmentPanModal");
+  const input=document.getElementById("allotmentPanSaveInput");
+  if(input) input.value=allotmentPanForSession;
+  modal?.classList.add("open");
+  setTimeout(()=>input?.focus(),30);
+}
+function closeAllotmentPanModal(){ document.getElementById("allotmentPanModal")?.classList.remove("open"); }
+function saveAllotmentPan(){
+  const input=document.getElementById("allotmentPanSaveInput");
+  const pan=String(input?.value||"").trim().toUpperCase();
+  if(!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)){ showToast("Please enter a valid 10-character PAN."); input?.focus(); return; }
+  allotmentPanForSession=pan;
+  document.getElementById("allotmentPanTitle").textContent="PAN Card Saved";
+  document.getElementById("allotmentPanMasked").textContent=maskAllotmentPan(pan);
+  document.getElementById("allotmentReadyTitle").textContent="You are all set!";
+  document.getElementById("allotmentReadyText").textContent="Your PAN is available for this page session. Secure long-term storage will require a protected account service.";
+  document.getElementById("allotmentPanButtonText").textContent="Update PAN";
+  const checkInput=document.getElementById("allotmentCheckPan"); if(checkInput) checkInput.value=pan;
+  closeAllotmentPanModal();
+  showToast("PAN added for this session.");
+}
+(function initAllotmentPage(){
+  const searchToggle=document.getElementById("allotmentSearchToggle"), searchPanel=document.getElementById("allotmentSearchPanel"), searchInput=document.getElementById("allotmentSearchInput"), searchClose=document.getElementById("allotmentSearchClose");
+  searchToggle?.addEventListener("click",()=>{searchPanel.hidden=!searchPanel.hidden;if(!searchPanel.hidden)searchInput?.focus();else if(searchInput){searchInput.value="";filterAllotmentApplications("");}});
+  searchClose?.addEventListener("click",()=>{searchPanel.hidden=true;if(searchInput){searchInput.value="";filterAllotmentApplications("");}});
+  searchInput?.addEventListener("input",()=>filterAllotmentApplications(searchInput.value));
+  const bell=document.getElementById("allotmentNotificationBell"), panel=document.getElementById("allotmentNotificationPanel"), close=document.getElementById("allotmentNotificationClose");
+  bell?.addEventListener("click",()=>{panel.hidden=!panel.hidden;}); close?.addEventListener("click",()=>panel.hidden=true);
+  document.getElementById("allotmentCheckForm")?.addEventListener("submit",event=>{
+    event.preventDefault();
+    const input=document.getElementById("allotmentCheckPan"), pan=String(input?.value||"").trim().toUpperCase();
+    if(!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)){showToast("Please enter a valid 10-character PAN.");input?.focus();return;}
+    showToast("PAN format is valid. Live registrar/API lookup is not connected yet.");
+  });
+})();
+function filterAllotmentApplications(query){
+  const q=String(query||"").trim().toLowerCase();
+  document.querySelectorAll("#allotmentApplicationList .allotment-app-row").forEach(row=>{row.style.display=!q||(row.dataset.companySearch||"").toLowerCase().includes(q)?"grid":"none";});
+}
+
 </script>
 </body>
 </html>
