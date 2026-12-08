@@ -1287,6 +1287,512 @@ body:not(.light) #ipoDetailView .id-disclaimer{background:#3a3017;color:#fff3c7;
 }
 </style>
 
+
+<style id="allotment-home-theme-and-reference-sizing">
+/* Only the main box surfaces follow the active Home theme.
+   The Allotment Plus hero remains black in both themes. */
+#allotmentPage .allotment-card {
+  background:var(--card);
+  color:var(--text);
+}
+#allotmentPage .allotment-hero {
+  background:linear-gradient(145deg,#252525,#080808);
+  color:#fff;
+}
+/* Keep the black title strips inset and black in both themes. */
+#allotmentApplicationsCard > .allotment-section-head,
+#allotmentCheckCard > .allotment-check-head {
+  margin:6px 6px 0;
+  border-radius:11px;
+  background:#111;
+  color:#fff;
+}
+/* The benefits and How It Works are separate box surfaces too. */
+#allotmentPage .allotment-benefits,
+#allotmentPage .allotment-how {
+  background:var(--card);
+  color:var(--text);
+}
+@media(max-width:390px) {
+  #allotmentApplicationsCard > .allotment-section-head,
+  #allotmentCheckCard > .allotment-check-head {
+    margin:5px 5px 0;
+    border-radius:10px;
+  }
+}
+</style>
+
+
+<style id="allotment-theme-surface-correction">
+/* Theme-aware OUTER surfaces only. Colored status chips and controls retain
+   their own existing backgrounds (green, blue, gold, and white). */
+#allotmentPage .allotment-pan-card,
+#allotmentPage #allotmentApplicationsCard,
+#allotmentPage #allotmentCheckCard,
+#allotmentPage .allotment-benefits,
+#allotmentPage .allotment-how {
+  background:var(--card) !important;
+  color:var(--text) !important;
+}
+
+/* Neutral text and dividers follow the active theme. */
+#allotmentPage .allotment-pan-left h3,
+#allotmentPage .allotment-pan-right,
+#allotmentPage .allotment-pan-right p,
+#allotmentPage .allotment-company-info strong,
+#allotmentPage .allotment-company-info p,
+#allotmentPage .allotment-benefit span,
+#allotmentPage .allotment-how strong,
+#allotmentPage .allotment-how p {
+  color:var(--text);
+}
+#allotmentPage .allotment-pan-illustration,
+#allotmentPage .allotment-pan-illustration svg {
+  color:var(--text);
+  stroke:currentColor;
+}
+#allotmentPage .allotment-outline-btn {
+  color:var(--text);
+}
+#allotmentPage .allotment-app-divider {
+  background:var(--border);
+}
+
+/* Allotment Plus stays black in BOTH themes. */
+#allotmentPage .allotment-hero {
+  background:linear-gradient(145deg,#252525,#080808) !important;
+  color:#fff !important;
+}
+</style>
+
+
+<style id="allotment-final-light-card-mobile-fit">
+/* User-approved appearance: Allotment cards stay light in BOTH themes.
+   Only the page around them follows the site's light/dark background. */
+#allotmentPage .allotment-card:not(.allotment-hero),
+#allotmentPage .allotment-pan-card,
+#allotmentPage #allotmentApplicationsCard,
+#allotmentPage #allotmentCheckCard,
+#allotmentPage .allotment-benefits {
+  background:#fffaf0 !important;
+  color:#151515 !important;
+}
+#allotmentPage .allotment-how {
+  background:#fff0bd !important;
+  color:#151515 !important;
+}
+#allotmentPage .allotment-hero {
+  background:linear-gradient(145deg,#252525,#080808) !important;
+  color:#fff !important;
+}
+/* Keep text and PAN illustration readable on the light card surfaces. */
+#allotmentPage .allotment-pan-left h3,
+#allotmentPage .allotment-pan-right,
+#allotmentPage .allotment-pan-right p,
+#allotmentPage .allotment-company-info strong,
+#allotmentPage .allotment-company-info p,
+#allotmentPage .allotment-benefit span,
+#allotmentPage .allotment-how strong,
+#allotmentPage .allotment-how p {
+  color:#151515 !important;
+}
+#allotmentPage .allotment-pan-illustration,
+#allotmentPage .allotment-pan-illustration svg {
+  color:#111 !important;
+  stroke:#111 !important;
+}
+#allotmentPage .allotment-outline-btn { color:#111 !important; }
+#allotmentPage .allotment-app-divider { background:#e0d7b7 !important; }
+
+/* Mobile fit: no horizontal overflow, compact internal proportions and
+   preserve the two-column PAN and application layouts. */
+@media (max-width:600px) {
+  #allotmentPage,
+  #allotmentPage .allotment-content,
+  #allotmentPage .allotment-card,
+  #allotmentPage .allotment-benefits,
+  #allotmentPage .allotment-how {
+    box-sizing:border-box;
+    min-width:0;
+    max-width:100%;
+  }
+  #allotmentPage { width:100%; overflow-x:hidden; }
+  #allotmentPage .allotment-content {
+    width:100%;
+    padding:10px 9px 16px;
+    gap:11px;
+  }
+  #allotmentPage .allotment-card { border-radius:16px; }
+  #allotmentPage .allotment-hero {
+    min-height:78px;
+    padding:9px 10px;
+    gap:7px;
+  }
+  #allotmentPage .allotment-hero-icon { flex:0 0 34px; }
+  #allotmentPage .allotment-hero-icon svg { width:33px;height:33px; }
+  #allotmentPage .allotment-hero-copy { flex:1 1 auto; }
+  #allotmentPage .allotment-hero-copy h2 { font-size:clamp(17px,4.8vw,21px); }
+  #allotmentPage .allotment-hero-copy p { font-size:10px; }
+  #allotmentPage .allotment-live { padding:8px 8px;font-size:10px; }
+
+  #allotmentPage .allotment-pan-card {
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    min-height:0;
+    padding:9px 7px;
+  }
+  #allotmentPage .allotment-pan-left { padding:4px 5px;gap:6px; }
+  #allotmentPage .allotment-pan-illustration { width:min(86px,100%);height:58px; }
+  #allotmentPage .allotment-pan-left h3 { font-size:13px; }
+  #allotmentPage .allotment-pan-mask { font-size:10px;padding:5px 6px;gap:4px; }
+  #allotmentPage .allotment-pan-right { padding:3px 3px 3px 9px; }
+  #allotmentPage .allotment-ready { gap:6px;margin-bottom:7px; }
+  #allotmentPage .allotment-ready-icon { width:29px;height:29px;flex-basis:29px;font-size:19px; }
+  #allotmentPage .allotment-ready strong { font-size:13px; }
+  #allotmentPage .allotment-pan-right p { font-size:10px;line-height:1.35;margin-bottom:8px; }
+  #allotmentPage .allotment-outline-btn { min-height:37px;font-size:11px;gap:5px; }
+
+  #allotmentApplicationsCard > .allotment-section-head,
+  #allotmentCheckCard > .allotment-check-head {
+    margin:5px 5px 0;
+    border-radius:10px;
+  }
+  #allotmentPage .allotment-section-head { min-height:46px;padding:7px 8px;gap:7px; }
+  #allotmentPage .allotment-section-head svg { width:23px;height:23px;flex-basis:23px; }
+  #allotmentPage .allotment-section-head h3 { font-size:14px; }
+  #allotmentPage .allotment-view-all { font-size:11px; }
+  #allotmentPage .allotment-app-list { padding:5px 7px 4px; }
+  #allotmentPage .allotment-app-row {
+    grid-template-columns:minmax(0,1fr) minmax(96px,36%);
+    gap:6px;
+    padding:7px 0;
+  }
+  #allotmentPage .allotment-app-main { gap:7px; }
+  #allotmentPage .allotment-company-logo {
+    width:49px;height:49px;flex:0 0 49px;border-radius:10px;
+  }
+  #allotmentPage .allotment-company-info strong { font-size:11px;margin-bottom:3px; }
+  #allotmentPage .allotment-company-info p { font-size:9px;line-height:1.4; }
+  #allotmentPage .allotment-status { min-height:66px;padding:5px 3px;gap:4px;border-radius:12px; }
+  #allotmentPage .allotment-status strong { font-size:13px; }
+  #allotmentPage .allotment-status span { font-size:10px; }
+  #allotmentPage .allotment-status svg { width:18px;height:18px; }
+  #allotmentPage .allotment-congrats { margin:0 6px 7px;padding:7px 5px;font-size:10px; }
+  #allotmentPage .allotment-demo-note { font-size:8px;padding:2px 8px 0; }
+
+  #allotmentPage .allotment-check-head { padding:8px 9px;gap:7px; }
+  #allotmentPage .allotment-check-head svg { width:30px;height:30px;flex-basis:30px; }
+  #allotmentPage .allotment-check-head strong { font-size:14px; }
+  #allotmentPage .allotment-check-head p { font-size:9px; }
+  #allotmentPage .allotment-check-form {
+    grid-template-columns:minmax(0,1fr) minmax(105px,35%);
+    gap:6px;padding:8px;
+  }
+  #allotmentPage .allotment-pan-input-wrap { min-height:43px;padding:0 6px;gap:5px; }
+  #allotmentPage .allotment-pan-input-wrap svg { width:19px;height:19px;flex-basis:19px; }
+  #allotmentPage .allotment-pan-input-wrap input { font-size:10px; }
+  #allotmentPage .allotment-check-btn { min-height:43px;padding:5px 4px;font-size:10px;gap:4px; }
+  #allotmentPage .allotment-check-btn svg { width:17px;height:17px; }
+
+  #allotmentPage .allotment-benefits { padding:7px 2px; }
+  #allotmentPage .allotment-benefit { padding:3px 2px;gap:4px; }
+  #allotmentPage .allotment-benefit svg { width:21px;height:21px; }
+  #allotmentPage .allotment-benefit span { font-size:8px;line-height:1.25; }
+  #allotmentPage .allotment-how { padding:9px;gap:7px; }
+  #allotmentPage .allotment-info-icon { width:29px;height:29px;flex-basis:29px;font-size:19px; }
+  #allotmentPage .allotment-how strong { font-size:13px; }
+  #allotmentPage .allotment-how p { font-size:10px;line-height:1.35; }
+}
+@media (max-width:350px) {
+  #allotmentPage .allotment-content { padding-left:7px;padding-right:7px; }
+  #allotmentPage .allotment-pan-card { grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr); }
+  #allotmentPage .allotment-app-row { grid-template-columns:minmax(0,1fr) 98px;gap:5px; }
+  #allotmentPage .allotment-company-logo { width:43px;height:43px;flex-basis:43px; }
+  #allotmentPage .allotment-company-info strong { font-size:10px; }
+  #allotmentPage .allotment-company-info p { font-size:8px; }
+  #allotmentPage .allotment-check-form { grid-template-columns:minmax(0,1fr) 99px;gap:5px; }
+  #allotmentPage .allotment-check-btn { font-size:9px; }
+}
+</style>
+
+
+<style id="allotment-box-background-final">
+/* Only Allotment box surfaces are fixed across themes.
+   The page background remains controlled by the existing theme. */
+#allotmentPage .allotment-card:not(.allotment-hero),
+#allotmentPage .allotment-pan-card,
+#allotmentPage #allotmentApplicationsCard,
+#allotmentPage #allotmentCheckCard {
+  background:#fffaf0 !important;
+  color:#151515 !important;
+}
+#allotmentPage .allotment-benefits {
+  background:#fffaf0 !important;
+  color:#151515 !important;
+}
+#allotmentPage .allotment-how {
+  background:#fff0bd !important;
+  color:#151515 !important;
+}
+/* Keep the promotional hero black in both themes. */
+#allotmentPage .allotment-hero {
+  background:linear-gradient(145deg,#252525,#080808) !important;
+  color:#fff !important;
+}
+/* Preserve readable dark text on the fixed light box surfaces. */
+#allotmentPage .allotment-pan-left h3,
+#allotmentPage .allotment-pan-right,
+#allotmentPage .allotment-pan-right p,
+#allotmentPage .allotment-company-info strong,
+#allotmentPage .allotment-company-info p,
+#allotmentPage .allotment-benefit span,
+#allotmentPage .allotment-how strong,
+#allotmentPage .allotment-how p,
+#allotmentPage .allotment-outline-btn {
+  color:#151515 !important;
+}
+#allotmentPage .allotment-app-divider {
+  background:#e0d7b7 !important;
+}
+</style>
+
+
+<style id="allotment-reference-proportion-correction">
+/* Proportions tuned against the supplied 708 x 1536 reference screenshot.
+   This is scoped to the Allotment page and does not alter theme surfaces. */
+@media (max-width:600px) {
+  #allotmentPage .allotment-content {
+    padding:9px 10px 14px;
+    gap:10px;
+  }
+
+  /* PAN saved: balanced two-column layout, shorter overall card. */
+  #allotmentPage .allotment-pan-card {
+    min-height:0;
+    padding:7px 7px;
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+    align-items:stretch;
+  }
+  #allotmentPage .allotment-pan-left {
+    padding:3px 4px;
+    gap:4px;
+    justify-content:center;
+  }
+  #allotmentPage .allotment-pan-illustration {
+    width:78px;
+    height:51px;
+  }
+  #allotmentPage .allotment-pan-illustration .allotment-check-bubble {
+    width:25px;
+    height:25px;
+    font-size:16px;
+    border-width:2px;
+  }
+  #allotmentPage .allotment-pan-left h3 {
+    font-size:12px;
+    line-height:1.15;
+  }
+  #allotmentPage .allotment-pan-mask {
+    padding:4px 5px;
+    gap:4px;
+    font-size:9px;
+    line-height:1.15;
+  }
+  #allotmentPage .allotment-pan-mask b { font-size:12px; }
+  #allotmentPage .allotment-pan-right {
+    padding:2px 3px 2px 8px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  #allotmentPage .allotment-ready {
+    gap:6px;
+    margin-bottom:5px;
+  }
+  #allotmentPage .allotment-ready-icon {
+    width:26px;
+    height:26px;
+    flex:0 0 26px;
+    font-size:17px;
+  }
+  #allotmentPage .allotment-ready strong { font-size:12px; }
+  #allotmentPage .allotment-pan-right p {
+    font-size:9px;
+    line-height:1.28;
+    margin:0 0 6px;
+  }
+  #allotmentPage .allotment-outline-btn {
+    min-height:32px;
+    border-radius:11px;
+    font-size:10px;
+    gap:5px;
+  }
+  #allotmentPage .allotment-outline-btn svg {
+    width:15px;
+    height:15px;
+  }
+
+  /* Applications: remove the non-reference demo caption and tighten row rhythm. */
+  #allotmentPage .allotment-section-head {
+    min-height:40px;
+    padding:6px 8px;
+    gap:6px;
+  }
+  #allotmentPage .allotment-section-head svg {
+    width:21px;
+    height:21px;
+    flex-basis:21px;
+  }
+  #allotmentPage .allotment-section-head h3 { font-size:12px; }
+  #allotmentPage .allotment-view-all { font-size:10px; }
+  #allotmentPage .allotment-demo-note { display:none; }
+  #allotmentPage .allotment-app-list { padding:4px 7px 3px; }
+  #allotmentPage .allotment-app-row {
+    grid-template-columns:minmax(0,1fr) minmax(94px,36%);
+    gap:6px;
+    padding:5px 0;
+  }
+  #allotmentPage .allotment-app-main { gap:6px; }
+  #allotmentPage .allotment-company-logo {
+    width:43px;
+    height:43px;
+    flex:0 0 43px;
+    border-radius:9px;
+  }
+  #allotmentPage .allotment-company-info strong {
+    font-size:10px;
+    line-height:1.15;
+    margin-bottom:2px;
+  }
+  #allotmentPage .allotment-company-info p {
+    font-size:8px;
+    line-height:1.32;
+  }
+  #allotmentPage .allotment-status {
+    min-height:57px;
+    padding:4px 3px;
+    gap:3px;
+    border-radius:10px;
+  }
+  #allotmentPage .allotment-status strong { font-size:11px; }
+  #allotmentPage .allotment-status span { font-size:9px; }
+  #allotmentPage .allotment-status svg { width:17px;height:17px; }
+  #allotmentPage .allotment-congrats {
+    margin:0 5px 5px;
+    padding:5px 4px;
+    font-size:9px;
+    line-height:1.2;
+    border-radius:9px;
+  }
+  #allotmentPage .allotment-congrats span {
+    font-size:14px;
+    margin-right:3px;
+  }
+  #allotmentPage .allotment-app-divider { margin:0 2px; }
+
+  /* Check status: reduce the header/form block height while retaining side-by-side controls. */
+  #allotmentPage .allotment-check-head {
+    padding:7px 8px;
+    gap:7px;
+  }
+  #allotmentPage .allotment-check-head svg {
+    width:29px;
+    height:29px;
+    flex:0 0 29px;
+  }
+  #allotmentPage .allotment-check-head strong { font-size:12px; }
+  #allotmentPage .allotment-check-head p {
+    font-size:9px;
+    margin-top:2px;
+  }
+  #allotmentPage .allotment-check-form {
+    grid-template-columns:minmax(0,1fr) minmax(105px,35%);
+    gap:6px;
+    padding:7px;
+  }
+  #allotmentPage .allotment-pan-input-wrap {
+    min-height:39px;
+    padding:0 6px;
+    gap:5px;
+    border-radius:10px;
+  }
+  #allotmentPage .allotment-pan-input-wrap svg {
+    width:18px;
+    height:18px;
+    flex:0 0 18px;
+  }
+  #allotmentPage .allotment-pan-input-wrap input { font-size:9px; }
+  #allotmentPage .allotment-check-btn {
+    min-height:39px;
+    padding:4px;
+    font-size:9px;
+    gap:4px;
+    border-radius:11px;
+  }
+  #allotmentPage .allotment-check-btn svg { width:16px;height:16px; }
+
+  /* Benefits and How It Works need a little more height, like the reference. */
+  #allotmentPage .allotment-benefits {
+    min-height:65px;
+    padding:6px 3px;
+  }
+  #allotmentPage .allotment-benefit {
+    padding:3px 2px;
+    gap:4px;
+  }
+  #allotmentPage .allotment-benefit svg { width:22px;height:22px; }
+  #allotmentPage .allotment-benefit span {
+    font-size:8px;
+    line-height:1.25;
+  }
+  #allotmentPage .allotment-how {
+    min-height:56px;
+    padding:9px;
+    gap:7px;
+    align-items:center;
+  }
+  #allotmentPage .allotment-info-icon {
+    width:29px;
+    height:29px;
+    flex:0 0 29px;
+    font-size:19px;
+  }
+  #allotmentPage .allotment-how strong {
+    font-size:12px;
+    margin:0 0 3px;
+  }
+  #allotmentPage .allotment-how p {
+    font-size:9px;
+    line-height:1.3;
+  }
+}
+
+@media (max-width:360px) {
+  #allotmentPage .allotment-content { padding-left:8px;padding-right:8px; }
+  #allotmentPage .allotment-pan-card {
+    grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+    padding-left:5px;
+    padding-right:5px;
+  }
+  #allotmentPage .allotment-pan-right { padding-left:6px; }
+  #allotmentPage .allotment-app-row {
+    grid-template-columns:minmax(0,1fr) 88px;
+    gap:4px;
+  }
+  #allotmentPage .allotment-company-logo {
+    width:39px;height:39px;flex-basis:39px;
+  }
+  #allotmentPage .allotment-company-info strong { font-size:9px; }
+  #allotmentPage .allotment-company-info p { font-size:7.5px; }
+  #allotmentPage .allotment-status strong { font-size:10px; }
+  #allotmentPage .allotment-status span { font-size:8px; }
+  #allotmentPage .allotment-check-form {
+    grid-template-columns:minmax(0,1fr) 96px;
+    gap:5px;
+  }
+  #allotmentPage .allotment-check-btn { font-size:8px; }
+}
+</style>
+
 </head>
 
 <body>
@@ -1469,7 +1975,7 @@ body:not(.light) #ipoDetailView .id-disclaimer{background:#3a3017;color:#fff3c7;
       </div>
     </section>
 
-    <section class="allotment-card">
+    <section class="allotment-card" id="allotmentCheckCard">
       <div class="allotment-check-head"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.5"/><path d="m16.5 16.5 5 5"/></svg><div><strong>Check Allotment Status</strong><p>Enter your PAN to check the latest status</p></div></div>
       <form class="allotment-check-form" id="allotmentCheckForm">
         <label class="allotment-pan-input-wrap"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16c.5-2 1.5-3 3-3s2.5 1 3 3M13 9h5M13 13h5M13 16h3"/></svg><input id="allotmentCheckPan" maxlength="10" autocomplete="off" placeholder="Enter PAN Number" aria-label="Enter PAN Number"></label>
