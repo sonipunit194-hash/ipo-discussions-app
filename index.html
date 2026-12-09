@@ -2200,14 +2200,8 @@ async function enrichBuybackLogos(items) {
   await Promise.all(items.map(async item => {
     if (item.logoUrl || !(item.company || item.symbol)) return;
     try {
-      const response = await fetch("https://logoapi.sh/search?q=" + encodeURIComponent(item.company || item.symbol));
-      if (!response.ok) return;
-      const result = await response.json();
-      const rows = Array.isArray(result.results) ? result.results : [];
-      const norm = value => String(value || "").toLowerCase().replace(/\b(limited|ltd|private|pvt|company|corporation|corp)\b/g,"").replace(/[^a-z0-9]/g,"");
-      const exact = rows.find(row => norm(row.name || row.title || row.company) === norm(item.company));
-      const candidate = exact && (exact.icon || exact.logo || exact.url || exact.image);
-      if (typeof candidate === "string" && /^https?:\/\//i.test(candidate)) item.logoUrl = candidate;
+      const logo = await findCompanyLogo(item.company || item.name, item.symbol || item.ticker);
+      if (logo) item.logoUrl = logo;
     } catch(error) { console.warn("Buyback logo lookup failed", error); }
   }));
   renderBuybacks();
@@ -2379,7 +2373,7 @@ function getIpoLogo(ipo) {
 }
 
 const ipoLogoCache = new Map();
-const IPO_LOGO_STORAGE_KEY = "ipo-discussions-company-logos-v2";
+const IPO_LOGO_STORAGE_KEY = "ipo-discussions-company-logos-v4";
 const IPO_LOGO_CACHE_TTL = 30 * 24 * 60 * 60 * 1000;
 let ipoLogoStorage = {};
 try {
@@ -2421,6 +2415,25 @@ function runIpoLogoLookup(task) {
     }
   });
 }
+function verifyIpoLogoImage(url) {
+  return new Promise(resolve => {
+    if (!url || typeof Image === "undefined") return resolve(false);
+    const probe = new Image();
+    let finished = false;
+    let timeoutId;
+    const done = ok => {
+      if (finished) return;
+      finished = true;
+      if (timeoutId) clearTimeout(timeoutId);
+      resolve(ok);
+    };
+    probe.onload = () => done(true);
+    probe.onerror = () => done(false);
+    timeoutId = setTimeout(() => done(false), 8000);
+    probe.src = url;
+  });
+}
+
 async function findCompanyLogo(company, symbol) {
   const cleanCompany = String(company || "").trim();
   const cleanSymbol = String(symbol || "").trim();
@@ -2432,9 +2445,28 @@ async function findCompanyLogo(company, symbol) {
 
   const lookup = (async () => {
     const withoutSuffix = cleanCompany.replace(/\b(limited|ltd|private|pvt)\.?$/i, "").trim();
-    const queries = [...new Set([cleanCompany, withoutSuffix, cleanSymbol].filter(Boolean))];
+    const queries = [...new Set([cleanCompany, withoutSuffix].filter(Boolean))];
     const wantedName = normalizeIpoCompanyName(cleanCompany);
     const wantedSymbol = cleanSymbol.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+    // Verified official domains for IPO issuers whose names are not reliably indexed.
+    // Keep this list conservative: never guess a company's domain from its name.
+    const verifiedDomains = {
+      "integris medtech": "integrismedtech.com",
+      "integrismedtech": "integrismedtech.com"
+    };
+    const verifiedDomain = verifiedDomains[cleanCompany.toLowerCase()] ||
+      verifiedDomains[withoutSuffix.toLowerCase()];
+    if (verifiedDomain) {
+      const officialSiteLogo = "https://logoapi.sh/icon/" + verifiedDomain + ".svg";
+      if (await verifyIpoLogoImage(officialSiteLogo)) {
+        ipoLogoStorage[cacheKey] = { url: officialSiteLogo, savedAt: Date.now(), company: cleanCompany, symbol: cleanSymbol, domain: verifiedDomain };
+        saveIpoLogoCache();
+        return officialSiteLogo;
+      }
+    }
+
+    // First use a verified exact brand-name match from the search catalogue.
     for (const query of queries) {
       try {
         const response = await fetch("https://logoapi.sh/search?q=" + encodeURIComponent(query), { headers: { Accept: "application/json" } });
@@ -2443,22 +2475,41 @@ async function findCompanyLogo(company, symbol) {
         const matches = Array.isArray(result.results) ? result.results : [];
         const exact = matches.find(item => {
           const itemName = normalizeIpoCompanyName(item.name || item.title || item.company);
-          const itemSymbol = String(item.symbol || item.ticker || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+          const itemSymbol = String(item.ticker || item.symbol || "").toLowerCase().replace(/[^a-z0-9]/g, "");
           return (!!wantedName && !!itemName && itemName === wantedName) ||
             (!!wantedSymbol && !!itemSymbol && itemSymbol === wantedSymbol);
         });
         const candidate = exact && (exact.icon || exact.logo || exact.url || exact.image || exact.imageUrl);
         if (typeof candidate === "string" && /^https?:\/\//i.test(candidate.trim())) {
           const url = candidate.trim();
-          ipoLogoStorage[cacheKey] = { url, savedAt: Date.now(), company: cleanCompany, symbol: cleanSymbol };
-          saveIpoLogoCache();
-          return url;
+          if (await verifyIpoLogoImage(url)) {
+            ipoLogoStorage[cacheKey] = { url, savedAt: Date.now(), company: cleanCompany, symbol: cleanSymbol };
+            saveIpoLogoCache();
+            return url;
+          }
         }
       } catch (error) {
         console.warn("IPO logo lookup failed for", query, error);
       }
     }
-    // Cache misses briefly to avoid repeatedly querying companies with no indexed logo.
+
+    // Indian and other listed companies are often indexed by ticker, not brand name.
+    if (cleanSymbol && /^[a-z0-9._:-]{1,32}$/i.test(cleanSymbol)) {
+      const tickerCandidates = [
+        "https://logoapi.sh/ticker/" + encodeURIComponent(cleanSymbol) + ".svg?variant=full",
+        "https://logoapi.sh/ticker/" + encodeURIComponent("NSE:" + cleanSymbol) + ".svg?variant=full",
+        "https://logoapi.sh/ticker/" + encodeURIComponent("BSE:" + cleanSymbol) + ".svg?variant=full"
+      ];
+      for (const tickerUrl of [...new Set(tickerCandidates)]) {
+        if (await verifyIpoLogoImage(tickerUrl)) {
+          ipoLogoStorage[cacheKey] = { url: tickerUrl, savedAt: Date.now(), company: cleanCompany, symbol: cleanSymbol };
+          saveIpoLogoCache();
+          return tickerUrl;
+        }
+      }
+    }
+
+    // Keep misses short-lived so newly added provider logos can appear without waiting a month.
     ipoLogoStorage[cacheKey] = { url: "", savedAt: Date.now(), company: cleanCompany, symbol: cleanSymbol };
     saveIpoLogoCache();
     return "";
@@ -2628,7 +2679,7 @@ function buildPremiumIpoCard(ipo, source, index) {
       <div class="ipo-premium-body">
         <div class="ipo-premium-top">
           <div class="ipo-premium-logo">
-            <img src="${escapeHomeIpo(logoSource)}" alt="${escapeHomeIpo(company)} logo" data-company="${escapeHomeIpo(company)}" data-symbol="${escapeHomeIpo(ipo.symbol || "")}" style="${logoSource ? "display:block" : "display:none"}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="${escapeHomeIpo(logoSource)}" alt="${escapeHomeIpo(company)} logo" data-company="${escapeHomeIpo(company)}" data-symbol="${escapeHomeIpo(firstIpoValue(ipo, ["symbol","ticker","nseSymbol","nse_symbol","companySymbol","stockSymbol"]) || "")}" style="${logoSource ? "display:block" : "display:none"}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
             <span style="${logoSource ? "display:none" : "display:block"}">${escapeHomeIpo(company.split(/\s+/).filter(Boolean).slice(0,2).map(word => word[0]).join("").toUpperCase() || "IPO")}</span>
           </div>
           <div class="ipo-premium-details">
@@ -2835,7 +2886,7 @@ function renderDetailOverview(ipo) {
   if(apply) apply.onclick=()=>{if(applyUrl && /^https?:\/\//i.test(String(applyUrl))) window.open(String(applyUrl),"_blank","noopener,noreferrer");};
   if(!logo) {
     const logoToken=detailRequestToken;
-    findCompanyLogo(company,ipo.symbol||"").then(url=>{
+    findCompanyLogo(company,firstIpoValue(ipo,["symbol","ticker","nseSymbol","nse_symbol","companySymbol","stockSymbol"])||"").then(url=>{
       if(url&&logoToken===detailRequestToken&&document.getElementById("ipoDetailView")?.classList.contains("open")){
         if(profile) profile.innerHTML='<img src="'+detailEscape(url)+'" alt="'+detailEscape(company)+' logo">';
         if(brand) brand.innerHTML='<img src="'+detailEscape(url)+'" alt="">';
