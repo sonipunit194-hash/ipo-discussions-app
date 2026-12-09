@@ -2361,19 +2361,44 @@ loadYouTubeVideos();
 /* HOME IPO DEMO SYSTEM */
 
 const homeIpoDemoData = [];
-// IPO COMPANY LOGOS: API logo first, then exact company/symbol lookup.
+// IPO COMPANY LOGOS: prefer issuer-provided logo, then curated logo assets
+// verified against the current Mainboard IPO listings, then dynamic lookup.
+const CURATED_MAINBOARD_IPO_LOGOS = {
+  gujaratvictoryforgings: "https://assets-netstorage.groww.in/stocks-ipo/logos/GujaratVictoryforgingsLtd_96325523_96755.png",
+  mehtahitech: "https://assets-netstorage.groww.in/stocks-ipo/logos/MEHTAHITECHINDUSTRIESLIMITED_11362775_96378.png",
+  milestonegears: "https://assets-netstorage.groww.in/stocks-ipo/logos/MilestoneGearsLtd_71017106_72831.png",
+  incredholdings: "https://assets-netstorage.groww.in/stocks-ipo/logos/IncredHoldingsLtd_28296571_88068.png",
+  veritasfinance: "https://assets-netstorage.groww.in/stocks-ipo/logos/VERITASFINANCELIMITED_38251966_71574.png",
+  socialworthtechnologies: "https://assets-netstorage.groww.in/stock-assets/logos2/fibe.png",
+  fibe: "https://assets-netstorage.groww.in/stock-assets/logos2/fibe.png",
+  lalbabaengineering: "https://assets-netstorage.groww.in/stocks-ipo/logos/LalbabaEngineeringLtd_88578589_96011.png",
+  oravelstays: "https://assets-netstorage.groww.in/stock-assets/logos2/OYO_PRISM.png",
+  oyo: "https://assets-netstorage.groww.in/stock-assets/logos2/OYO_PRISM.png",
+  integrismedtech: "https://assets-netstorage.groww.in/stocks-ipo/logos/INTEGRISMEDTECHLIMITED_31094515_96154.png",
+  travelstacktech: "https://assets-netstorage.groww.in/stocks-ipo/logos/TravelstackTechLtd_57854958_70897.png",
+  tmctransformers: "https://assets-netstorage.groww.in/stocks-ipo/logos/TmcTransformersIndiaLtd_68819945_97148.png"
+};
 function getIpoLogo(ipo) {
   const raw = firstIpoValue(ipo || {}, [
     "logoUrl", "logo_url", "companyLogo", "company_logo", "logo",
     "imageUrl", "image_url", "iconUrl", "icon_url", "company.logo", "company.logoUrl"
   ]);
-  if (typeof raw !== "string") return "";
-  const url = raw.trim();
-  return /^https?:\/\//i.test(url) ? url : "";
+  if (typeof raw === "string" && /^https?:\/\//i.test(raw.trim())) return raw.trim();
+  const company = firstIpoValue(ipo || {}, ["company", "companyName", "name", "issuerName", "issuer"]);
+  const normalized = String(company || "").toLowerCase().replace(/\b(limited|ltd|private|pvt|company|co|corporation|corp|industries|industry)\b/g, "").replace(/[^a-z0-9]/g, "");
+  const aliases = {
+    socialworthtechnologiesfibe: "socialworthtechnologies",
+    oravelstaysoyo: "oravelstays",
+    tmctransformersindia: "tmctransformers",
+    integrismedtechlimited: "integrismedtech",
+    travelstacktechlimited: "travelstacktech"
+  };
+  const key = aliases[normalized] || normalized;
+  return CURATED_MAINBOARD_IPO_LOGOS[key] || "";
 }
 
 const ipoLogoCache = new Map();
-const IPO_LOGO_STORAGE_KEY = "ipo-discussions-company-logos-v4";
+const IPO_LOGO_STORAGE_KEY = "ipo-discussions-company-logos-v5";
 const IPO_LOGO_CACHE_TTL = 30 * 24 * 60 * 60 * 1000;
 let ipoLogoStorage = {};
 try {
@@ -2735,6 +2760,8 @@ function loadPremiumCardLogos(list) {
     (async () => {
       const apiLogo = img.getAttribute("src");
       if (apiLogo && await showLogo(apiLogo)) return;
+      const curatedLogo = getIpoLogo({ name: company });
+      if (curatedLogo && await showLogo(curatedLogo)) return;
       const searchedLogo = await runIpoLogoLookup(() => findCompanyLogo(company, symbol));
       if (searchedLogo && await showLogo(searchedLogo)) return;
       showFallback();
