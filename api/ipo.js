@@ -90,6 +90,10 @@ export default async function handler(req, res) {
     }
 
     const encodedSymbol = encodeURIComponent(symbol);
+    const openDate = String(req.query?.openDate || "").trim();
+    if (openDate && !/^\d{4}-\d{2}-\d{2}$/.test(openDate)) {
+      return res.status(400).json({ error: "Invalid openDate; expected YYYY-MM-DD" });
+    }
 
     let endpoint;
 
@@ -121,9 +125,11 @@ export default async function handler(req, res) {
 
     try {
 
-      const result = await readJson(
-        `https://fin.ejiapi.com${endpoint}`
-      );
+      const separator = endpoint.includes("?") ? "&" : "?";
+      const detailUrl = openDate
+        ? `https://fin.ejiapi.com${endpoint}${separator}openDate=${encodeURIComponent(openDate)}`
+        : `https://fin.ejiapi.com${endpoint}`;
+      const result = await readJson(detailUrl);
 
       const data = result.data;
 
