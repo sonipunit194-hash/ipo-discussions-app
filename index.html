@@ -1098,6 +1098,75 @@ body:not(.light) #ipoDetailView .id-disclaimer{background:#3a3017;color:#fff3c7;
   #ipoDetailView .id-calc-row{grid-template-columns:minmax(0,1fr) clamp(42px,14vw,52px)}
 }
 
+
+/* Dedicated IPO detail tabs */
+#ipoDetailView .id-tab-panel[hidden]{display:none!important}
+#ipoDetailView .id-financial-table-wrap{overflow-x:auto;padding:8px 10px}
+#ipoDetailView .id-financial-table{width:100%;min-width:300px;border-collapse:collapse;color:#171717;font-size:12px}
+#ipoDetailView .id-financial-table th,#ipoDetailView .id-financial-table td{padding:10px 6px;text-align:center;border-bottom:1px solid #e6d9ad;white-space:nowrap}
+#ipoDetailView .id-financial-table th:first-child{text-align:left}
+#ipoDetailView .id-financial-table thead th{background:#fff1c5;color:#76570b}
+#ipoDetailView .id-ratio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px}
+#ipoDetailView .id-ratio-grid>div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-right:1px solid #dfbd43;border-bottom:1px solid #dfbd43;color:#171717;font-size:11px;text-align:center}
+#ipoDetailView .id-ratio-grid>div:nth-child(3n){border-right:0}
+#ipoDetailView .id-ratio-grid>div:nth-last-child(-n+3){border-bottom:0}
+#ipoDetailView .id-ratio-grid strong{font-size:14px;color:#16813a}
+#ipoDetailView .id-copy-block{padding:13px 15px;color:#171717;font-size:13px;line-height:1.55}
+#ipoDetailView .id-document-list{padding:8px 10px}
+#ipoDetailView .id-document-link{display:flex;justify-content:space-between;gap:10px;padding:11px 9px;border-bottom:1px solid #e6d9ad;color:#171717;text-decoration:none;font-size:12px;font-weight:700}
+#ipoDetailView .id-document-link span:last-child{color:#8a6500;white-space:nowrap}
+#ipoDetailView .id-empty-note{padding:12px;color:#817968;font-size:12px;line-height:1.45;margin:0}
+#ipoDetailView .id-subscription-overview{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;padding:14px}
+#ipoDetailView .id-subscription-ring{width:126px;height:126px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#1b9b48 0deg,#e9e1cd 0deg);position:relative}
+#ipoDetailView .id-subscription-ring:before{content:"";position:absolute;inset:10px;border-radius:50%;background:#fffdf6}
+#ipoDetailView .id-subscription-ring>div{z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+#ipoDetailView .id-subscription-ring strong{font-size:21px;color:#16813a}
+#ipoDetailView .id-subscription-ring small{font-size:9px;color:#5c5547}
+#ipoDetailView .id-subscription-meta{display:grid;gap:5px;min-width:0}
+#ipoDetailView .id-subscription-meta span{font-size:10px;color:#817968}
+#ipoDetailView .id-subscription-meta strong{font-size:12px;color:#171717;overflow-wrap:anywhere;margin-bottom:4px}
+#ipoDetailView .id-subscription-categories{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #dfbd43;padding:10px 4px}
+#ipoDetailView .id-subscription-categories>div{display:flex;flex-direction:column;align-items:center;gap:5px;border-right:1px solid #dfbd43}
+#ipoDetailView .id-subscription-categories>div:last-child{border:0}
+#ipoDetailView .id-subscription-categories span{font-size:11px;color:#665e4e}
+#ipoDetailView .id-subscription-categories strong{font-size:15px;color:#16813a}
+#ipoDetailView .id-chart-wrap{padding:10px 12px}
+#ipoDetailView .id-chart-wrap svg{width:100%;height:auto;display:block}
+#ipoDetailView .id-chart-empty{font-size:11px;fill:#817968}
+#ipoDetailView .id-chart-grid{stroke:#e6dcc4;stroke-width:1;stroke-dasharray:3 4}
+#ipoDetailView .id-chart-line{fill:none;stroke:#159447;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#ipoDetailView .id-chart-area{fill:#159447;opacity:.12}
+#ipoDetailView .id-chart-point{fill:#159447;stroke:#fff;stroke-width:2}
+#ipoDetailView .id-chart-label{font-size:9px;fill:#817968}
+#ipoDetailView .id-chart-legend{font-size:10px;color:#817968;padding:4px}
+#ipoDetailView .id-update-row,#ipoDetailView .id-gmp-history-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid #e6d9ad;color:#171717;font-size:11px}
+#ipoDetailView .id-update-row strong,#ipoDetailView .id-gmp-history-row strong{font-size:12px}
+#ipoDetailView .id-update-row small,#ipoDetailView .id-gmp-history-row small{display:block;color:#817968;font-size:9px;margin-top:3px}
+#ipoDetailView .id-gmp-hero{padding-bottom:8px}
+#ipoDetailView .id-gmp-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-top:13px;text-align:center}
+#ipoDetailView .id-gmp-hero>div{display:flex;flex-direction:column;gap:6px;padding:5px;border-right:1px solid #dfbd43;min-width:0}
+#ipoDetailView .id-gmp-hero>div:last-child{border:0}
+#ipoDetailView .id-gmp-hero span{font-size:10px;color:#665e4e}
+#ipoDetailView .id-gmp-hero strong{font-size:clamp(13px,3.5vw,19px);color:#16813a;overflow-wrap:anywhere}
+#ipoDetailView .id-gmp-asof{text-align:center;padding:0 8px 10px;color:#817968;font-size:10px}
+#ipoDetailView .id-gmp-filters{display:flex;gap:7px;padding:10px 12px 0}
+#ipoDetailView .id-gmp-filters button{flex:1;min-height:31px;border:1px solid #dfbd43;border-radius:9px;background:#fff1c5;color:#2b2619;font-size:11px;font-weight:800}
+#ipoDetailView .id-gmp-filters button.active{background:#171717;color:#ffd43b}
+#ipoDetailView .id-insights{padding:10px 13px;color:#171717;font-size:12px;line-height:1.5}
+body:not(.light) #ipoDetailView .id-financial-table{color:#f8f2e4}
+body:not(.light) #ipoDetailView .id-financial-table th,body:not(.light) #ipoDetailView .id-financial-table td{border-color:#685626}
+body:not(.light) #ipoDetailView .id-financial-table thead th{background:#302817;color:#f5d36a}
+body:not(.light) #ipoDetailView .id-ratio-grid>div,body:not(.light) #ipoDetailView .id-copy-block,body:not(.light) #ipoDetailView .id-document-link,body:not(.light) #ipoDetailView .id-update-row,body:not(.light) #ipoDetailView .id-gmp-history-row,body:not(.light) #ipoDetailView .id-insights{color:#f8f2e4;border-color:#685626}
+body:not(.light) #ipoDetailView .id-ratio-grid strong,body:not(.light) #ipoDetailView .id-subscription-categories strong,body:not(.light) #ipoDetailView .id-gmp-hero strong{color:#8fd69c}
+body:not(.light) #ipoDetailView .id-subscription-ring:before{background:#191919}
+body:not(.light) #ipoDetailView .id-subscription-ring small,body:not(.light) #ipoDetailView .id-subscription-meta strong,body:not(.light) #ipoDetailView .id-subscription-categories span,body:not(.light) #ipoDetailView .id-gmp-hero span{color:#eee3c9}
+body:not(.light) #ipoDetailView .id-chart-grid{stroke:#51452a}
+body:not(.light) #ipoDetailView .id-chart-label,body:not(.light) #ipoDetailView .id-chart-legend,body:not(.light) #ipoDetailView .id-chart-empty,body:not(.light) #ipoDetailView .id-empty-note,body:not(.light) #ipoDetailView .id-gmp-asof{color:#c9b98f;fill:#c9b98f}
+body:not(.light) #ipoDetailView .id-document-link{background:#302817}
+body:not(.light) #ipoDetailView .id-gmp-filters button{background:#302817;color:#f8f2e4;border-color:#806a32}
+body:not(.light) #ipoDetailView .id-gmp-filters button.active{background:#050505;color:#ffd43b;border-color:#dfbd43}
+@media(max-width:390px){#ipoDetailView .id-subscription-overview{grid-template-columns:108px minmax(0,1fr);gap:9px;padding:9px}#ipoDetailView .id-subscription-ring{width:104px;height:104px}#ipoDetailView .id-subscription-ring:before{inset:8px}#ipoDetailView .id-subscription-ring strong{font-size:17px}#ipoDetailView .id-gmp-hero span{font-size:9px}#ipoDetailView .id-gmp-hero strong{font-size:12px}}
+
 </style>
   
 <!-- VERCEL ANALYTICS -->
@@ -1728,6 +1797,7 @@ body:not(.light) #ipoDetailView .id-disclaimer{background:#3a3017;color:#fff3c7;
       <button class="id-tab" type="button" data-id-tab="subscription"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"/></svg>Subscription</button>
       <button class="id-tab" type="button" data-id-tab="gmp"><svg viewBox="0 0 24 24"><path d="m3 17 6-6 4 3 8-9M15 5h6v6"/></svg>GMP</button>
     </div>
+    <div class="id-tab-panel active" id="idTabOverview">
     <section class="id-card" id="idCompanyOverview">
       <div class="id-card-head"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M7 21v-7h4v7M15 10h2M15 14h2M15 18h2M2 21h20"/></svg>Company Overview</div>
       <div class="id-overview-body"><p class="id-description" id="idDescription">N/A</p><div class="id-company-brand" id="idBrandLogo"><strong id="idBrandText">N/A</strong><small id="idBrandSub"></small></div></div>
@@ -1762,9 +1832,52 @@ body:not(.light) #ipoDetailView .id-disclaimer{background:#3a3017;color:#fff3c7;
     </section>
     <div class="id-bottom-grid">
       <section class="id-card"><div class="id-card-head"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h3"/></svg>Important Dates</div><div class="id-dates"><div class="id-date-row"><span>Open Date</span><span>:</span><strong id="idOpenDate">N/A</strong></div><div class="id-date-row"><span>Close Date</span><span>:</span><strong id="idCloseDate">N/A</strong></div><div class="id-date-row"><span>Allotment</span><span>:</span><strong id="idAllotment">N/A</strong></div><div class="id-date-row"><span>Listing Date</span><span>:</span><strong id="idListingDate">N/A</strong></div></div></section>
-      <section class="id-card"><div class="id-card-head"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h8"/></svg>IPO Calculator</div><div class="id-calculator"><label class="id-calc-row"><span>Investment Amount (₹)</span><input id="idInvestment" type="number" min="0" value="10000"></label><label class="id-calc-row"><span>Expected Listing Gain (%)</span><span class="id-percent"><input id="idGain" type="number" min="0" step="0.1" value="15"><span>%</span></span></label><button class="id-calc-btn" id="idCalculate" type="button">▦ Calculate</button><div class="id-profit">Expected Profit: <strong id="idProfit">~ ₹ 1,500</strong></div></div></section>
+      <section class="id-card"><div class="id-card-head"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h8"/></svg>IPO Calculator</div><div class="id-calculator"><label class="id-calc-row"><span>Investment Amount (₹)</span><input id="idInvestment" type="number" min="0" placeholder="Enter amount"></label><label class="id-calc-row"><span>Expected Listing Gain (%)</span><span class="id-percent"><input id="idGain" type="number" min="0" step="0.1" placeholder="0"><span>%</span></span></label><button class="id-calc-btn" id="idCalculate" type="button">▦ Calculate</button><div class="id-profit">Expected Profit: <strong id="idProfit">~ ₹ N/A</strong></div></div></section>
     </div>
     <div class="id-disclaimer"><span class="id-info">i</span><span>Disclaimer: GMP and other market data are for information purposes only. Please make investment decisions after thorough research.</span></div>
+
+    </div><!-- /Overview tab -->
+
+    <div class="id-tab-panel" id="idTabFinancial" hidden>
+      <section class="id-card"><div class="id-card-head"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 17l5-5 4 2 7-9M16 5h5v5"/></svg>Financial Highlights</div>
+        <div class="id-financial-table-wrap"><table class="id-financial-table"><thead><tr><th>Particulars</th><th>FY23</th><th>FY24</th><th>FY25</th></tr></thead><tbody>
+          <tr><th>Revenue</th><td id="idFinRevenue23">N/A</td><td id="idFinRevenue24">N/A</td><td id="idFinRevenue25">N/A</td></tr>
+          <tr><th>Profit After Tax</th><td id="idFinPAT23">N/A</td><td id="idFinPAT24">N/A</td><td id="idFinPAT25">N/A</td></tr>
+          <tr><th>EPS</th><td id="idFinEPS23">N/A</td><td id="idFinEPS24">N/A</td><td id="idFinEPS25">N/A</td></tr>
+          <tr><th>EBITDA</th><td id="idFinEBITDA23">N/A</td><td id="idFinEBITDA24">N/A</td><td id="idFinEBITDA25">N/A</td></tr>
+        </tbody></table></div>
+      </section>
+      <section class="id-card"><div class="id-card-head"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20V9M22 20H2"/></svg>Key Financial Ratios</div>
+        <div class="id-ratio-grid"><div><span>ROE</span><strong id="idRatioROE">N/A</strong></div><div><span>ROCE</span><strong id="idRatioROCE">N/A</strong></div><div><span>Debt / Equity</span><strong id="idRatioDebt">N/A</strong></div><div><span>EBITDA Margin</span><strong id="idRatioEBITDA">N/A</strong></div><div><span>P/E Ratio</span><strong id="idRatioPE">N/A</strong></div><div><span>EPS</span><strong id="idRatioEPS">N/A</strong></div></div>
+      </section>
+      <section class="id-card"><div class="id-card-head"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>Financial Summary</div><div class="id-copy-block" id="idFinancialSummary">Financial statement figures are not supplied by the current IPO API. Values remain N/A until verified financial statements are available.</div></section>
+      <section class="id-card"><div class="id-card-head"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M7 21v-7h4v7"/></svg>About Company (Financial View)</div><div class="id-copy-block" id="idFinancialAbout">N/A</div></section>
+      <section class="id-card"><div class="id-card-head"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>Official Financial Documents</div><div class="id-document-list" id="idFinancialDocuments"><p class="id-empty-note">Official document links will appear here when available.</p></div></section>
+      <div class="id-disclaimer"><span class="id-info">i</span><span>Only verified financial figures are displayed. The connected IPO API currently provides official document links, not extracted financial statements. N/A does not mean zero.</span></div>
+    </div>
+
+    <div class="id-tab-panel" id="idTabSubscription" hidden>
+      <section class="id-card"><div class="id-card-head"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 21v-2a6 6 0 0 1 12 0v2M15 15a5 5 0 0 1 7 4v2"/></svg>Live Subscription Status</div>
+        <div class="id-subscription-overview"><div class="id-subscription-ring" id="idSubscriptionRing"><div><strong id="idSubTotalLarge">N/A</strong><small>Total Subscription</small></div></div><div class="id-subscription-meta"><span>Last Updated</span><strong id="idSubAsOf">Not announced</strong><span>Data Source</span><strong id="idSubSource">NSE</strong></div></div>
+        <div class="id-subscription-categories"><div><span>Retail</span><strong id="idSubRetailLarge">N/A</strong></div><div><span>NII</span><strong id="idSubNIILarge">N/A</strong></div><div><span>QIB</span><strong id="idSubQIBLarge">N/A</strong></div></div>
+      </section>
+      <section class="id-card"><div class="id-card-head"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>Subscription Trend</div><div class="id-chart-wrap"><svg id="idSubscriptionChart" viewBox="0 0 340 150" role="img" aria-label="Subscription trend"><text x="170" y="78" text-anchor="middle" class="id-chart-empty">No history available</text></svg><div class="id-chart-legend">Historical subscription updates</div></div></section>
+      <section class="id-card"><div class="id-card-head"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>Latest Updates</div><div class="id-update-list" id="idSubscriptionUpdates"><p class="id-empty-note">No subscription updates available.</p></div></section>
+      <div class="id-disclaimer"><span class="id-info">i</span><span>Subscription figures are based on NSE-published bid data and may be delayed or updated periodically. For some SME IPOs, category-wise bid quantities are not published, so those values remain N/A.</span></div>
+    </div>
+
+    <div class="id-tab-panel" id="idTabGmp" hidden>
+      <section class="id-card"><div class="id-card-head"><svg viewBox="0 0 24 24"><path d="m3 17 6-6 4 3 8-9M15 5h6v6"/></svg>Grey Market Premium (Unofficial)</div>
+        <div class="id-gmp-hero"><div><span>Current GMP</span><strong id="idGmpCurrent">N/A</strong></div><div><span>GMP Premium</span><strong id="idGmpPercent">N/A</strong></div><div><span>Expected Listing Price</span><strong id="idGmpExpected">N/A</strong></div></div><p class="id-gmp-asof" id="idGmpAsOf">Last updated: Not available</p>
+      </section>
+      <section class="id-card"><div class="id-card-head"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>GMP Trend</div><div class="id-gmp-filters" role="group" aria-label="GMP history range"><button type="button" class="active" data-gmp-range="1D">1D</button><button type="button" data-gmp-range="3D">3D</button><button type="button" data-gmp-range="1W">1W</button><button type="button" data-gmp-range="1M">1M</button></div><div class="id-chart-wrap"><svg id="idGmpChart" viewBox="0 0 340 150" role="img" aria-label="GMP trend"><text x="170" y="78" text-anchor="middle" class="id-chart-empty">No GMP history available</text></svg></div></section>
+      <section class="id-card"><div class="id-card-head"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>Historical GMP Data</div><div class="id-gmp-history" id="idGmpHistory"><p class="id-empty-note">No historical GMP data available.</p></div></section>
+      <section class="id-card"><div class="id-card-head"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>Key Insights</div><div class="id-insights" id="idGmpInsights"><p>GMP data is unofficial and may be delayed or unavailable.</p></div></section>
+      <div class="id-disclaimer"><span class="id-info">i</span><span>GMP is an unofficial off-market indication, not a regulated trading price or a guaranteed listing gain. It may be inaccurate, late or missing.</span></div>
+    </div>
+  </div>
+</div>
+
   </div>
 </div>
 
@@ -2495,15 +2608,43 @@ function detailText(ipo, keys, fallback = "N/A") {
 }
 function detailMoney(value) {
   if (value === null || value === undefined || value === "" || value === "--") return "N/A";
-  if (typeof value === "number") return "₹ " + value.toLocaleString("en-IN");
+  if (typeof value === "number") return "₹ " + value.toLocaleString("en-IN", {maximumFractionDigits:2});
   return String(value);
 }
-function openIpoDetails(ipo) {
-  const view = document.getElementById("ipoDetailView");
+let currentDetailIpo = null;
+let currentDetailSymbol = "";
+let detailSectionCache = {};
+let detailRequestToken = 0;
+let currentGmpHistory = [];
+let currentGmpRange = "1D";
+let previousRootOverflowX = "";
+
+function detailSet(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value == null || value === "" ? "N/A" : String(value);
+}
+function detailEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function detailNumber(value) {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string") {
+    const match = value.replace(/,/g, "").match(/-?\d+(?:\.\d+)?/);
+    if (match) return Number(match[0]);
+  }
+  return null;
+}
+function detailDateTime(value) {
+  if (!value) return "Not available";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString("en-IN", {day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+function renderDetailOverview(ipo) {
+  if (!ipo) return;
   const company = detailText(ipo,["company","companyName","name","symbol"],"N/A");
   const ipoName = detailText(ipo,["ipoName","name","company","symbol"],"N/A");
   const logo = getIpoLogo(ipo);
-  const set = (id,value) => { const el=document.getElementById(id); if(el) el.textContent=value; };
+  const set = detailSet;
   set("idIpoName",ipoName);
   set("idCompanyName",detailText(ipo,["companyName","company","name"],"N/A"));
   set("idBoard",detailText(ipo,["segment","type","board","marketSegment","ipoType","category"],"N/A").toUpperCase());
@@ -2524,29 +2665,240 @@ function openIpoDetails(ipo) {
   const sub=ipo.subscription||ipo.subscriptionData||{};
   const subValue=(keys)=>firstIpoValue(ipo,keys) ?? firstIpoValue(sub,keys);
   const subDisplay = value => value === null || value === undefined || value === "" || value === "--" ? "N/A" : (String(value).trim().endsWith("x") ? String(value) : String(value) + "x");
-  set("idTotalSub",subDisplay(subValue(["totalSubscription","total","overall","totalSubscribed"])));
+  set("idTotalSub",subDisplay(subValue(["totalSubscription","totalTimes","total","overall","totalSubscribed","subscriptionTimes"])));
   set("idRetail",subDisplay(subValue(["retailSubscription","retail","retail_sub"])));
   set("idNII",subDisplay(subValue(["niiSubscription","nii","hni","nii_sub"])));
   set("idQIB",subDisplay(subValue(["qibSubscription","qib","qib_sub"])));
-  const totalNum=parseFloat(String(subValue(["totalSubscription","total","overall","totalSubscribed"])??"").replace(/[^0-9.]/g,""));
-  document.getElementById("idProgressFill").style.width=Number.isFinite(totalNum)?Math.max(0,Math.min(100,totalNum/10*100))+"%":"0%";
+  const totalNum=detailNumber(subValue(["totalSubscription","totalTimes","total","overall","totalSubscribed","subscriptionTimes"]));
+  const progress=document.getElementById("idProgressFill");
+  if(progress) progress.style.width=totalNum!==null?Math.max(0,Math.min(100,totalNum/10*100))+"%":"0%";
   const detailDate = value => value ? ipoShortDate(value) : "N/A";
   set("idOpenDate",detailDate(firstIpoValue(ipo,["openDate","open","openingDate"])));
   set("idCloseDate",detailDate(firstIpoValue(ipo,["closeDate","close","closingDate"])));
   set("idAllotment",detailDate(firstIpoValue(ipo,["allotmentDate","allotment"])));
   set("idListingDate",detailDate(firstIpoValue(ipo,["listingDate","listing","listing_date"])));
   const profile=document.getElementById("idProfileLogo");
-  profile.innerHTML=logo?'<img src="'+escapeHomeIpo(logo)+'" alt="'+escapeHomeIpo(company)+' logo">':'<span>'+escapeHomeIpo(company.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"IPO")+'</span>';
+  if(profile) profile.innerHTML=logo?'<img src="'+detailEscape(logo)+'" alt="'+detailEscape(company)+' logo">':'<span>'+detailEscape(company.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"IPO")+'</span>';
   const brand=document.getElementById("idBrandLogo");
-  brand.innerHTML=logo?'<img src="'+escapeHomeIpo(logo)+'" alt="">':'<strong>'+escapeHomeIpo(company)+'</strong><small>N/A</small>';
+  if(brand) brand.innerHTML=logo?'<img src="'+detailEscape(logo)+'" alt="">':'<strong>'+detailEscape(company)+'</strong><small>N/A</small>';
   const applyUrl=firstIpoValue(ipo,["applyUrl","applicationUrl","applyLink","registrarUrl"]);
   const apply=document.getElementById("idApply");
-  apply.onclick=()=>{if(applyUrl && /^https?:\/\//i.test(String(applyUrl))) window.open(String(applyUrl),"_blank","noopener,noreferrer");};
-  document.querySelectorAll("#ipoDetailView [data-id-tab]").forEach(tab=>tab.classList.toggle("active",tab.dataset.idTab==="overview"));
-  view.classList.add("open");view.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";view.scrollTop=0;
-  if(!logo) findCompanyLogo(company,ipo.symbol||"").then(url=>{if(url&&view.classList.contains("open")){profile.innerHTML='<img src="'+escapeHomeIpo(url)+'" alt="'+escapeHomeIpo(company)+' logo">';brand.innerHTML='<img src="'+escapeHomeIpo(url)+'" alt="">';}});
+  if(apply) apply.onclick=()=>{if(applyUrl && /^https?:\/\//i.test(String(applyUrl))) window.open(String(applyUrl),"_blank","noopener,noreferrer");};
+  if(!logo) findCompanyLogo(company,ipo.symbol||"").then(url=>{if(url&&document.getElementById("ipoDetailView")?.classList.contains("open")){if(profile) profile.innerHTML='<img src="'+detailEscape(url)+'" alt="'+detailEscape(company)+' logo">';if(brand) brand.innerHTML='<img src="'+detailEscape(url)+'" alt="">';}});
+  renderFinancialMetrics(ipo);
 }
-function closeIpoDetails(){const view=document.getElementById("ipoDetailView");view.classList.remove("open");view.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+function renderFinancialMetrics(ipo) {
+  const years = [
+    {key:"23", aliases:["fy23","fy2023","2023"], year:"FY23"},
+    {key:"24", aliases:["fy24","fy2024","2024"], year:"FY24"},
+    {key:"25", aliases:["fy25","fy2025","2025"], year:"FY25"}
+  ];
+  const fields = [
+    {name:"Revenue", ids:["idFinRevenue"], keys:["revenue","totalRevenue","revenueFromOperations"]},
+    {name:"PAT", ids:["idFinPAT"], keys:["pat","profitAfterTax","profit_after_tax","netProfit"]},
+    {name:"EPS", ids:["idFinEPS"], keys:["eps","earningsPerShare"]},
+    {name:"EBITDA", ids:["idFinEBITDA"], keys:["ebitda","ebitdaProfit","operatingProfit","operatingEbitda"]}
+  ];
+  const root=ipo?.financials||ipo?.financialData||ipo?.financialHighlights||{};
+  years.forEach(y=>fields.forEach(f=>{
+    const candidates=[];
+    y.aliases.forEach(a=>f.keys.forEach(k=>candidates.push(`${a}.${k}`,`${k}${a.toUpperCase()}`,`${k}_${a}`)));
+    f.keys.forEach(k=>candidates.push(`financials.${y.aliases[0]}.${k}`,`financials.${y.aliases[1]}.${k}`));
+    const value=firstIpoValue(ipo,candidates) ?? firstIpoValue(root,[`${y.aliases[0]}.${f.keys[0]}`,`${y.aliases[1]}.${f.keys[0]}`,`${y.year}.${f.keys[0]}`]);
+    detailSet(f.ids[0]+y.key,detailMoney(value));
+  }));
+  const ratios=[
+    ["idRatioROE",["roe","returnOnEquity"]],["idRatioROCE",["roce","returnOnCapitalEmployed"]],
+    ["idRatioDebt",["debtEquity","debtToEquity","debt_equity"]],["idRatioEBITDA",["ebitdaMargin","ebitda_margin"]],
+    ["idRatioPE",["peRatio","pe","p_e_ratio"]],["idRatioEPS",["eps"]]
+  ];
+  ratios.forEach(([id,keys])=>{
+    const value=firstIpoValue(ipo,keys.map(k=>`financialRatios.${k}`).concat(keys.map(k=>`ratios.${k}`),keys));
+    const number=detailNumber(value);
+    const suffix=({idRatioROE:"%",idRatioROCE:"%",idRatioEBITDA:"%",idRatioPE:"x",idRatioDebt:"x",idRatioEPS:""})[id]||"";
+    detailSet(id,number===null?detailText(ipo,keys.map(k=>`financialRatios.${k}`).concat(keys.map(k=>`ratios.${k}`),keys),"N/A"):number.toLocaleString("en-IN",{maximumFractionDigits:2})+suffix);
+  });
+  detailSet("idFinancialAbout",detailText(ipo,["companyOverview","overview","aboutCompany","description","businessDescription"],"N/A"));
+  const summary=document.getElementById("idFinancialSummary");
+  if(summary) summary.textContent="Reported financial figures are displayed only when supplied by a verified source. Unavailable values remain N/A; they are never estimated or copied from another IPO.";
+}
+function detailSetPanel(tabName) {
+  document.querySelectorAll("#ipoDetailView [data-id-tab]").forEach(tab=>{
+    const active=tab.dataset.idTab===tabName;
+    tab.classList.toggle("active",active);
+    tab.setAttribute("aria-selected",active?"true":"false");
+  });
+  document.querySelectorAll("#ipoDetailView .id-tab-panel").forEach(panel=>{
+    const active=panel.id==={overview:"idTabOverview",financial:"idTabFinancial",subscription:"idTabSubscription",gmp:"idTabGmp"}[tabName];
+    panel.hidden=!active;
+    panel.classList.toggle("active",active);
+  });
+  const camera=document.getElementById("ipoDetailCamera");
+  if(camera) camera.hidden=tabName!=="overview";
+  const view=document.getElementById("ipoDetailView");
+  if(view) view.scrollTop=0;
+}
+function renderSimpleTrendChart(svgId, rows, valueKey, labelKey, emptyText) {
+  const svg=document.getElementById(svgId);
+  if(!svg) return;
+  const points=(rows||[]).map(row=>({value:detailNumber(row?.[valueKey]),label:row?.[labelKey]||""})).filter(p=>p.value!==null);
+  if(!points.length){svg.innerHTML='<text x="170" y="78" text-anchor="middle" class="id-chart-empty">'+detailEscape(emptyText)+'</text>';return;}
+  const values=points.map(p=>p.value), min=Math.min(...values), max=Math.max(...values), spread=(max-min)||Math.max(1,Math.abs(max)*.12);
+  const coords=points.map((p,i)=>({x:points.length===1?170:18+i*(304/(points.length-1)),y:124-((p.value-(min-spread*.12))/(spread*1.24))*100,label:p.label}));
+  const poly=coords.map(p=>`${p.x},${p.y}`).join(" ");
+  const area=`18,132 ${poly} 322,132`;
+  svg.innerHTML='<line x1="18" y1="28" x2="322" y2="28" class="id-chart-grid"/><line x1="18" y1="76" x2="322" y2="76" class="id-chart-grid"/><line x1="18" y1="132" x2="322" y2="132" class="id-chart-grid"/><polygon points="'+area+'" class="id-chart-area"/><polyline points="'+poly+'" class="id-chart-line"/>'+coords.map((p,i)=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="3.5" class="id-chart-point"><title>'+detailEscape(p.label)+': '+detailEscape(values[i])+'</title></circle>').join("")+'<text x="18" y="146" class="id-chart-label">'+detailEscape(coords[0].label||"")+'</text><text x="322" y="146" text-anchor="end" class="id-chart-label">'+detailEscape(coords[coords.length-1].label||"")+'</text>';
+}
+function renderFinancialDocuments(result) {
+  const list=document.getElementById("idFinancialDocuments");
+  if(!list) return;
+  const docs=Array.isArray(result?.data)?result.data:Array.isArray(result?.documents)?result.documents:[];
+  if(!docs.length){list.innerHTML='<p class="id-empty-note">No official financial document links were returned for this IPO. Financial figures remain N/A.</p>';return;}
+  list.innerHTML=docs.map(doc=>{
+    const url=String(doc?.url||doc?.link||"");
+    if(!/^https:\/\//i.test(url)) return "";
+    const title=doc.title||doc.kind||"Official document";
+    return '<a class="id-document-link" href="'+detailEscape(url)+'" target="_blank" rel="noopener noreferrer"><span>'+detailEscape(title)+' · '+detailEscape(doc.source||"Official source")+'</span><span>Open ↗</span></a>';
+  }).join("")||'<p class="id-empty-note">No valid official document links available.</p>';
+}
+function subscriptionCategory(data, pattern) {
+  const rows=Array.isArray(data?.categories)?data.categories:[];
+  const row=rows.find(item=>pattern.test(String(item?.category||item?.name||"")));
+  return row?.times ?? row?.subscriptionTimes ?? null;
+}
+function formatTimes(value) {
+  const n=detailNumber(value);
+  return n===null?"N/A":n.toLocaleString("en-IN",{maximumFractionDigits:2})+"x";
+}
+function renderSubscription(result) {
+  const raw=result?.data;
+  const history=Array.isArray(raw)?raw:(Array.isArray(raw?.history)?raw.history:(Array.isArray(result?.history)?result.history:[]));
+  const latest=(!Array.isArray(raw)?(raw?.latest||(history.length?history[history.length-1]:raw)):history[history.length-1])||{};
+  const total=latest.totalTimes ?? latest.totalSubscription ?? latest.subscriptionTimes ?? latest.total ?? raw?.totalTimes ?? raw?.totalSubscription ?? raw?.subscriptionTimes ?? raw?.total;
+  const totalNumber=detailNumber(total);
+  detailSet("idSubTotalLarge",formatTimes(total));
+  detailSet("idSubAsOf",detailDateTime(latest.asOf||latest.updatedAt||latest.date||raw?.asOf||raw?.updatedAt));
+  detailSet("idSubSource",result?.source||result?.coverage||"NSE / EJI API");
+  const categorySource=Array.isArray(latest.categories)&&latest.categories.length?latest:(Array.isArray(raw?.categories)?raw:latest);
+  const retail=subscriptionCategory(categorySource,/retail|individual/i), nii=subscriptionCategory(categorySource,/nii|non.?institutional|hni/i), qib=subscriptionCategory(categorySource,/qib|qualified institutional/i);
+  detailSet("idSubRetailLarge",formatTimes(retail));detailSet("idSubNIILarge",formatTimes(nii));detailSet("idSubQIBLarge",formatTimes(qib));
+  detailSet("idTotalSub",formatTimes(total));detailSet("idRetail",formatTimes(retail));detailSet("idNII",formatTimes(nii));detailSet("idQIB",formatTimes(qib));
+  const overviewFill=document.getElementById("idProgressFill");
+  if(overviewFill) overviewFill.style.width=totalNumber===null?"0%":Math.max(0,Math.min(100,totalNumber/10*100))+"%";
+  const ring=document.getElementById("idSubscriptionRing");
+  if(ring){const pct=totalNumber===null?0:Math.max(0,Math.min(100,totalNumber/10*100));ring.style.background=`conic-gradient(#1b9b48 ${pct*3.6}deg,#e9e1cd ${pct*3.6}deg)`;}
+  const trendRows=history.map(item=>({total:item.totalTimes??item.totalSubscription??item.subscriptionTimes??item.total,date:ipoShortDate(item.asOf||item.date||item.updatedAt)}));
+  if(!trendRows.length && totalNumber!==null) trendRows.push({total:total,date:latest.asOf||"Latest"});
+  renderSimpleTrendChart("idSubscriptionChart",trendRows,"total","date","No subscription history available");
+  const updates=document.getElementById("idSubscriptionUpdates");
+  if(updates){
+    const rows=(history.length?history.slice().reverse():[latest]).filter(item=>item&&Object.keys(item).length);
+    updates.innerHTML=rows.length?rows.slice(0,12).map(item=>'<div class="id-update-row"><div><strong>'+detailEscape(formatTimes(item.totalTimes??item.totalSubscription??item.subscriptionTimes??item.total))+' subscribed</strong><small>'+detailEscape(detailDateTime(item.asOf||item.date||item.updatedAt))+'</small></div><span>'+detailEscape(item.source||result?.source||"NSE")+'</span></div>').join(""):'<p class="id-empty-note">No subscription updates available for this IPO yet.</p>';
+  }
+  if(!latest || !Object.keys(latest).length){detailSet("idSubTotalLarge","N/A");}
+}
+function renderGmp(result, issue) {
+  const data=result?.data||{};
+  const latest=data.latest||data.current||data;
+  currentGmpHistory=Array.isArray(data.history)?data.history.slice():Array.isArray(result?.history)?result.history.slice():[];
+  const apiGmpValue=latest.gmp??latest.gmpValue??latest.premium;
+  const gmp=detailNumber(apiGmpValue) ?? (!currentDetailSymbol?ipoGmpNumber(issue||{}):null);
+  const price=detailNumber(latest.impliedPrice??latest.expectedListingPrice) ?? (detailNumber(issue?.issuePrice??issue?.priceBandHigh)!==null && gmp!==null ? detailNumber(issue?.issuePrice??issue?.priceBandHigh)+gmp : null);
+  const issuePrice=detailNumber(issue?.issuePrice??issue?.priceBandHigh);
+  const pct=detailNumber(latest.gmpPct??latest.gmpPercent) ?? (gmp!==null&&issuePrice>0?gmp/issuePrice*100:null);
+  detailSet("idGmpCurrent",gmp===null?"N/A":"₹ "+gmp.toLocaleString("en-IN"));
+  detailSet("idGmpPercent",pct===null?"N/A":pct.toFixed(2)+"%");
+  detailSet("idGmpExpected",price===null?"N/A":"₹ "+price.toLocaleString("en-IN"));
+  detailSet("idGmpAsOf","Last updated: "+detailDateTime(latest.asOf||latest.updatedAt));
+  const rows=currentGmpHistory.length?currentGmpHistory:(gmp===null?[]:[latest]);
+  renderGmpHistory();
+  const insights=document.getElementById("idGmpInsights");
+  if(insights){
+    const high=rows.map(x=>detailNumber(x.gmp)).filter(x=>x!==null);
+    const best=high.length?Math.max(...high):null,low=high.length?Math.min(...high):null;
+    insights.innerHTML='<p>Current quoted GMP: <strong>'+detailEscape(gmp===null?"N/A":"₹ "+gmp.toLocaleString("en-IN"))+'</strong></p><p>Observed range in available history: <strong>'+(low===null?"N/A":"₹ "+low.toLocaleString("en-IN")+" – ₹ "+best.toLocaleString("en-IN"))+'</strong></p><p>Source: '+detailEscape(latest.source||result?.source||"Not specified")+'</p>';
+  }
+}
+function renderGmpHistory() {
+  const filtered=currentGmpHistory.filter(row=>{
+    const date=new Date(row.asOf||row.date||0);
+    if(Number.isNaN(date.getTime())||!row.asOf&&!row.date) return true;
+    const age=(Date.now()-date.getTime())/86400000;
+    const days=currentGmpRange==="1D"?1:currentGmpRange==="3D"?3:currentGmpRange==="1W"?7:31;
+    return age<=days;
+  }).sort((a,b)=>new Date(a.asOf||a.date||0)-new Date(b.asOf||b.date||0));
+  const rows=filtered;
+  renderSimpleTrendChart("idGmpChart",rows.map(item=>({gmp:item.gmp??item.gmpValue,date:ipoShortDate(item.asOf||item.date||"")})),"gmp","date","No GMP history available for this period");
+  const list=document.getElementById("idGmpHistory");
+  if(list) list.innerHTML=rows.length?rows.slice().reverse().map(item=>'<div class="id-gmp-history-row"><div><strong>'+detailEscape(detailNumber(item.gmp??item.gmpValue)===null?"N/A":"₹ "+detailNumber(item.gmp??item.gmpValue).toLocaleString("en-IN"))+'</strong><small>'+detailEscape(detailDateTime(item.asOf||item.date))+'</small></div><span>'+detailEscape(item.source||"Unofficial source")+'</span></div>').join(""):'<p class="id-empty-note">No historical GMP updates available for this IPO.</p>';
+}
+async function loadDetailSection(section) {
+  const symbol=currentDetailSymbol;
+  if(!symbol){
+    if(section==="financial") renderFinancialDocuments({data:[]});
+    if(section==="subscription") renderSubscription({data:null});
+    if(section==="gmp") renderGmp({data:{}},currentDetailIpo);
+    return;
+  }
+  if(detailSectionCache[section]){
+    const cached=detailSectionCache[section];
+    if(section==="financial") renderFinancialDocuments(cached);
+    if(section==="subscription") renderSubscription(cached);
+    if(section==="gmp") renderGmp(cached,currentDetailIpo);
+    return;
+  }
+  const token=detailRequestToken;
+  if(section==="financial") document.getElementById("idFinancialDocuments").innerHTML='<p class="id-empty-note">Loading official documents…</p>';
+  if(section==="subscription") document.getElementById("idSubscriptionUpdates").innerHTML='<p class="id-empty-note">Loading subscription updates…</p>';
+  if(section==="gmp") document.getElementById("idGmpHistory").innerHTML='<p class="id-empty-note">Loading GMP history…</p>';
+  try{
+    const openDate=String(currentDetailIpo?.openDate||currentDetailIpo?.openingDate||"");
+    const dateParam=/^\d{4}-\d{2}-\d{2}$/.test(openDate)?`&openDate=${encodeURIComponent(openDate)}`:"";
+    const response=await fetch(`/api/ipo?symbol=${encodeURIComponent(symbol)}&section=${encodeURIComponent(section==="financial"?"financials":section)}${dateParam}`,{method:"GET",headers:{Accept:"application/json"},cache:"no-store"});
+    const result=await response.json();
+    if(!response.ok) throw new Error(result.error||`Unable to load ${section}`);
+    if(token!==detailRequestToken||symbol!==currentDetailSymbol) return;
+    detailSectionCache[section]=result;
+    if(section==="financial") renderFinancialDocuments(result);
+    if(section==="subscription") renderSubscription(result);
+    if(section==="gmp") renderGmp(result,currentDetailIpo);
+  }catch(error){
+    console.warn(`IPO ${section} detail unavailable:`,error);
+    if(token!==detailRequestToken||symbol!==currentDetailSymbol) return;
+    const message='Could not load this data right now. Please retry later. Unavailable values remain N/A.';
+    if(section==="financial") document.getElementById("idFinancialDocuments").innerHTML='<p class="id-empty-note">'+detailEscape(message)+'</p>';
+    if(section==="subscription") document.getElementById("idSubscriptionUpdates").innerHTML='<p class="id-empty-note">'+detailEscape(message)+'</p>';
+    if(section==="gmp") document.getElementById("idGmpHistory").innerHTML='<p class="id-empty-note">'+detailEscape(message)+'</p>';
+  }
+}
+function openIpoDetails(ipo) {
+  const view=document.getElementById("ipoDetailView");
+  // A new IPO always starts with a clean calculator; never carry another IPO's inputs/results forward.
+  const investmentInput=document.getElementById("idInvestment");
+  const gainInput=document.getElementById("idGain");
+  if(investmentInput) investmentInput.value="";
+  if(gainInput) gainInput.value="";
+  detailSet("idProfit","~ ₹ N/A");
+  currentDetailIpo={...(ipo||{})};
+  currentDetailSymbol=String(currentDetailIpo.symbol||"").trim();
+  detailSectionCache={};currentGmpHistory=[];currentGmpRange="1D";detailRequestToken++;
+  renderDetailOverview(currentDetailIpo);
+  detailSetPanel("overview");
+  if(!view.classList.contains("open")) previousRootOverflowX=document.documentElement.style.overflowX;
+  document.documentElement.style.overflowX="hidden";
+  view.classList.add("open");view.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+  // Populate the Overview subscription summary immediately from this IPO's own subscription record.
+  loadDetailSection("subscription");
+  // Enrich list-card fields from the selected IPO's own official detail endpoint.
+  if(currentDetailSymbol){
+    const symbol=currentDetailSymbol,token=detailRequestToken;
+    fetch(`/api/ipo?symbol=${encodeURIComponent(symbol)}&section=overview${/^\d{4}-\d{2}-\d{2}$/.test(String(currentDetailIpo.openDate||currentDetailIpo.openingDate||""))?`&openDate=${encodeURIComponent(currentDetailIpo.openDate||currentDetailIpo.openingDate)}`:""}`,{headers:{Accept:"application/json"},cache:"no-store"})
+      .then(async response=>{const result=await response.json();if(!response.ok)throw new Error(result.error||"IPO details unavailable");return result;})
+      .then(result=>{if(token!==detailRequestToken||symbol!==currentDetailSymbol)return;const data=result?.data&&typeof result.data==="object"?result.data:{};currentDetailIpo={...currentDetailIpo,...data};detailSectionCache.overview=result;renderDetailOverview(currentDetailIpo);if(detailSectionCache.subscription)renderSubscription(detailSectionCache.subscription);})
+      .catch(error=>console.warn("IPO overview enrichment unavailable:",error));
+  }
+}
+function closeIpoDetails(){detailRequestToken++;const view=document.getElementById("ipoDetailView");view.classList.remove("open");view.setAttribute("aria-hidden","true");document.body.style.overflow="";document.documentElement.style.overflowX=previousRootOverflowX;}
 document.getElementById("ipoDetailBack")?.addEventListener("click",closeIpoDetails);
 document.getElementById("ipoDetailCamera")?.addEventListener("click",async()=>{
   const target=document.getElementById("ipoDetailCapture");
@@ -2578,15 +2930,33 @@ document.getElementById("ipoDetailCamera")?.addEventListener("click",async()=>{
   finally{button.disabled=false;}
 });
 document.querySelectorAll("#ipoDetailView [data-id-tab]").forEach(tab=>tab.addEventListener("click",()=>{
-  document.querySelectorAll("#ipoDetailView [data-id-tab]").forEach(item=>item.classList.toggle("active",item===tab));
-  const target={overview:"idCompanyOverview",financial:"idFinancialHighlights",subscription:"idSubscriptionStatus",gmp:"idSubscriptionStatus"}[tab.dataset.idTab];
-  document.getElementById(target)?.scrollIntoView({behavior:"smooth",block:"start"});
+  const section=tab.dataset.idTab;
+  detailSetPanel(section);
+  if(section!=="overview") loadDetailSection(section);
+}));
+document.querySelectorAll("#ipoDetailView [data-gmp-range]").forEach(button=>button.addEventListener("click",()=>{
+  currentGmpRange=button.dataset.gmpRange;
+  document.querySelectorAll("#ipoDetailView [data-gmp-range]").forEach(item=>item.classList.toggle("active",item===button));
+  renderGmpHistory();
+}));
+["idInvestment","idGain"].forEach(id=>document.getElementById(id)?.addEventListener("input",()=>{
+  detailSet("idProfit","~ ₹ N/A");
 }));
 document.getElementById("idCalculate")?.addEventListener("click",()=>{
-  const investment=Math.max(0,Number(document.getElementById("idInvestment").value)||0);
-  const gain=Number(document.getElementById("idGain").value)||0;
+  const investmentField=document.getElementById("idInvestment");
+  const gainField=document.getElementById("idGain");
+  const result=document.getElementById("idProfit");
+  if(!investmentField||!gainField||!result) return;
+  const investmentText=investmentField.value.trim();
+  const gainText=gainField.value.trim();
+  const investment=Number(investmentText);
+  const gain=Number(gainText);
+  if(investmentText===""||gainText===""||!Number.isFinite(investment)||!Number.isFinite(gain)||investment<=0||gain<0){
+    result.textContent="~ ₹ N/A";
+    return;
+  }
   const profit=investment*gain/100;
-  document.getElementById("idProfit").textContent="~ ₹ "+profit.toLocaleString("en-IN",{maximumFractionDigits:2});
+  result.textContent="~ ₹ "+profit.toLocaleString("en-IN",{maximumFractionDigits:2});
 });
 
 document.querySelectorAll(".home-ipo-tab").forEach(tab => {
