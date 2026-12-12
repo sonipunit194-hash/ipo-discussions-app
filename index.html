@@ -1167,6 +1167,85 @@ body:not(.light) #ipoDetailView .id-gmp-filters button{background:#302817;color:
 body:not(.light) #ipoDetailView .id-gmp-filters button.active{background:#050505;color:#ffd43b;border-color:#dfbd43}
 @media(max-width:390px){#ipoDetailView .id-subscription-overview{grid-template-columns:108px minmax(0,1fr);gap:9px;padding:9px}#ipoDetailView .id-subscription-ring{width:104px;height:104px}#ipoDetailView .id-subscription-ring:before{inset:8px}#ipoDetailView .id-subscription-ring strong{font-size:17px}#ipoDetailView .id-gmp-hero span{font-size:9px}#ipoDetailView .id-gmp-hero strong{font-size:12px}}
 
+
+
+/* INDIVIDUAL IPO GMP DETAILS — isolated overlay; existing card and navigation remain unchanged */
+.ipo-premium-gmp{cursor:pointer;position:relative;transition:filter .18s ease,transform .18s ease}
+.ipo-premium-gmp:active{transform:scale(.99);filter:brightness(.97)}
+.ipo-premium-gmp:focus-visible{outline:2px solid #b58a16;outline-offset:2px}
+.gmp-modal{position:fixed;inset:0;z-index:1300;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;pointer-events:none}
+.gmp-modal.open{visibility:visible;pointer-events:auto}
+.gmp-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.68);opacity:0;transition:opacity .28s ease}
+.gmp-modal.open .gmp-modal-backdrop{opacity:1}
+.gmp-modal-sheet{position:relative;width:min(100%,600px);max-height:94dvh;display:flex;flex-direction:column;overflow:hidden;background:#fbf7ed;color:#171717;border:1px solid #d7b13d;border-bottom:0;border-radius:23px 23px 0 0;box-shadow:0 -12px 42px rgba(0,0,0,.28);transform:translateY(35px);opacity:.9;transition:transform .36s cubic-bezier(.2,.75,.2,1),opacity .28s ease}
+.gmp-modal.open .gmp-modal-sheet{transform:translateY(0);opacity:1}
+.gmp-modal-grabber{width:42px;height:4px;border-radius:5px;background:#b8a978;margin:9px auto 3px;flex:0 0 auto}
+.gmp-modal-heading{display:flex;align-items:center;gap:12px;padding:11px 15px 13px;border-bottom:1px solid #dfc66f;background:#fffdf7}
+.gmp-modal-title-wrap{min-width:0;flex:1}
+.gmp-modal-kicker{font-size:9px;letter-spacing:1.1px;font-weight:900;color:#a27b13}
+.gmp-modal-heading h2{font-size:19px;line-height:1.2;margin-top:3px;overflow-wrap:anywhere}
+.gmp-modal-heading p{font-size:11px;color:#756d5c;margin-top:3px}
+.gmp-modal-close{width:36px;height:36px;flex:0 0 36px;border:1px solid #dfc66f;border-radius:50%;background:#fff4cb;color:#181818;font-size:25px;line-height:1;cursor:pointer}
+.gmp-modal-scroll{overflow-y:auto;overscroll-behavior:contain;padding:12px 12px calc(18px + env(safe-area-inset-bottom));}
+.gmp-panel-card{overflow:hidden;margin-bottom:12px;border:1.5px solid #d9b63c;border-radius:16px;background:#fffdf5;box-shadow:0 3px 10px rgba(95,70,10,.08)}
+.gmp-panel-card-head{min-height:47px;display:flex;align-items:center;gap:9px;padding:7px 11px;background:linear-gradient(110deg,#090909,#242424 72%,#080808);color:#fff;border-bottom:2px solid #e5b923}
+.gmp-panel-card-head>strong{font-size:clamp(13px,3.6vw,17px);line-height:1.2;flex:1;min-width:0}
+.gmp-panel-head-icon{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;color:#ffd43b;font-size:25px;font-weight:900}
+.gmp-live-status{display:flex;align-items:center;gap:5px;font-size:10px;color:#eee;white-space:nowrap}
+.gmp-live-status i{width:7px;height:7px;border-radius:50%;background:#21b44b;display:inline-block}
+.gmp-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 5px 8px}
+.gmp-summary-grid>div{min-width:0;text-align:center;padding:2px 5px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.gmp-summary-grid>div+div{border-left:1px solid #e2c96c}
+.gmp-summary-grid strong{font-size:clamp(17px,5vw,29px);font-weight:950;color:#168638;line-height:1.05;overflow-wrap:anywhere}
+.gmp-summary-grid span{font-size:clamp(10px,2.8vw,14px);font-weight:800;color:#242018;line-height:1.2}
+.gmp-panel-source{text-align:right;color:#7b725e;font-size:9px;padding:0 11px 9px}
+.gmp-range-tabs{display:flex;gap:4px;flex:0 0 auto}
+.gmp-range-tabs button{min-width:31px;height:29px;padding:0 6px;border:1px solid #6e5a25;border-radius:9px;background:#28251e;color:#fff;font-size:10px;font-weight:800}
+.gmp-range-tabs button.active{background:#f2c62d;color:#111;border-color:#f2c62d}
+.gmp-modal-chart-wrap{padding:8px 7px 3px}
+#gmpModalChart{width:100%;height:auto;display:block;overflow:visible}
+#gmpModalChart .gmp-grid-line{stroke:#e7e1d2;stroke-width:1}
+#gmpModalChart .gmp-axis-label{fill:#5c5548;font-size:10px}
+#gmpModalChart .gmp-line{fill:none;stroke:#159b3d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#gmpModalChart .gmp-area{fill:url(#gmpModalGradient)}
+#gmpModalChart .gmp-point{fill:#159b3d;stroke:#fff;stroke-width:1.5}
+#gmpModalChart .gmp-chart-empty{fill:#827966;font-size:11px}
+.gmp-modal-history-wrap{overflow-x:auto}
+.gmp-modal-table{width:100%;border-collapse:collapse;min-width:360px;color:#171717}
+.gmp-modal-table th,.gmp-modal-table td{padding:10px 7px;text-align:center;border-right:1px solid #e7d58c;border-bottom:1px solid #eee5c8;font-size:11px;white-space:nowrap}
+.gmp-modal-table th{font-size:10px;font-weight:900;background:#fff4ce}
+.gmp-modal-table th:last-child,.gmp-modal-table td:last-child{border-right:0}
+.gmp-modal-table td{font-weight:750}
+.gmp-table-empty{color:#817967;font-weight:500!important;padding:18px!important}
+.gmp-modal-disclaimer{padding:4px 5px 10px;color:#80745a;font-size:10px;line-height:1.5;text-align:center}
+body:not(.light) .gmp-modal-sheet{background:#101010;color:#f7f0df;border-color:#987a2c}
+body:not(.light) .gmp-modal-heading{background:#171717;border-color:#806a32}
+body:not(.light) .gmp-modal-heading h2{color:#fff8e8}
+body:not(.light) .gmp-modal-heading p,body:not(.light) .gmp-modal-disclaimer{color:#c2b58e}
+body:not(.light) .gmp-modal-close{background:#302817;color:#ffd43b;border-color:#806a32}
+body:not(.light) .gmp-panel-card{background:#191919;border-color:#987a2c}
+body:not(.light) .gmp-summary-grid span{color:#f4ecd9}
+body:not(.light) .gmp-summary-grid>div+div{border-color:#806a32}
+body:not(.light) .gmp-panel-source{color:#c2b58e}
+body:not(.light) #gmpModalChart .gmp-grid-line{stroke:#51452a}
+body:not(.light) #gmpModalChart .gmp-axis-label,body:not(.light) #gmpModalChart .gmp-chart-empty{fill:#c9b98f}
+body:not(.light) .gmp-modal-table{color:#f7f0df}
+body:not(.light) .gmp-modal-table th{background:#302817;color:#f5d36a}
+body:not(.light) .gmp-modal-table th,body:not(.light) .gmp-modal-table td{border-color:#685626}
+body:not(.light) .gmp-table-empty{color:#c2b58e}
+@media(max-width:390px){
+ .gmp-modal-sheet{max-height:95dvh;border-radius:20px 20px 0 0}
+ .gmp-modal-heading{padding-left:12px;padding-right:12px}
+ .gmp-modal-scroll{padding-left:9px;padding-right:9px}
+ .gmp-panel-card-head{gap:6px;padding-left:8px;padding-right:8px}
+ .gmp-panel-card-head>strong{font-size:13px}
+ .gmp-range-tabs{gap:3px}
+ .gmp-range-tabs button{min-width:27px;padding:0 4px;font-size:9px}
+ .gmp-summary-grid{padding-left:2px;padding-right:2px}
+ .gmp-summary-grid>div{padding-left:3px;padding-right:3px}
+ .gmp-summary-grid span{font-size:10px}
+}
+
 </style>
   
 <!-- VERCEL ANALYTICS -->
@@ -1864,6 +1943,64 @@ body:not(.light) #ipoDetailView .id-gmp-hero span{color:#625944}
 </div>
 
 <!-- BOTTOM NAV -->
+
+<!-- GMP DETAILS PANEL: opens independently from each IPO card's green GMP strip -->
+<div class="gmp-modal" id="ipoGmpModal" aria-hidden="true">
+  <div class="gmp-modal-backdrop" data-gmp-close></div>
+  <section class="gmp-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="gmpModalCompany">
+    <div class="gmp-modal-grabber"></div>
+    <div class="gmp-modal-heading">
+      <div class="gmp-modal-title-wrap">
+        <span class="gmp-modal-kicker">IPO DISCUSSIONS · GMP TRACKER</span>
+        <h2 id="gmpModalCompany">Grey Market Premium</h2>
+        <p id="gmpModalSymbol">Unofficial market indication</p>
+      </div>
+      <button type="button" class="gmp-modal-close" id="gmpModalClose" aria-label="Close GMP details">×</button>
+    </div>
+    <div class="gmp-modal-scroll">
+      <section class="gmp-panel-card">
+        <div class="gmp-panel-card-head">
+          <span class="gmp-panel-head-icon">↗</span>
+          <strong>Grey Market Premium (GMP)</strong>
+          <span class="gmp-live-status"><i></i> <b id="gmpModalUpdated">Checking</b></span>
+        </div>
+        <div class="gmp-summary-grid">
+          <div><strong id="gmpModalCurrent">N/A</strong><span>GMP</span></div>
+          <div><strong id="gmpModalPercent">N/A</strong><span>Premium</span></div>
+          <div><strong id="gmpModalExpected">N/A</strong><span>Expected Listing Price</span></div>
+        </div>
+        <p class="gmp-panel-source" id="gmpModalSource">Source: Not specified</p>
+      </section>
+      <section class="gmp-panel-card">
+        <div class="gmp-panel-card-head">
+          <span class="gmp-panel-head-icon">▥</span>
+          <strong>GMP Trend</strong>
+          <span class="gmp-range-tabs" role="group" aria-label="GMP chart range">
+            <button type="button" class="active" data-gmp-modal-range="1D">1D</button>
+            <button type="button" data-gmp-modal-range="3D">3D</button>
+            <button type="button" data-gmp-modal-range="1W">1W</button>
+            <button type="button" data-gmp-modal-range="1M">1M</button>
+          </span>
+        </div>
+        <div class="gmp-modal-chart-wrap">
+          <svg id="gmpModalChart" viewBox="0 0 340 190" role="img" aria-label="GMP trend chart">
+            <text x="170" y="95" text-anchor="middle" class="gmp-chart-empty">No GMP history available</text>
+          </svg>
+        </div>
+      </section>
+      <section class="gmp-panel-card">
+        <div class="gmp-panel-card-head"><span class="gmp-panel-head-icon">◷</span><strong>GMP Historical Data</strong></div>
+        <div class="gmp-modal-history-wrap">
+          <table class="gmp-modal-table">
+            <thead><tr><th>Date</th><th>GMP (₹)</th><th>Premium (%)</th><th>Expected Price (₹)</th></tr></thead>
+            <tbody id="gmpModalHistory"><tr><td colspan="4" class="gmp-table-empty">Historical data will appear when available.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <p class="gmp-modal-disclaimer">GMP is an unofficial off-market indication. It is not a regulated trading price or a guaranteed listing gain. Figures may be delayed, inaccurate or unavailable.</p>
+    </div>
+  </section>
+</div>
 
 <!-- IPO DETAILS VIEW: opened only from an IPO card Details button -->
 <div id="ipoDetailView" aria-hidden="true">
@@ -2715,7 +2852,7 @@ function buildPremiumIpoCard(ipo, source, index) {
             <div><span class="ipo-row-icon">${ipoCardIcon("money")}</span><small>Issue Size</small><span class="ipo-arrow">→</span><strong>${escapeHomeIpo(ipoIssueSize(ipo))}</strong></div>
           </div>
         </div>
-        <div class="ipo-premium-gmp">
+        <div class="ipo-premium-gmp" role="button" tabindex="0" aria-label="Open GMP details for ${escapeHomeIpo(company)}" data-ipo-gmp="${source}" data-ipo-index="${index}">
           <span class="ipo-row-icon">${ipoCardIcon("trend")}</span>
           <span class="ipo-gmp-label">GMP →</span>
           <strong class="ipo-gmp-value">${escapeHomeIpo(gmpLabel)} (${escapeHomeIpo(gmpPercent)})</strong>
@@ -2770,6 +2907,21 @@ function loadPremiumCardLogos(list) {
 }
 
 function bindPremiumCardActions(list) {
+  list.querySelectorAll("[data-ipo-gmp]").forEach(strip => {
+    const open = () => {
+      const source = strip.dataset.ipoGmp;
+      const index = Number(strip.dataset.ipoIndex);
+      const ipo = source === "all" ? allIpoData[index] : homeIpoDemoData[index];
+      if (ipo) openIpoGmpDetails(ipo);
+    };
+    strip.addEventListener("click", open);
+    strip.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+      }
+    });
+  });
   list.querySelectorAll("[data-ipo-details]").forEach(button => {
     button.addEventListener("click", () => {
       const source = button.dataset.ipoDetails;
@@ -3083,6 +3235,156 @@ function renderGmpHistory() {
   const list=document.getElementById("idGmpHistory");
   if(list) list.innerHTML=rows.length?rows.slice().reverse().map(item=>{const value=detailNumber(item.gmp??item.gmpValue??item.gmpAmount??item.premium);return '<div class="id-gmp-history-row"><div><strong>'+detailEscape(value===null?"N/A":"₹ "+value.toLocaleString("en-IN"))+'</strong><small>'+detailEscape(detailDateTime(item.asOf||item.date||item.updatedAt))+'</small></div><span>'+detailEscape(item.source||"Unofficial source")+'</span></div>';}).join(""):'<p class="id-empty-note">No historical GMP updates available for this IPO in the selected period.</p>';
 }
+let gmpModalIpo = null;
+let gmpModalHistory = [];
+let gmpModalRange = "1D";
+let gmpModalRequestToken = 0;
+
+function gmpModalMoney(value) {
+  const n = detailNumber(value);
+  return n === null ? "N/A" : "₹ " + n.toLocaleString("en-IN", {maximumFractionDigits:2});
+}
+function gmpModalDate(value) {
+  if (!value) return "N/A";
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? String(value) : d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"2-digit"});
+}
+function gmpModalFilteredHistory() {
+  const days = gmpModalRange === "1D" ? 1 : gmpModalRange === "3D" ? 3 : gmpModalRange === "1W" ? 7 : 31;
+  return gmpModalHistory.filter(row => {
+    const stamp = row.asOf || row.date || row.updatedAt;
+    if (!stamp) return gmpModalRange === "1M";
+    const date = new Date(stamp);
+    if (Number.isNaN(date.getTime())) return gmpModalRange === "1M";
+    const age = (Date.now() - date.getTime()) / 86400000;
+    return age >= -1 && age <= days;
+  }).sort((a,b) => new Date(a.asOf||a.date||a.updatedAt||0) - new Date(b.asOf||b.date||b.updatedAt||0));
+}
+function renderGmpModalChart(rows) {
+  const svg = document.getElementById("gmpModalChart");
+  if (!svg) return;
+  const points = rows.map(row => ({
+    value: detailNumber(row.gmp ?? row.gmpValue ?? row.gmpAmount ?? row.premium),
+    label: gmpModalDate(row.asOf || row.date || row.updatedAt)
+  })).filter(point => point.value !== null);
+  if (!points.length) {
+    svg.innerHTML = '<text x="170" y="95" text-anchor="middle" class="gmp-chart-empty">No GMP history available for this period</text>';
+    return;
+  }
+  const values = points.map(point => point.value);
+  const min = Math.min(0,...values), max = Math.max(0,...values);
+  const spread = Math.max(1,max-min);
+  const x0=34,x1=326,y0=18,y1=151;
+  const coords = points.map((point,index) => ({
+    x: points.length===1 ? (x0+x1)/2 : x0+index*(x1-x0)/(points.length-1),
+    y: y1-((point.value-min)/spread)*(y1-y0-12),
+    value:point.value,label:point.label
+  }));
+  const poly = coords.map(point => `${point.x},${point.y}`).join(" ");
+  const area = `${coords[0].x},${y1} ${poly} ${coords[coords.length-1].x},${y1}`;
+  const ticks = [0,1,2,3].map(i => {
+    const y=y0+i*(y1-y0)/3, val=max-(max-min)*i/3;
+    return `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" class="gmp-grid-line"/><text x="27" y="${y+3}" text-anchor="end" class="gmp-axis-label">${Math.round(val)}</text>`;
+  }).join("");
+  svg.innerHTML = `<defs><linearGradient id="gmpModalGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#27ad4b" stop-opacity=".28"/><stop offset="100%" stop-color="#27ad4b" stop-opacity=".02"/></linearGradient></defs>${ticks}<polygon points="${area}" class="gmp-area"/><polyline points="${poly}" class="gmp-line"/>${coords.map(point=>`<circle cx="${point.x}" cy="${point.y}" r="3.8" class="gmp-point"><title>${detailEscape(point.label)}: ${detailEscape(point.value)}</title></circle>`).join("")}<text x="${x0}" y="174" class="gmp-axis-label">${detailEscape(coords[0].label)}</text><text x="${x1}" y="174" text-anchor="end" class="gmp-axis-label">${detailEscape(coords[coords.length-1].label)}</text>`;
+}
+function renderGmpModalHistory() {
+  const rows = gmpModalFilteredHistory();
+  renderGmpModalChart(rows);
+  const body = document.getElementById("gmpModalHistory");
+  if (!body) return;
+  if (!rows.length) {
+    body.innerHTML = '<tr><td colspan="4" class="gmp-table-empty">No historical GMP records available for this IPO in the selected period.</td></tr>';
+    return;
+  }
+  const issuePrice = detailNumber(gmpModalIpo?.priceBandHigh ?? gmpModalIpo?.issuePrice ?? gmpModalIpo?.priceBandLow);
+  body.innerHTML = rows.slice().reverse().map(row => {
+    const gmp = detailNumber(row.gmp ?? row.gmpValue ?? row.gmpAmount ?? row.premium);
+    const base = detailNumber(row.issuePrice ?? row.price ?? issuePrice);
+    const expected = detailNumber(row.impliedPrice ?? row.expectedListingPrice) ?? (base!==null&&gmp!==null?base+gmp:null);
+    const pct = detailNumber(row.gmpPct ?? row.gmpPercent) ?? (base>0&&gmp!==null?gmp/base*100:null);
+    return `<tr><td>${detailEscape(gmpModalDate(row.asOf||row.date||row.updatedAt))}</td><td>${detailEscape(gmp===null?"N/A":gmp.toLocaleString("en-IN"))}</td><td>${detailEscape(pct===null?"N/A":pct.toFixed(2)+"%")}</td><td>${detailEscape(expected===null?"N/A":expected.toLocaleString("en-IN"))}</td></tr>`;
+  }).join("");
+}
+function renderGmpModal(result, ipo) {
+  const raw = result?.data ?? {};
+  const data = Array.isArray(raw) ? {history:raw} : raw;
+  const history = Array.isArray(data.history) ? data.history : Array.isArray(result?.history) ? result.history : [];
+  const latest = data.latest || data.current || (history.length ? history[history.length-1] : data);
+  gmpModalHistory = history.slice();
+  const gmp = detailNumber(latest.gmp ?? latest.gmpValue ?? latest.premium ?? latest.gmpAmount) ?? ipoGmpNumber(ipo||{});
+  const issuePrice = detailNumber(ipo?.priceBandHigh ?? ipo?.issuePrice ?? ipo?.priceBandLow);
+  const expected = detailNumber(latest.impliedPrice ?? latest.expectedListingPrice) ?? (issuePrice!==null&&gmp!==null?issuePrice+gmp:null);
+  const percent = detailNumber(latest.gmpPct ?? latest.gmpPercent) ?? (issuePrice>0&&gmp!==null?gmp/issuePrice*100:null);
+  document.getElementById("gmpModalCurrent").textContent = gmpModalMoney(gmp);
+  document.getElementById("gmpModalPercent").textContent = percent===null?"N/A":percent.toFixed(2)+"%";
+  document.getElementById("gmpModalExpected").textContent = gmpModalMoney(expected);
+  const stamp = latest.asOf || latest.updatedAt || latest.date || result?.updatedAt;
+  document.getElementById("gmpModalUpdated").textContent = stamp ? new Date(stamp).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}) : "Time unavailable";
+  document.getElementById("gmpModalSource").textContent = "Source: " + (latest.source || result?.source || data.source || (gmp!==null?"IPO card / API":"Not specified"));
+  renderGmpModalHistory();
+}
+async function openIpoGmpDetails(ipo) {
+  const modal = document.getElementById("ipoGmpModal");
+  if (!modal) return;
+  gmpModalIpo = {...(ipo||{})};
+  gmpModalHistory = [];
+  gmpModalRange = "1D";
+  const token = ++gmpModalRequestToken;
+  const company = gmpModalIpo.name || gmpModalIpo.company || gmpModalIpo.symbol || "IPO";
+  const symbol = String(gmpModalIpo.symbol || gmpModalIpo.ticker || gmpModalIpo.nseSymbol || "").trim();
+  document.getElementById("gmpModalCompany").textContent = company + " — GMP";
+  document.getElementById("gmpModalSymbol").textContent = symbol ? "Symbol: " + symbol : "Company-specific market indication";
+  document.getElementById("gmpModalUpdated").textContent = "Loading";
+  document.getElementById("gmpModalSource").textContent = "Source: Fetching this IPO's GMP data";
+  document.getElementById("gmpModalCurrent").textContent = gmpModalMoney(ipoGmpNumber(gmpModalIpo));
+  document.getElementById("gmpModalPercent").textContent = "N/A";
+  document.getElementById("gmpModalExpected").textContent = "N/A";
+  document.querySelectorAll("[data-gmp-modal-range]").forEach(button=>button.classList.toggle("active",button.dataset.gmpModalRange==="1D"));
+  renderGmpModal({data:{}},gmpModalIpo);
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  if (!symbol) {
+    document.getElementById("gmpModalUpdated").textContent = "Symbol unavailable";
+    document.getElementById("gmpModalSource").textContent = "Source: IPO card data; no symbol was supplied for historical lookup.";
+    return;
+  }
+  try {
+    const openDate = String(gmpModalIpo.openDate || gmpModalIpo.openingDate || "");
+    const dateParam = /^\d{4}-\d{2}-\d{2}$/.test(openDate) ? "&openDate="+encodeURIComponent(openDate) : "";
+    const response = await fetch(`/api/ipo?symbol=${encodeURIComponent(symbol)}&section=gmp${dateParam}`,{method:"GET",headers:{Accept:"application/json"},cache:"no-store"});
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "GMP data unavailable");
+    if (token !== gmpModalRequestToken) return;
+    renderGmpModal(result,gmpModalIpo);
+  } catch(error) {
+    if (token !== gmpModalRequestToken) return;
+    console.warn("IPO GMP panel could not load:",error);
+    document.getElementById("gmpModalUpdated").textContent = "Unavailable";
+    document.getElementById("gmpModalSource").textContent = "Source: API unavailable; showing only verified IPO card data where present.";
+    renderGmpModal({data:{}},gmpModalIpo);
+  }
+}
+function closeIpoGmpDetails() {
+  const modal=document.getElementById("ipoGmpModal");
+  if (!modal) return;
+  gmpModalRequestToken++;
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden","true");
+  document.body.style.overflow = document.getElementById("ipoDetailView")?.classList.contains("open") ? "hidden" : "";
+}
+document.getElementById("gmpModalClose")?.addEventListener("click",closeIpoGmpDetails);
+document.querySelectorAll("[data-gmp-close]").forEach(node=>node.addEventListener("click",closeIpoGmpDetails));
+document.querySelectorAll("[data-gmp-modal-range]").forEach(button=>button.addEventListener("click",()=>{
+  gmpModalRange=button.dataset.gmpModalRange;
+  document.querySelectorAll("[data-gmp-modal-range]").forEach(item=>item.classList.toggle("active",item===button));
+  renderGmpModalHistory();
+}));
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&document.getElementById("ipoGmpModal")?.classList.contains("open")) closeIpoGmpDetails();
+});
+
 async function loadDetailSection(section) {
   const symbol=currentDetailSymbol;
   if(!symbol){
