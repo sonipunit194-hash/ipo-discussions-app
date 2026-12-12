@@ -1246,6 +1246,88 @@ body:not(.light) .gmp-table-empty{color:#c2b58e}
  .gmp-summary-grid span{font-size:10px}
 }
 
+
+
+/* GMP PANEL refinement: centered floating dialog, soft motion, and consistent cream cards in both themes. */
+.gmp-modal{
+  align-items:center;
+  padding:14px;
+  transition:visibility .38s linear;
+}
+.gmp-modal.open{transition:visibility 0s}
+.gmp-modal-backdrop{opacity:0;transition:opacity .32s ease}
+.gmp-modal.open .gmp-modal-backdrop{opacity:1}
+.gmp-modal-sheet{
+  width:min(100%,600px);
+  max-height:min(88dvh,820px);
+  margin:auto;
+  border:1px solid #d7b13d;
+  border-radius:22px;
+  box-shadow:0 18px 58px rgba(0,0,0,.34);
+  transform:translateY(20px) scale(.965);
+  opacity:0;
+  transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .28s ease;
+  will-change:transform,opacity;
+}
+.gmp-modal.open .gmp-modal-sheet{transform:translateY(0) scale(1);opacity:1}
+.gmp-modal-grabber{display:none}
+.gmp-modal-heading{flex:0 0 auto}
+.gmp-modal-scroll{min-height:0}
+.gmp-panel-card{
+  background:#fbf7ed;
+  color:#171717;
+  border-color:#d9b63c;
+  font-family:Arial,sans-serif;
+}
+.gmp-panel-card-head{
+  width:100%;
+  margin:0;
+  border-radius:0;
+  background:linear-gradient(110deg,#090909,#242424 72%,#080808);
+  color:#fff;
+}
+.gmp-summary-grid strong{color:#168638}
+.gmp-summary-grid span{color:#242018}
+.gmp-summary-grid small{
+  color:#746b58;
+  font-size:clamp(8px,2.1vw,10px);
+  font-weight:700;
+  line-height:1.2;
+  overflow-wrap:anywhere;
+}
+.gmp-panel-source{color:#7b725e}
+.gmp-modal-table{color:#171717}
+.gmp-modal-table th{background:#fff4ce;color:#242018}
+.gmp-modal-table th,.gmp-modal-table td{border-color:#e7d58c}
+.gmp-table-empty{color:#817967}
+.gmp-modal-heading{background:#fffdf7}
+.gmp-modal-heading h2{color:#171717}
+.gmp-modal-heading p,.gmp-modal-disclaimer{color:#756d5c}
+.gmp-modal-close{background:#fff4cb;color:#181818;border-color:#dfc66f}
+body:not(.light) .gmp-modal-sheet{background:#fbf7ed;color:#171717;border-color:#d7b13d}
+body:not(.light) .gmp-modal-heading{background:#fffdf7;border-color:#dfc66f}
+body:not(.light) .gmp-modal-heading h2{color:#171717}
+body:not(.light) .gmp-modal-heading p,body:not(.light) .gmp-modal-disclaimer{color:#756d5c}
+body:not(.light) .gmp-modal-close{background:#fff4cb;color:#181818;border-color:#dfc66f}
+body:not(.light) .gmp-panel-card{background:#fbf7ed;color:#171717;border-color:#d9b63c}
+body:not(.light) .gmp-summary-grid span{color:#242018}
+body:not(.light) .gmp-summary-grid>div+div{border-color:#e2c96c}
+body:not(.light) .gmp-panel-source{color:#7b725e}
+body:not(.light) #gmpModalChart .gmp-grid-line{stroke:#e7e1d2}
+body:not(.light) #gmpModalChart .gmp-axis-label,body:not(.light) #gmpModalChart .gmp-chart-empty{fill:#5c5548}
+body:not(.light) .gmp-modal-table{color:#171717}
+body:not(.light) .gmp-modal-table th{background:#fff4ce;color:#242018}
+body:not(.light) .gmp-modal-table th,body:not(.light) .gmp-modal-table td{border-color:#e7d58c}
+body:not(.light) .gmp-table-empty{color:#817967}
+@media(max-width:390px){
+  .gmp-modal{padding:10px}
+  .gmp-modal-sheet{width:100%;max-height:88dvh;border-radius:19px}
+  .gmp-modal-heading{padding-left:12px;padding-right:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .gmp-modal,.gmp-modal-backdrop,.gmp-modal-sheet{transition-duration:.01ms!important}
+}
+
 </style>
   
 <!-- VERCEL ANALYTICS -->
@@ -1967,7 +2049,7 @@ body:not(.light) #ipoDetailView .id-gmp-hero span{color:#625944}
         <div class="gmp-summary-grid">
           <div><strong id="gmpModalCurrent">N/A</strong><span>GMP</span></div>
           <div><strong id="gmpModalPercent">N/A</strong><span>Premium</span></div>
-          <div><strong id="gmpModalExpected">N/A</strong><span>Expected Listing Price</span></div>
+          <div><strong id="gmpModalExpected">N/A</strong><span>Expected Listing Price</span><small id="gmpModalExpectedFormula">(Issue Price + GMP)</small></div>
         </div>
         <p class="gmp-panel-source" id="gmpModalSource">Source: Not specified</p>
       </section>
@@ -3319,6 +3401,7 @@ function renderGmpModal(result, ipo) {
   document.getElementById("gmpModalCurrent").textContent = gmpModalMoney(gmp);
   document.getElementById("gmpModalPercent").textContent = percent===null?"N/A":percent.toFixed(2)+"%";
   document.getElementById("gmpModalExpected").textContent = gmpModalMoney(expected);
+   document.getElementById("gmpModalExpectedFormula").textContent = issuePrice!==null&&gmp!==null ? "("+gmpModalMoney(issuePrice)+" + "+gmpModalMoney(gmp)+")" : "(Issue Price + GMP)";
   const stamp = latest.asOf || latest.updatedAt || latest.date || result?.updatedAt;
   document.getElementById("gmpModalUpdated").textContent = stamp ? new Date(stamp).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}) : "Time unavailable";
   document.getElementById("gmpModalSource").textContent = "Source: " + (latest.source || result?.source || data.source || (gmp!==null?"IPO card / API":"Not specified"));
